@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Agency Pult</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --red: #CC0000;
+    --red-dark: #990000;
+    --bg: #0a0000;
+    --bg2: #150000;
+    --bg3: #1e0000;
+    --text: #f0e0e0;
+    --muted: #9a7070;
+    --border: #3a1010;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --blue: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+
+  /* Header */
+  .header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 16px 0; flex-shrink: 0; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .logo { font-size: 15px; font-weight: 700; color: var(--red); letter-spacing: 0.5px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 2px; }
+  .tab { flex: 1; padding: 8px 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; transition: all .2s; letter-spacing: 0.3px; }
+  .tab.active { color: var(--red); border-bottom-color: var(--red); }
+
+  /* Content */
+  .content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .pane { display: none; padding: 12px; }
+  .pane.active { display: block; }
+
+  /* Stats strip */
+  .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 8px; text-align: center; }
+  .stat-val { font-size: 20px; font-weight: 700; color: var(--red); line-height: 1; }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+  /* Article card */
+  .article-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .article-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .article-title { font-size: 13px; font-weight: 600; line-height: 1.4; flex: 1; }
+  .score-badge { background: var(--red-dark); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .score-badge.green { background: #15532e; color: var(--green); }
+  .article-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .article-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn { padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; transition: opacity .15s; }
+  .btn:active { opacity: .75; }
+  .btn-pub { background: var(--red); color: #fff; }
+  .btn-edit { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+  .btn-rej { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
+
+  /* Video card */
+  .video-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .video-thumb { width: 100%; height: 160px; background: var(--bg3); border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .video-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .video-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .quality-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .quality-label { font-size: 11px; color: var(--muted); }
+  .quality-picker { display: none; gap: 6px; }
+  .quality-picker.open { display: flex; }
+  .q-btn { padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--bg3); color: var(--text); cursor: pointer; }
+  .q-btn.active { border-color: var(--red); color: var(--red); }
+  .video-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-dl { background: var(--red); color: #fff; }
+  .btn-desc { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+  .btn-thumb { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+  .btn-usa { background: #1a2a4a; color: #60a5fa; border: 1px solid #1e3a6e; }
+  .btn-usa.on { background: #1e3a6e; color: #93c5fd; }
+
+  /* Pult pane */
+  .section { margin-bottom: 16px; }
+  .section-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .mode-row { display: flex; gap: 6px; }
+  .mode-btn { flex: 1; padding: 10px 6px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; border: 1px solid var(--border); background: var(--bg3); color: var(--muted); cursor: pointer; transition: all .2s; }
+  .mode-btn.active { border-color: var(--red); color: var(--text); background: #2a0000; }
+  .slider-row { margin-bottom: 10px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .slider-row label span { color: var(--text); font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--red); height: 4px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-label { font-size: 13px; }
+  .toggle { width: 40px; height: 22px; background: var(--bg3); border-radius: 11px; border: 1px solid var(--border); position: relative; cursor: pointer; transition: background .2s; }
+  .toggle.on { background: var(--red); border-color: var(--red); }
+  .toggle::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; background:#fff; border-radius:50%; transition: left .2s; }
+  .toggle.on::after { left:20px; }
+  .select-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .select-row label { font-size: 13px; }
+  select { background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+  .agent-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--bg3); color: var(--muted); }
+  .chip.ok { border-color: #15532e; color: var(--green); background: #0a2a1a; }
+  .chip.busy { border-color: #713f12; color: var(--yellow); background: #1a0f00; }
+  .save-btn { width: 100%; padding: 13px; background: var(--red); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 12px; letter-spacing: 0.5px; }
+  .save-btn:active { opacity: .8; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: #222; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: transform .3s; z-index: 999; border: 1px solid var(--border); }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">⚡ AGENCY PULT</div>
+    <div class="status-dot" id="dot"></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('articles',this)">📰 Статті</div>
+    <div class="tab" onclick="switchTab('video',this)">🎬 Відео</div>
+    <div class="tab" onclick="switchTab('pult',this)">🎛 Пульт</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TAB 1: Статті -->
+  <div class="pane active" id="pane-articles">
+    <div class="stats-strip">
+      <div class="stat-card"><div class="stat-val" id="s-posts">0</div><div class="stat-lbl">постів</div></div>
+      <div class="stat-card"><div class="stat-val" id="s-score">—</div><div class="stat-lbl">avg score</div></div>
+      <div class="stat-card"><div class="stat-val" id="s-quota">50</div><div class="stat-lbl">ліміт</div></div>
+    </div>
+    <div id="articles-list"></div>
+  </div>
+
+  <!-- TAB 2: Відео -->
+  <div class="pane" id="pane-video">
+    <div id="video-list"></div>
+    <div class="section-title" style="margin-top:4px">🎮 Кліпи (стрімери)</div>
+    <div id="clips-list"></div>
+  </div>
+
+  <!-- TAB 3: Пульт -->
+  <div class="pane" id="pane-pult">
+    <div class="section">
+      <div class="section-title">Режим роботи</div>
+      <div class="mode-row">
+        <div class="mode-btn active" id="mode-auto" onclick="setMode('auto')">🤖 Авто</div>
+        <div class="mode-btn" id="mode-human" onclick="setMode('human')">🧑 Людина</div>
+        <div class="mode-btn" id="mode-pause" onclick="setMode('pause')">⏸ Пауза</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Голос та музика</div>
+      <div class="select-row">
+        <label>Голос</label>
+        <select id="voice-select">
+          <option value="ostap">🎙 Остап (uk-UA)</option>
+          <option value="polina">🎙 Поліна (uk-UA)</option>
+          <option value="auto">🤖 Авто</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">🎵 Музика</span>
+        <div class="toggle on" id="toggle-music" onclick="toggleItem('music')"></div>
+      </div>
+      <div class="slider-row">
+        <label>BPM <span id="bpm-val">120</span></label>
+        <input type="range" id="bpm" min="80" max="180" value="120" oninput="document.getElementById('bpm-val').textContent=this.value">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Відео</div>
+      <div class="slider-row">
+        <label>Мін. якість <span id="quality-val">720</span>p</label>
+        <input type="range" id="quality-floor" min="480" max="1080" step="300" value="720" oninput="document.getElementById('quality-val').textContent=this.value">
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">🇺🇸 American mode</span>
+        <div class="toggle" id="toggle-usa" onclick="toggleItem('usa')"></div>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">⚡ Strobe effect</span>
+        <div class="toggle" id="toggle-strobe" onclick="toggleItem('strobe')"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Агенти</div>
+      <div class="agent-chips">
+        <div class="chip ok">✅ Writer</div>
+        <div class="chip ok">✅ Editor</div>
+        <div class="chip ok">✅ Checker</div>
+        <div class="chip busy">⏳ Chief</div>
+        <div class="chip ok">✅ Feeder</div>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveSettings()">💾 Зберегти налаштування</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#0a0000'); }
+
+// --- Mock data ---
+const mockArticles = [
+  { id: 1, title: 'ЄС схвалив новий пакет санкцій проти Росії', source: 'Reuters', score: 92, flags: [] },
+  { id: 2, title: 'МВФ переглянув прогноз ВВП України на 2027 рік', source: 'AP News', score: 78, flags: ['unconfirmed'] },
+  { id: 3, title: 'SpaceX запустила нову серію супутників Starlink', source: 'TechCrunch', score: 85, flags: [] },
+];
+const mockVideos = [
+  { id: 1, title: 'ЄС санкції — відеоверсія', duration: '0:45', quality: '1080p', thumb: '📺' },
+  { id: 2, title: 'МВФ прогноз — аналітика', duration: '1:12', quality: '720p', thumb: '📊' },
+];
+const mockClips = [
+  { id: 1, title: 'stray228 — неймовірний 1v5', channel: 'stray228', views: '245K', platform: 'kick' },
+  { id: 2, title: 'buster — ваншот через стіну', channel: 'buster', views: '89K', platform: 'twitch' },
+];
+
+// --- Tabs ---
+function switchTab(name, el) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pane-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+// --- Render articles ---
+function renderArticles() {
+  const list = document.getElementById('articles-list');
+  document.getElementById('s-posts').textContent = mockArticles.length;
+  const avg = Math.round(mockArticles.reduce((a,b)=>a+b.score,0)/mockArticles.length);
+  document.getElementById('s-score').textContent = avg;
+  list.innerHTML = mockArticles.map(a => `
+    <div class="article-card">
+      <div class="article-header">
+        <div class="article-title">${a.title}</div>
+        <div class="score-badge ${a.score>=85?'green':''}">${a.score}</div>
+      </div>
+      <div class="article-meta">${a.source}${a.flags.length?' · ⚠️ '+a.flags.join(', '):''}</div>
+      <div class="article-actions">
+        <button class="btn btn-pub" onclick="publishArticle(${a.id})">✅ Публікувати</button>
+        <button class="btn btn-edit" onclick="toast('✏️ Відкрий у боті для редагування')">✏️ Редагувати</button>
+        <button class="btn btn-rej" onclick="rejectArticle(${a.id})">❌ Відхилити</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// --- Render videos ---
+function renderVideos() {
+  const list = document.getElementById('video-list');
+  list.innerHTML = mockVideos.map(v => `
+    <div class="video-card">
+      <div class="video-thumb">${v.thumb}</div>
+      <div class="video-title">${v.title}</div>
+      <div class="video-meta">${v.duration} · ${v.quality}</div>
+      <div class="quality-row">
+        <span class="quality-label">Якість:</span>
+        <div class="quality-picker" id="qp-${v.id}">
+          <button class="q-btn" onclick="setQuality(${v.id},480)">480p</button>
+          <button class="q-btn active" onclick="setQuality(${v.id},720)">720p</button>
+          <button class="q-btn" onclick="setQuality(${v.id},1080)">1080p</button>
+        </div>
+        <button class="btn btn-edit" style="font-size:11px;padding:5px 10px" onclick="document.getElementById('qp-${v.id}').classList.toggle('open')">▾ ${v.quality}</button>
+      </div>
+      <div class="video-actions">
+        <button class="btn btn-dl" onclick="downloadVideo(${v.id})">⬇️ Скачати</button>
+        <button class="btn btn-desc" onclick="toast('📝 Опис надіслано в бот')">📝 Опис</button>
+        <button class="btn btn-thumb" onclick="toast('🖼 Перемальовую обкладинку…')">🖼 Обкладинка</button>
+        <button class="btn btn-usa" id="usa-${v.id}" onclick="toggleUSA(${v.id})">🇺🇸 American</button>
+      </div>
+    </div>
+  `).join('');
+
+  const clips = document.getElementById('clips-list');
+  clips.innerHTML = mockClips.map(c => `
+    <div class="article-card">
+      <div class="article-header">
+        <div class="article-title">${c.title}</div>
+        <div class="score-badge">${c.platform.toUpperCase()}</div>
+      </div>
+      <div class="article-meta">${c.channel} · 👁 ${c.views}</div>
+      <div class="article-actions">
+        <button class="btn btn-pub" onclick="toast('⬇️ Завантажую кліп…')">⬇️ Завантажити</button>
+        <button class="btn btn-edit" onclick="toast('🔄 Конвертую у вертикаль 1080×1920…')">↕️ Вертикаль</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// --- Mode ---
+let currentMode = 'auto';
+function setMode(mode) {
+  currentMode = mode;
+  ['auto','human','pause'].forEach(m => document.getElementById('mode-'+m).classList.toggle('active', m===mode));
+  if (mode === 'pause') { sendToBot({action:'set_mode', mode:'pause'}); toast('⏸ Паузу поставлено'); }
+}
+
+// --- Toggles ---
+const toggles = { music: true, usa: false, strobe: false };
+function toggleItem(key) {
+  toggles[key] = !toggles[key];
+  document.getElementById('toggle-'+key).classList.toggle('on', toggles[key]);
+}
+
+// --- Quality ---
+function setQuality(vid, q) {
+  document.querySelectorAll(`#qp-${vid} .q-btn`).forEach(b => b.classList.toggle('active', b.textContent===q+'p'));
+  toast(`✅ Якість: ${q}p`);
+}
+
+// --- USA mode ---
+const usaState = {};
+function toggleUSA(vid) {
+  usaState[vid] = !usaState[vid];
+  const btn = document.getElementById('usa-'+vid);
+  btn.classList.toggle('on', usaState[vid]);
+  btn.textContent = usaState[vid] ? '🇺🇸 American ✓' : '🇺🇸 American';
+  toast(usaState[vid] ? '🇺🇸 Адаптую для США' : '🇺🇦 Повертаю оригінал');
+}
+
+// --- Actions ---
+function publishArticle(id) {
+  sendToBot({action:'publish_article', article_id: id});
+  toast('📤 Публікую…');
+}
+function rejectArticle(id) {
+  sendToBot({action:'reject_article', article_id: id, reason:'відхилено через пульт'});
+  toast('❌ Відхилено');
+}
+function downloadVideo(id) {
+  sendToBot({action:'download_video', video_id: id, quality: 1080});
+  toast('⬇️ Завантажую 1080p…');
+}
+function saveSettings() {
+  const data = {
+    action: 'save_settings',
+    mode: currentMode,
+    voice: document.getElementById('voice-select').value,
+    bpm: parseInt(document.getElementById('bpm').value),
+    quality_floor: parseInt(document.getElementById('quality-floor').value),
+    music: toggles.music,
+    american_mode: toggles.usa,
+    strobe: toggles.strobe,
+  };
+  sendToBot(data);
+  toast('✅ Збережено!');
+}
+
+// --- Send to bot ---
+function sendToBot(data) {
+  if (tg?.sendData) {
+    tg.sendData(JSON.stringify(data));
+  } else {
+    console.log('WebApp data:', data);
+  }
+}
+
+// --- Toast ---
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// --- Real bot data ---
+window.addEventListener('message', e => {
+  try {
+    const d = JSON.parse(e.data);
+    if (d.posts !== undefined) document.getElementById('s-posts').textContent = d.posts;
+    if (d.score !== undefined) document.getElementById('s-score').textContent = d.score;
+    if (d.quota !== undefined) document.getElementById('s-quota').textContent = d.quota;
+    if (d.state) document.getElementById('dot').style.background =
+      d.state === 'working' ? '#22c55e' : d.state === 'sleeping' ? '#eab308' : '#6b7280';
+  } catch {}
+});
+
+// Init
+renderArticles();
+renderVideos();
+</script>
+</body>
+</html>
