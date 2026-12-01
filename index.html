@@ -7,14 +7,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
-    --red: #CC0000;
-    --red-dark: #990000;
-    --bg: #0a0000;
-    --bg2: #150000;
-    --bg3: #1e0000;
-    --text: #f0e0e0;
-    --muted: #9a7070;
-    --border: #3a1010;
+    --accent: #f97316;
+    --accent-dark: #c2510a;
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2535;
+    --text: #e8eaf0;
+    --muted: #6b7a99;
+    --border: #252f42;
     --green: #22c55e;
     --yellow: #eab308;
     --blue: #3b82f6;
@@ -24,16 +24,16 @@
   body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
 
   /* Header */
-  .header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 16px 0; flex-shrink: 0; }
+  .header { background: var(--bg2); border-bottom: 2px solid var(--accent); padding: 10px 16px 0; flex-shrink: 0; }
   .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .logo { font-size: 15px; font-weight: 700; color: var(--red); letter-spacing: 0.5px; }
+  .logo { font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
   .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
 
   /* Tabs */
   .tabs { display: flex; gap: 2px; }
   .tab { flex: 1; padding: 8px 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; transition: all .2s; letter-spacing: 0.3px; }
-  .tab.active { color: var(--red); border-bottom-color: var(--red); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
   /* Content */
   .content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -43,26 +43,41 @@
   /* Stats strip */
   .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 8px; text-align: center; }
-  .stat-val { font-size: 20px; font-weight: 700; color: var(--red); line-height: 1; }
+  .stat-val { font-size: 20px; font-weight: 700; color: var(--accent); line-height: 1; }
   .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; }
 
   /* Article card */
   .article-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
   .article-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .article-title { font-size: 13px; font-weight: 600; line-height: 1.4; flex: 1; }
-  .score-badge { background: var(--red-dark); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
-  .score-badge.green { background: #15532e; color: var(--green); }
+  .score-badge { background: #2a1a0a; color: var(--accent); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--accent-dark); }
+  .score-badge.green { background: #0a2a1a; color: var(--green); border-color: #15532e; }
   .article-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
   .article-actions { display: flex; gap: 6px; flex-wrap: wrap; }
   .btn { padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; transition: opacity .15s; }
   .btn:active { opacity: .75; }
-  .btn-pub { background: var(--red); color: #fff; }
+  .btn-pub { background: var(--accent); color: #fff; }
   .btn-edit { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
   .btn-rej { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
 
+  /* Ready to upload section */
+  .ready-section { background: var(--bg2); border: 1px solid var(--accent); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .ready-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .ready-title { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+  .ready-count { background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+  .ready-list { display: flex; flex-direction: column; gap: 8px; }
+  .ready-item { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px; }
+  .ready-thumb { width: 48px; height: 48px; border-radius: 6px; background: #0f1a2e; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .ready-info { flex: 1; min-width: 0; }
+  .ready-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ready-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .ready-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .btn-upload { background: var(--accent); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; }
+  .btn-upload:active { opacity: .8; }
+
   /* Video card */
   .video-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-  .video-thumb { width: 100%; height: 160px; background: var(--bg3); border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .video-thumb { width: 100%; height: 140px; background: var(--bg3); border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
   .video-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
   .video-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
   .quality-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -70,12 +85,12 @@
   .quality-picker { display: none; gap: 6px; }
   .quality-picker.open { display: flex; }
   .q-btn { padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--bg3); color: var(--text); cursor: pointer; }
-  .q-btn.active { border-color: var(--red); color: var(--red); }
+  .q-btn.active { border-color: var(--accent); color: var(--accent); }
   .video-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .btn-dl { background: var(--red); color: #fff; }
+  .btn-dl { background: var(--accent); color: #fff; }
   .btn-desc { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
   .btn-thumb { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-  .btn-usa { background: #1a2a4a; color: #60a5fa; border: 1px solid #1e3a6e; }
+  .btn-usa { background: #0f1a2e; color: #60a5fa; border: 1px solid #1e3a6e; }
   .btn-usa.on { background: #1e3a6e; color: #93c5fd; }
 
   /* Pult pane */
@@ -83,16 +98,16 @@
   .section-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
   .mode-row { display: flex; gap: 6px; }
   .mode-btn { flex: 1; padding: 10px 6px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; border: 1px solid var(--border); background: var(--bg3); color: var(--muted); cursor: pointer; transition: all .2s; }
-  .mode-btn.active { border-color: var(--red); color: var(--text); background: #2a0000; }
+  .mode-btn.active { border-color: var(--accent); color: var(--text); background: #2a1a0a; }
   .slider-row { margin-bottom: 10px; }
   .slider-row label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
   .slider-row label span { color: var(--text); font-weight: 600; }
-  input[type=range] { width: 100%; accent-color: var(--red); height: 4px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); height: 4px; }
   .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
   .toggle-row:last-child { border-bottom: none; }
   .toggle-label { font-size: 13px; }
   .toggle { width: 40px; height: 22px; background: var(--bg3); border-radius: 11px; border: 1px solid var(--border); position: relative; cursor: pointer; transition: background .2s; }
-  .toggle.on { background: var(--red); border-color: var(--red); }
+  .toggle.on { background: var(--accent); border-color: var(--accent-dark); }
   .toggle::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; background:#fff; border-radius:50%; transition: left .2s; }
   .toggle.on::after { left:20px; }
   .select-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
@@ -101,12 +116,15 @@
   .agent-chips { display: flex; gap: 6px; flex-wrap: wrap; }
   .chip { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--bg3); color: var(--muted); }
   .chip.ok { border-color: #15532e; color: var(--green); background: #0a2a1a; }
-  .chip.busy { border-color: #713f12; color: var(--yellow); background: #1a0f00; }
-  .save-btn { width: 100%; padding: 13px; background: var(--red); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 12px; letter-spacing: 0.5px; }
+  .chip.busy { border-color: #713f12; color: var(--yellow); background: #1a1000; }
+  .save-btn { width: 100%; padding: 13px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 12px; letter-spacing: 0.5px; }
   .save-btn:active { opacity: .8; }
 
+  /* Divider */
+  .divider-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 4px 0 10px; }
+
   /* Toast */
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: #222; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: transform .3s; z-index: 999; border: 1px solid var(--border); }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--bg3); color: var(--text); padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: transform .3s; z-index: 999; border: 1px solid var(--accent); }
   .toast.show { transform: translateX(-50%) translateY(0); }
 </style>
 </head>
@@ -138,8 +156,22 @@
 
   <!-- TAB 2: Відео -->
   <div class="pane" id="pane-video">
+
+    <!-- ГОТОВІ ДО ЗАВАНТАЖЕННЯ — завжди видимі, 3 шт -->
+    <div class="ready-section">
+      <div class="ready-header">
+        <div class="ready-title">🚀 Готові до завантаження</div>
+        <div class="ready-count" id="ready-count">3</div>
+      </div>
+      <div class="ready-list" id="ready-list"></div>
+    </div>
+
+    <!-- Всі відео -->
+    <div class="divider-label">📹 Всі відео</div>
     <div id="video-list"></div>
-    <div class="section-title" style="margin-top:4px">🎮 Кліпи (стрімери)</div>
+
+    <!-- Кліпи -->
+    <div class="divider-label" style="margin-top:4px">🎮 Кліпи (стрімери)</div>
     <div id="clips-list"></div>
   </div>
 
@@ -210,7 +242,7 @@
 
 <script>
 const tg = window.Telegram?.WebApp;
-if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#0a0000'); }
+if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#0f1117'); }
 
 // --- Mock data ---
 const mockArticles = [
@@ -221,10 +253,18 @@ const mockArticles = [
 const mockVideos = [
   { id: 1, title: 'ЄС санкції — відеоверсія', duration: '0:45', quality: '1080p', thumb: '📺' },
   { id: 2, title: 'МВФ прогноз — аналітика', duration: '1:12', quality: '720p', thumb: '📊' },
+  { id: 3, title: 'SpaceX Starlink — відео', duration: '0:58', quality: '1080p', thumb: '🚀' },
 ];
 const mockClips = [
   { id: 1, title: 'stray228 — неймовірний 1v5', channel: 'stray228', views: '245K', platform: 'kick' },
   { id: 2, title: 'buster — ваншот через стіну', channel: 'buster', views: '89K', platform: 'twitch' },
+];
+
+// Готові до завантаження — завжди 3 шт
+const mockReady = [
+  { id: 1, title: 'ЄС санкції — відеоверсія', duration: '0:45', quality: '1080p', thumb: '📺', platform: 'TG' },
+  { id: 2, title: 'МВФ прогноз — аналітика', duration: '1:12', quality: '720p', thumb: '📊', platform: 'TG' },
+  { id: 3, title: 'SpaceX Starlink — відео', duration: '0:58', quality: '1080p', thumb: '🚀', platform: 'TG' },
 ];
 
 // --- Tabs ---
@@ -233,6 +273,24 @@ function switchTab(name, el) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('pane-' + name).classList.add('active');
   el.classList.add('active');
+}
+
+// --- Render ready to upload ---
+function renderReady() {
+  const list = document.getElementById('ready-list');
+  document.getElementById('ready-count').textContent = mockReady.length;
+  list.innerHTML = mockReady.map(v => `
+    <div class="ready-item">
+      <div class="ready-thumb">${v.thumb}</div>
+      <div class="ready-info">
+        <div class="ready-name">${v.title}</div>
+        <div class="ready-meta">${v.duration} · ${v.quality} · ${v.platform}</div>
+      </div>
+      <div class="ready-actions">
+        <button class="btn-upload" onclick="uploadVideo(${v.id})">⬆️ Upload</button>
+      </div>
+    </div>
+  `).join('');
 }
 
 // --- Render articles ---
@@ -331,6 +389,10 @@ function toggleUSA(vid) {
 }
 
 // --- Actions ---
+function uploadVideo(id) {
+  sendToBot({action:'upload_video', video_id: id});
+  toast('🚀 Завантажую в канал…');
+}
 function publishArticle(id) {
   sendToBot({action:'publish_article', article_id: id});
   toast('📤 Публікую…');
@@ -384,10 +446,16 @@ window.addEventListener('message', e => {
     if (d.quota !== undefined) document.getElementById('s-quota').textContent = d.quota;
     if (d.state) document.getElementById('dot').style.background =
       d.state === 'working' ? '#22c55e' : d.state === 'sleeping' ? '#eab308' : '#6b7280';
+    if (d.ready_videos) {
+      mockReady.length = 0;
+      d.ready_videos.forEach(v => mockReady.push(v));
+      renderReady();
+    }
   } catch {}
 });
 
 // Init
+renderReady();
 renderArticles();
 renderVideos();
 </script>
