@@ -6,102 +6,45 @@
 <title>Agency Pult</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --bg:    #07090d;
-  --s1:    #0c0f17;
-  --s2:    #10141e;
-  --s3:    #151a26;
-  --s4:    #1a2030;
-  --s5:    #202740;
-  --ln:    rgba(255,255,255,.055);
-  --ln2:   rgba(255,255,255,.1);
-  --t1:    #eceef5;
-  --t2:    #7e8699;
-  --t3:    #3e4457;
-  --ac:    #f97316;
-  --acl:   rgba(249,115,22,.14);
-  --acm:   rgba(249,115,22,.26);
-  --g:     #22c55e;
-  --gl:    rgba(34,197,94,.13);
-  --y:     #eab308;
-  --yl:    rgba(234,179,8,.13);
-  --r:     #f43f5e;
-  --rl:    rgba(244,63,94,.13);
-  --b:     #60a5fa;
-  --bl:    rgba(96,165,250,.13);
-  --rad:   10px;
-  --radl:  14px;
-  --radxl: 18px;
+  --bg:#07090d;--s1:#0c0f17;--s2:#10141e;--s3:#151a26;--s4:#1a2030;--s5:#202740;
+  --ln:rgba(255,255,255,.055);--ln2:rgba(255,255,255,.1);
+  --t1:#eceef5;--t2:#7e8699;--t3:#3e4457;
+  --ac:#f97316;--acl:rgba(249,115,22,.14);--acm:rgba(249,115,22,.26);
+  --g:#22c55e;--gl:rgba(34,197,94,.13);
+  --y:#eab308;--yl:rgba(234,179,8,.13);
+  --r:#f43f5e;--rl:rgba(244,63,94,.13);
+  --b:#60a5fa;--bl:rgba(96,165,250,.13);
+  --rad:10px;--radl:14px;
 }
-
 html,body{height:100%;background:var(--bg);color:var(--t1);font-family:'Inter',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
-
-/* APP SHELL */
 #app{display:flex;flex-direction:column;height:100dvh}
 
-/* ═══ HEADER ═══ */
-header{
-  display:flex;align-items:center;gap:10px;
-  padding:0 14px;height:52px;
-  background:var(--s1);border-bottom:1px solid var(--ln);
-  flex-shrink:0;position:relative;z-index:10;
-}
-.hlogo{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
-.hmark{
-  width:28px;height:28px;border-radius:8px;flex-shrink:0;
-  background:var(--ac);display:flex;align-items:center;justify-content:center;
-  font-size:14px;font-weight:800;color:#fff;letter-spacing:-.5px;
-  box-shadow:0 0 20px rgba(249,115,22,.35),0 2px 8px rgba(249,115,22,.2);
-  transition:box-shadow .3s;
-}
-.hmark:hover{box-shadow:0 0 30px rgba(249,115,22,.5),0 2px 12px rgba(249,115,22,.3)}
+/* HEADER */
+header{display:flex;align-items:center;gap:10px;padding:0 14px;height:52px;background:var(--s1);border-bottom:1px solid var(--ln);flex-shrink:0;position:relative;z-index:10}
+.hmark{width:28px;height:28px;border-radius:8px;flex-shrink:0;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;box-shadow:0 0 20px rgba(249,115,22,.35)}
 .htitle{font-size:14px;font-weight:700;letter-spacing:-.3px}
 .htitle span{color:var(--ac)}
-.hsub{font-size:10px;color:var(--t3);letter-spacing:.01em}
-.hright{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.hpill{
-  display:flex;align-items:center;gap:5px;
-  background:var(--s3);border:1px solid var(--ln2);border-radius:20px;
-  padding:5px 10px;font-size:11px;color:var(--t2);
-}
-.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hsub{font-size:10px;color:var(--t3)}
+.hpill{display:flex;align-items:center;gap:5px;background:var(--s3);border:1px solid var(--ln2);border-radius:20px;padding:5px 10px;font-size:11px;color:var(--t2)}
+.dot{width:6px;height:6px;border-radius:50%}
 .dot.on{background:var(--g);box-shadow:0 0 8px var(--g);animation:blink 2.5s ease-in-out infinite}
-.dot.off{background:var(--r)}
-@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 8px var(--g)}50%{opacity:.5;box-shadow:0 0 3px var(--g)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
 
-/* ═══ TABS ═══ */
-nav{
-  display:flex;background:var(--s1);
-  border-bottom:1px solid var(--ln);flex-shrink:0;
-}
-.tb{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
-  height:44px;cursor:pointer;position:relative;
-  font-size:11px;font-weight:500;color:var(--t3);
-  border:none;background:none;transition:color .18s;
-  -webkit-tap-highlight-color:transparent;padding:0 4px;
-  font-family:inherit;
-}
+/* TABS */
+nav{display:flex;background:var(--s1);border-bottom:1px solid var(--ln);flex-shrink:0}
+.tb{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;cursor:pointer;position:relative;font-size:11px;font-weight:500;color:var(--t3);border:none;background:none;transition:color .18s;-webkit-tap-highlight-color:transparent;padding:0 4px;font-family:inherit}
 .tb .ico{font-size:13px;transition:transform .2s}
 .tb.on{color:var(--t1)}
 .tb.on .ico{transform:scale(1.15)}
-.tb.on::after{
-  content:'';position:absolute;bottom:0;left:16px;right:16px;height:2px;
-  background:var(--ac);border-radius:2px 2px 0 0;
-}
+.tb.on::after{content:'';position:absolute;bottom:0;left:16px;right:16px;height:2px;background:var(--ac);border-radius:2px 2px 0 0}
 .tb:hover:not(.on){color:var(--t2)}
-.tbadge{
-  font-size:9px;font-weight:700;padding:1px 5px;border-radius:20px;
-  background:var(--ac);color:#fff;line-height:1.6;min-width:16px;text-align:center;
-  transition:transform .2s,background .2s;
-}
+.tbadge{font-size:9px;font-weight:700;padding:1px 5px;border-radius:20px;background:var(--ac);color:#fff;line-height:1.6;min-width:16px;text-align:center;transition:transform .2s}
 .tbadge.bump{animation:bump .25s cubic-bezier(.4,0,.2,1)}
 @keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 
-/* ═══ SCROLL BODY ═══ */
+/* SCROLL PANE */
 .pane{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px;background:var(--bg)}
 .pane::-webkit-scrollbar{width:2px}
 .pane::-webkit-scrollbar-thumb{background:var(--s4);border-radius:2px}
@@ -111,101 +54,58 @@ nav{
 .sha{font-size:11px;color:var(--ac);font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0;transition:opacity .15s}
 .sha:hover{opacity:.7}
 
-/* ═══ KPI ROW ═══ */
+/* KPI */
 .krow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.kcard{
-  background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);
-  padding:13px 14px;transition:border-color .2s;
-}
+.kcard{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);padding:13px 14px;transition:border-color .2s}
 .kcard:hover{border-color:var(--ln2)}
-.kv{font-size:24px;font-weight:800;letter-spacing:-.8px;color:var(--t1);line-height:1}
+.kv{font-size:24px;font-weight:800;letter-spacing:-.8px;line-height:1}
 .kl{font-size:11px;color:var(--t3);margin-top:3px}
 .kd{font-size:11px;font-weight:600;margin-top:5px;display:flex;align-items:center;gap:3px}
 .kd.up{color:var(--g)}.kd.dn{color:var(--r)}.kd.ne{color:var(--t3)}
 
-/* ═══ SEARCH ═══ */
-.sbar{
-  display:flex;align-items:center;gap:8px;
-  background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);
-  padding:9px 12px;margin-bottom:10px;
-  transition:border-color .2s;
-}
+/* SEARCH */
+.sbar{display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);padding:9px 12px;margin-bottom:10px;transition:border-color .2s}
 .sbar:focus-within{border-color:rgba(249,115,22,.4)}
 .sbar input{flex:1;border:none;background:none;color:var(--t1);font-size:13px;font-family:inherit;outline:none}
 .sbar input::placeholder{color:var(--t3)}
 .sico{font-size:14px;color:var(--t3)}
 
-/* FILTER CHIPS */
+/* CHIPS */
 .chips{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
 .chips::-webkit-scrollbar{display:none}
-.chip{
-  padding:5px 11px;border-radius:20px;border:1px solid var(--ln2);
-  background:var(--s2);color:var(--t2);font-size:11px;font-weight:500;
-  cursor:pointer;white-space:nowrap;transition:all .15s;font-family:inherit;flex-shrink:0;
-}
+.chip{padding:5px 11px;border-radius:20px;border:1px solid var(--ln2);background:var(--s2);color:var(--t2);font-size:11px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s;font-family:inherit;flex-shrink:0}
 .chip.on{background:var(--acl);color:var(--ac);border-color:rgba(249,115,22,.35)}
 
-/* ═══ ARTICLE CARD ═══ */
-.ac{
-  background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);
-  margin-bottom:8px;overflow:hidden;
-  transition:border-color .2s,box-shadow .2s;
-  animation:fadeUp .22s ease both;
-}
+/* ARTICLE CARD */
+.ac{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);margin-bottom:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s;animation:fadeUp .22s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .ac:hover{border-color:var(--ln2);box-shadow:0 4px 20px rgba(0,0,0,.35)}
 .ac.fly-out{animation:flyOut .28s ease forwards}
 @keyframes flyOut{to{opacity:0;transform:translateX(20px) scale(.97)}}
 .ac.fly-pub{animation:flyPub .32s ease forwards}
 @keyframes flyPub{to{opacity:0;transform:translateX(-20px) scale(.96)}}
-
 .ah{padding:12px 13px 0}
 .ameta{display:flex;align-items:center;gap:5px;margin-bottom:7px;flex-wrap:wrap}
-.sc{font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;line-height:1.6;position:relative}
+.sc{font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;line-height:1.6}
 .sc.hi{background:var(--gl);color:var(--g)}.sc.mi{background:var(--yl);color:var(--y)}.sc.lo{background:var(--rl);color:var(--r)}
 .sc.hi.pulse{animation:scorePulse 2s ease-in-out infinite}
-@keyframes scorePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.0)}50%{box-shadow:0 0 0 4px rgba(34,197,94,.18)}}
+@keyframes scorePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 0 0 4px rgba(34,197,94,.18)}}
 .src{font-size:11px;color:var(--t3);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbg{
-  font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;
-  background:var(--s3);color:var(--t2);flex-shrink:0;cursor:pointer;
-  border:1px solid var(--ln2);transition:all .15s;
-}
+.tbg{font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--s3);color:var(--t2);flex-shrink:0;cursor:pointer;border:1px solid var(--ln2);transition:all .15s}
 .tbg:hover{border-color:var(--ac);color:var(--ac)}
 .flag{font-size:10px;padding:2px 7px;border-radius:5px;background:var(--yl);color:var(--y);border:1px solid rgba(234,179,8,.25);flex-shrink:0;font-weight:600}
-.atitle{
-  font-size:13px;font-weight:600;line-height:1.5;color:var(--t1);
-  letter-spacing:-.1px;margin-bottom:10px;cursor:pointer;transition:color .15s;
-}
+.atitle{font-size:13px;font-weight:600;line-height:1.5;color:var(--t1);letter-spacing:-.1px;margin-bottom:10px;cursor:pointer;transition:color .15s}
 .atitle:hover{color:var(--ac)}
-
-/* actions */
-.aact{
-  display:flex;gap:5px;padding:9px 13px 11px;
-  border-top:1px solid var(--ln);flex-wrap:wrap;
-}
-
-/* preview / edit */
+.aact{display:flex;gap:5px;padding:9px 13px 11px;border-top:1px solid var(--ln);flex-wrap:wrap}
 .aprev,.aedit{display:none;padding:12px 13px;border-top:1px solid var(--ln);background:var(--s2);font-size:12px;line-height:1.65;color:var(--t2)}
 .aprev.open,.aedit.open{display:block;animation:fadeIn .18s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.etx{
-  width:100%;min-height:80px;background:var(--s3);border:1px solid var(--ln2);
-  border-radius:8px;color:var(--t1);font-size:12px;line-height:1.65;
-  padding:9px 11px;font-family:inherit;resize:vertical;outline:none;
-}
+.etx{width:100%;min-height:80px;background:var(--s3);border:1px solid var(--ln2);border-radius:8px;color:var(--t1);font-size:12px;line-height:1.65;padding:9px 11px;font-family:inherit;resize:vertical;outline:none}
 .etx:focus{border-color:var(--ac)}
 .eact{display:flex;gap:6px;margin-top:8px}
 
-/* ═══ BUTTONS ═══ */
-.btn{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:7px 13px;border-radius:7px;border:none;
-  font-size:11px;font-weight:600;cursor:pointer;
-  transition:opacity .15s,transform .1s,box-shadow .2s;
-  font-family:inherit;letter-spacing:.01em;white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;
-}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:7px;border:none;font-size:11px;font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s,box-shadow .2s;font-family:inherit;letter-spacing:.01em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.95)}
 .btn-p{background:var(--ac);color:#fff;box-shadow:0 2px 10px rgba(249,115,22,.25)}
 .btn-p:hover{box-shadow:0 4px 16px rgba(249,115,22,.4);opacity:.92}
@@ -216,34 +116,58 @@ nav{
 .btn-d:hover{opacity:.8}
 .btn-sm{padding:5px 10px;font-size:10px;border-radius:6px}
 .btn-xs{padding:4px 8px;font-size:10px;border-radius:5px}
-.btn-ico{padding:7px 9px}
 
-/* ═══ EMPTY STATE ═══ */
+/* EMPTY */
 .empty{display:flex;flex-direction:column;align-items:center;padding:50px 20px;text-align:center}
 .empty-ico{font-size:40px;margin-bottom:14px;animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .empty-t{font-size:14px;font-weight:700;color:var(--t2);margin-bottom:5px}
 .empty-s{font-size:12px;color:var(--t3)}
 
-/* ═══ LAST PUBLISHED ═══ */
-.lpub{
-  background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);
-  padding:12px 13px;margin-bottom:12px;
-  display:flex;align-items:center;gap:10px;
-}
-.lpub-ico{font-size:20px}
+/* LAST PUBLISHED */
+.lpub{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);padding:12px 13px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .lpub-info{flex:1;min-width:0}
-.lpub-t{font-size:12px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpub-t{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lpub-m{font-size:10px;color:var(--t3);margin-top:2px}
 .lpub-b{font-size:9px;font-weight:700;padding:3px 8px;border-radius:5px;background:var(--gl);color:var(--g);flex-shrink:0}
 
-/* ═══ VIDEO CARDS ═══ */
-.vcard{
-  background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);
-  display:flex;gap:12px;padding:11px 13px;align-items:center;
-  margin-bottom:8px;transition:border-color .2s;
-  animation:fadeUp .22s ease both;
-}
+/* PLAN */
+.srow{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--ln)}
+.srow:last-child{border-bottom:none}
+.stime{font-size:12px;font-weight:800;color:var(--t1);min-width:38px;letter-spacing:-.3px}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sdot.or{background:var(--ac)}.sdot.gr{background:var(--g)}.sdot.bl{background:var(--b)}
+.sinfo{flex:1;min-width:0}
+.st{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss{font-size:10px;color:var(--t3);margin-top:1px}
+.sstatus{font-size:9px;font-weight:700;padding:3px 7px;border-radius:5px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.sstatus.q{background:var(--s4);color:var(--t2)}.sstatus.r{background:var(--gl);color:var(--g)}.sstatus.d{background:var(--bl);color:var(--b)}.sstatus.dn{background:var(--s3);color:var(--t3)}
+
+/* PROGRESS */
+.pw{margin-bottom:10px}
+.pl{display:flex;justify-content:space-between;margin-bottom:5px}
+.pl span:first-child{font-size:11px;color:var(--t2)}
+.pl span:last-child{font-size:11px;font-weight:700}
+.pt{height:3px;background:var(--s4);border-radius:3px;overflow:hidden}
+.pf{height:100%;border-radius:3px;background:var(--ac);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.pf.g{background:var(--g)}.pf.b{background:var(--b)}
+
+/* CARD */
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);overflow:hidden}
+.cardp{padding:14px}
+.mb12{margin-bottom:12px}
+.dv{height:1px;background:var(--ln);margin:14px 0}
+
+/* ══ ВІДЕО ══ */
+/* Platform selector */
+.plat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:14px}
+.plat-btn{padding:10px 6px;border-radius:9px;border:1px solid var(--ln2);background:var(--s3);color:var(--t2);font-size:11px;font-weight:600;cursor:pointer;text-align:center;transition:all .18s;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px}
+.plat-btn .pico{font-size:18px}
+.plat-btn.on{background:var(--acl);color:var(--ac);border-color:rgba(249,115,22,.35)}
+.plat-btn:hover:not(.on){border-color:var(--ln2);color:var(--t1)}
+
+/* Video card */
+.vcard{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);display:flex;gap:12px;padding:11px 13px;align-items:flex-start;margin-bottom:8px;transition:border-color .2s;animation:fadeUp .22s ease both}
 .vcard:hover{border-color:var(--ln2)}
 .vthumb{width:48px;height:48px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px}
 .vt1{background:linear-gradient(135deg,#1e293b,#0f172a)}
@@ -251,193 +175,165 @@ nav{
 .vt3{background:linear-gradient(135deg,#0d1b2a,#1b2838)}
 .vt4{background:linear-gradient(135deg,#1a0a2e,#2d1b69)}
 .vinfo{flex:1;min-width:0}
-.vt{font-size:12px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.vt{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
 .vm{font-size:10px;color:var(--t3)}
 .vstats{font-size:10px;color:var(--t2);margin-top:2px}
-.vright{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.vright{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
 .vstatus{font-size:9px;font-weight:700;padding:3px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em}
 .vstatus.r{background:var(--gl);color:var(--g)}
 .vstatus.p{background:var(--yl);color:var(--y)}
 .vstatus.d{background:var(--acl);color:var(--ac)}
 
-/* ═══ PLAN ═══ */
-.srow{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--ln)}
-.srow:last-child{border-bottom:none}
-.stime{font-size:12px;font-weight:800;color:var(--t1);min-width:38px;letter-spacing:-.3px}
-.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.sdot.or{background:var(--ac)}.sdot.gr{background:var(--g)}.sdot.bl{background:var(--b)}
-.sinfo{flex:1;min-width:0}
-.st{font-size:12px;font-weight:500;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ss{font-size:10px;color:var(--t3);margin-top:1px}
-.sstatus{font-size:9px;font-weight:700;padding:3px 7px;border-radius:5px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
-.sstatus.q{background:var(--s4);color:var(--t2)}
-.sstatus.r{background:var(--gl);color:var(--g)}
-.sstatus.d{background:var(--bl);color:var(--b)}
-.sstatus.dn{background:var(--s3);color:var(--t3)}
+/* Upload info box */
+.upload-info{background:var(--s2);border:1px solid var(--ln);border-radius:var(--radl);padding:13px 14px;margin-bottom:14px}
+.upload-info-t{font-size:12px;font-weight:600;margin-bottom:4px}
+.upload-info-s{font-size:11px;color:var(--t3);line-height:1.6}
+.upload-steps{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.upload-step{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--t2)}
+.step-num{width:18px;height:18px;border-radius:50%;background:var(--s4);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;color:var(--t3)}
+.step-num.done{background:var(--gl);color:var(--g)}
 
-/* PROGRESS */
-.pw{margin-bottom:12px}
-.pl{display:flex;justify-content:space-between;margin-bottom:5px}
-.pl span:first-child{font-size:11px;color:var(--t2)}
-.pl span:last-child{font-size:11px;font-weight:700;color:var(--t1)}
-.pt{height:3px;background:var(--s4);border-radius:3px;overflow:hidden}
-.pf{height:100%;border-radius:3px;background:var(--ac);transition:width .8s cubic-bezier(.4,0,.2,1)}
-.pf.g{background:var(--g)}.pf.b{background:var(--b)}
+/* Stats source tag */
+.stats-note{font-size:10px;color:var(--t3);display:flex;align-items:center;gap:4px;margin-top:2px}
 
-/* ═══ PULT ═══ */
-.mrow{display:flex;gap:6px;margin-bottom:14px}
-.mbtn{
-  flex:1;padding:10px 6px;border-radius:9px;border:1px solid var(--ln2);
-  background:var(--s3);color:var(--t2);font-size:11px;font-weight:600;
-  cursor:pointer;text-align:center;transition:all .18s;font-family:inherit;
-}
-.mbtn.on{background:var(--acl);color:var(--ac);border-color:rgba(249,115,22,.35);box-shadow:0 0 16px rgba(249,115,22,.12)}
-
-/* CTRL ROW */
+/* ══ ПУЛЬТ ══ */
+.ctrl-section{margin-bottom:20px}
 .cr{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ln);gap:12px}
 .cr:last-child{border-bottom:none}
 .cl{flex:1;min-width:0}
-.clabel{font-size:12px;font-weight:500;color:var(--t1)}
-.csub{font-size:10px;color:var(--t3);margin-top:1px}
-
-/* TOGGLE */
+.clabel{font-size:12px;font-weight:500}
+.csub{font-size:10px;color:var(--t3);margin-top:1px;line-height:1.4}
 .tog{position:relative;width:38px;height:21px;flex-shrink:0}
 .tog input{opacity:0;width:0;height:0}
 .togtr{position:absolute;inset:0;border-radius:11px;background:var(--s4);border:1px solid var(--ln2);transition:all .2s;cursor:pointer}
 .tog input:checked+.togtr{background:var(--ac);border-color:var(--ac);box-shadow:0 0 10px rgba(249,115,22,.3)}
 .togtr::after{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .2s}
 .tog input:checked+.togtr::after{transform:translateX(17px)}
-
-/* RANGE */
 .rng{-webkit-appearance:none;appearance:none;flex:1;height:3px;border-radius:3px;background:var(--s4);cursor:pointer;outline:none}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac);border:2px solid var(--bg);box-shadow:0 0 10px rgba(249,115,22,.4)}
 .rv{font-size:11px;font-weight:700;color:var(--t2);min-width:30px;text-align:right}
-
-/* SELECT */
 .sel{background:var(--s3);border:1px solid var(--ln2);border-radius:7px;color:var(--t1);font-size:11px;padding:6px 9px;font-family:inherit;cursor:pointer;outline:none}
 .sel:focus{border-color:var(--ac)}
+.spill{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--t3);padding:2px 7px;background:var(--s3);border-radius:5px;border:1px solid var(--ln)}
 
-/* AGENT GRID */
+/* Mode buttons */
+.mrow{display:flex;gap:6px;margin-bottom:14px}
+.mbtn{flex:1;padding:10px 6px;border-radius:9px;border:1px solid var(--ln2);background:var(--s3);color:var(--t2);font-size:11px;font-weight:600;cursor:pointer;text-align:center;transition:all .18s;font-family:inherit}
+.mbtn.on{background:var(--acl);color:var(--ac);border-color:rgba(249,115,22,.35);box-shadow:0 0 16px rgba(249,115,22,.12)}
+
+/* Agent grid */
 .agrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
-.agcard{
-  background:var(--s2);border:1px solid var(--ln);border-radius:var(--rad);
-  padding:11px;cursor:pointer;transition:all .18s;
-}
+.agcard{background:var(--s2);border:1px solid var(--ln);border-radius:var(--rad);padding:11px;cursor:pointer;transition:all .18s}
 .agcard:hover{border-color:var(--ln2);transform:translateY(-1px)}
 .agcard:active{transform:scale(.98)}
 .agtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-.agname{font-size:12px;font-weight:600;color:var(--t1)}
+.agname{font-size:12px;font-weight:600}
 .agind{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.agind.ok{background:var(--g);box-shadow:0 0 8px var(--g)}
-.agind.busy{background:var(--y);animation:blink 1.5s ease-in-out infinite}
-.agind.off{background:var(--t3)}
+.agind.ok{background:var(--g);box-shadow:0 0 8px var(--g)}.agind.busy{background:var(--y);animation:blink 1.5s ease-in-out infinite}.agind.off{background:var(--t3)}
 .agdesc{font-size:10px;color:var(--t3)}
 .agact{font-size:10px;color:var(--ac);font-weight:600;margin-top:5px}
 
-/* SAVE BTN */
-.savebtn{
-  width:100%;padding:14px;border-radius:var(--radl);border:none;
-  font-size:13px;font-weight:800;letter-spacing:.02em;cursor:pointer;font-family:inherit;
-  background:var(--ac);color:#fff;
-  box-shadow:0 4px 24px rgba(249,115,22,.35);
-  transition:box-shadow .2s,transform .1s;
-  position:relative;overflow:hidden;
-}
-.savebtn::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 50%);
-}
+/* Save btn */
+.savebtn{width:100%;padding:14px;border-radius:var(--radl);border:none;font-size:13px;font-weight:800;letter-spacing:.02em;cursor:pointer;font-family:inherit;background:var(--ac);color:#fff;box-shadow:0 4px 24px rgba(249,115,22,.35);transition:box-shadow .2s,transform .1s;position:relative;overflow:hidden}
+.savebtn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 50%)}
 .savebtn:hover{box-shadow:0 6px 32px rgba(249,115,22,.5)}
 .savebtn:active{transform:scale(.99)}
 
-/* DIVIDER */
-.dv{height:1px;background:var(--ln);margin:14px 0}
-.mb12{margin-bottom:12px}
-.mb8{margin-bottom:8px}
+/* ══ ПРОФІЛЬ / НАЛАШТУВАННЯ ══ */
+.profile-header{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+.avatar{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--ac),#fb923c);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;font-weight:800;color:#fff}
+.channel-name{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.channel-handle{font-size:12px;color:var(--ac);margin-top:1px}
+.channel-meta{font-size:11px;color:var(--t3);margin-top:3px}
 
-/* CARD */
-.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);overflow:hidden}
-.cardp{padding:14px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.stat-block{background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);padding:11px;text-align:center}
+.stat-v{font-size:20px;font-weight:800;letter-spacing:-.5px}
+.stat-l{font-size:10px;color:var(--t3);margin-top:2px}
 
-/* STAT PILL */
-.spill{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--t3);padding:2px 7px;background:var(--s3);border-radius:5px;border:1px solid var(--ln)}
+/* Settings groups */
+.set-group{background:var(--s1);border:1px solid var(--ln);border-radius:var(--radl);overflow:hidden;margin-bottom:10px}
+.set-group-title{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);padding:12px 14px 8px;border-bottom:1px solid var(--ln)}
 
-/* ═══ MODAL ═══ */
-.ov{
-  position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
-  display:flex;align-items:flex-end;z-index:100;
-  opacity:0;pointer-events:none;transition:opacity .22s;
-}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--ln);gap:12px;cursor:pointer;transition:background .15s}
+.set-row:last-child{border-bottom:none}
+.set-row:hover{background:var(--s2)}
+.set-row-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.set-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.set-ico.or{background:var(--acl)}.set-ico.gr{background:var(--gl)}.set-ico.bl{background:var(--bl)}.set-ico.re{background:var(--rl)}.set-ico.ye{background:var(--yl)}.set-ico.pu{background:rgba(167,139,250,.13)}
+.set-label{font-size:12px;font-weight:500}
+.set-sub{font-size:10px;color:var(--t3);margin-top:1px}
+.set-arrow{color:var(--t3);font-size:12px}
+.set-val{font-size:11px;color:var(--t2);margin-right:4px}
+.set-badge{font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--acl);color:var(--ac)}
+.set-badge.new{background:var(--gl);color:var(--g)}
+
+/* Platforms connected */
+.plat-connected{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px}
+.plat-chip{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:8px;border:1px solid var(--ln2);background:var(--s2);font-size:11px;font-weight:500;cursor:pointer;transition:all .15s}
+.plat-chip.conn{border-color:rgba(34,197,94,.3);background:var(--gl);color:var(--g)}
+.plat-chip:not(.conn){color:var(--t3)}
+.plat-chip:not(.conn):hover{color:var(--t1)}
+.plat-status{width:6px;height:6px;border-radius:50%;background:var(--g)}
+.plat-status.off{background:var(--t3)}
+
+/* Danger zone */
+.danger-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--ln);gap:12px}
+.danger-row:last-child{border-bottom:none}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:flex;align-items:flex-end;z-index:100;opacity:0;pointer-events:none;transition:opacity .22s}
 .ov.open{opacity:1;pointer-events:all}
-.ms{
-  width:100%;background:var(--s1);
-  border-radius:22px 22px 0 0;padding:18px 16px 36px;
-  border-top:1px solid var(--ln2);
-  transform:translateY(60px);transition:transform .3s cubic-bezier(.4,0,.2,1);
-  max-height:88dvh;overflow-y:auto;
-}
+.ms{width:100%;background:var(--s1);border-radius:22px 22px 0 0;padding:18px 16px 36px;border-top:1px solid var(--ln2);transform:translateY(60px);transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:88dvh;overflow-y:auto}
 .ov.open .ms{transform:none}
 .mhandle{width:36px;height:4px;border-radius:4px;background:var(--s4);margin:0 auto 18px}
 .mtitle{font-size:16px;font-weight:800;margin-bottom:12px;letter-spacing:-.3px}
 .mart{font-size:12px;line-height:1.5;color:var(--t2);padding:11px 12px;background:var(--s2);border-radius:var(--rad);margin-bottom:14px;border:1px solid var(--ln)}
 .mactions{display:flex;flex-direction:column;gap:7px}
-
-/* time picker */
+.pub-channel{display:flex;align-items:center;gap:7px;padding:9px 11px;background:var(--acl);border:1px solid rgba(249,115,22,.25);border-radius:9px;margin-bottom:12px}
+.pub-ch-name{font-size:12px;font-weight:600;color:var(--ac)}
+.pub-ch-sub{font-size:10px;color:var(--t3)}
+.pub-plat-select{margin-bottom:12px}
+.pub-plat-label{font-size:11px;color:var(--t3);margin-bottom:7px}
+.pub-plats{display:flex;gap:6px;flex-wrap:wrap}
+.pub-plat{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:7px;border:1px solid var(--ln2);background:var(--s3);font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;color:var(--t2)}
+.pub-plat.on{border-color:rgba(34,197,94,.35);background:var(--gl);color:var(--g)}
+.pub-preview{background:var(--s2);border-radius:var(--rad);padding:11px 12px;margin-bottom:14px;border:1px solid var(--ln);font-size:12px;line-height:1.55;color:var(--t2)}
 .tpopts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
-.tpopt{
-  flex:1;min-width:calc(33% - 5px);padding:10px 6px;border-radius:8px;
-  border:1px solid var(--ln2);background:var(--s3);
-  color:var(--t2);font-size:12px;font-weight:600;
-  cursor:pointer;text-align:center;font-family:inherit;transition:all .15s;
-}
+.tpopt{flex:1;min-width:calc(33% - 5px);padding:10px 6px;border-radius:8px;border:1px solid var(--ln2);background:var(--s3);color:var(--t2);font-size:12px;font-weight:600;cursor:pointer;text-align:center;font-family:inherit;transition:all .15s}
 .tpopt:hover,.tpopt.sel{background:var(--acl);color:var(--ac);border-color:rgba(249,115,22,.35)}
 .tinrow{display:flex;gap:8px;align-items:center;margin-top:4px}
 .tin{flex:1;background:var(--s3);border:1px solid var(--ln2);border-radius:8px;color:var(--t1);font-size:13px;padding:9px 11px;font-family:inherit;outline:none;text-align:center}
 .tin:focus{border-color:var(--ac)}
 
-/* publish confirm */
-.pub-preview{
-  background:var(--s2);border-radius:var(--rad);padding:11px 12px;
-  margin-bottom:14px;border:1px solid var(--ln);
-  font-size:12px;line-height:1.55;color:var(--t2);
-}
-.pub-channel{display:flex;align-items:center;gap:7px;padding:9px 11px;background:var(--acl);border:1px solid rgba(249,115,22,.25);border-radius:9px;margin-bottom:12px}
-.pub-ch-ico{font-size:16px}
-.pub-ch-name{font-size:12px;font-weight:600;color:var(--ac)}
-.pub-ch-sub{font-size:10px;color:var(--t3)}
-
-/* ═══ TOAST ═══ */
-#toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(0);
-  background:var(--s3);border:1px solid var(--ln2);border-radius:12px;
-  padding:10px 18px;font-size:12px;font-weight:600;color:var(--t1);
-  box-shadow:0 8px 40px rgba(0,0,0,.6);
-  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
-  white-space:nowrap;z-index:200;
-}
+/* TOAST & FLASH */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(0);background:var(--s3);border:1px solid var(--ln2);border-radius:12px;padding:10px 18px;font-size:12px;font-weight:600;color:var(--t1);box-shadow:0 8px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;z-index:200}
 #toast.in{opacity:1;transform:translateX(-50%) translateY(-4px)}
 #toast.out{opacity:0;transform:translateX(-50%) translateY(4px)}
-
-/* SUCCESS FLASH */
-#flash{
-  position:fixed;inset:0;background:rgba(34,197,94,.12);pointer-events:none;
-  z-index:50;opacity:0;transition:opacity .15s;
-}
+#flash{position:fixed;inset:0;background:rgba(34,197,94,.12);pointer-events:none;z-index:50;opacity:0;transition:opacity .15s}
 #flash.on{opacity:1}
+
+/* DETAIL PANEL (slides in from right) */
+#detail-panel{position:fixed;inset:0;background:var(--bg);z-index:150;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+#detail-panel.open{transform:none}
+.dp-header{display:flex;align-items:center;gap:10px;padding:14px;background:var(--s1);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:1}
+.dp-back{font-size:13px;color:var(--ac);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px}
+.dp-title{font-size:14px;font-weight:700;flex:1}
+.dp-body{padding:14px}
 </style>
 </head>
 <body>
 <div id="app">
 
-  <header>
-    <div class="hlogo">
+  <header style="gap:10px">
+    <div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0">
       <div class="hmark">A</div>
       <div>
         <div class="htitle">Agency <span>Pult</span></div>
         <div class="hsub">@guar00 · Super Business & IT</div>
       </div>
     </div>
-    <div class="hright">
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
       <div class="hpill">
         <div class="dot on"></div>
         <span id="htime">--:--</span>
@@ -450,51 +346,32 @@ nav{
     <button class="tb" onclick="tab('video',this)"><span class="ico">🎬</span>Відео</button>
     <button class="tb" onclick="tab('plan',this)"><span class="ico">📅</span>План</button>
     <button class="tb" onclick="tab('pult',this)"><span class="ico">🎛</span>Пульт</button>
+    <button class="tb" onclick="tab('profile',this)"><span class="ico">👤</span>Кабінет</button>
   </nav>
 
-  <!-- ══════════════ СТАТТІ ══════════════ -->
+  <!-- ══ СТАТТІ ══ -->
   <div class="pane" id="tab-articles">
-
     <div class="lpub">
-      <div class="lpub-ico">✅</div>
+      <div style="font-size:20px">✅</div>
       <div class="lpub-info">
         <div class="lpub-t">🚀 SpaceX Starship — 7-й тест успішний</div>
-        <div class="lpub-m">08:00 · 312 👁 · 18 ❤️ · +2 підписники</div>
+        <div class="lpub-m">08:00 · Telegram: 312 👁 18 ❤️ · +2 підписники</div>
       </div>
       <div class="lpub-b">Вчора</div>
     </div>
-
     <div class="krow">
-      <div class="kcard">
-        <div class="kv" id="kq">3</div>
-        <div class="kl">В черзі</div>
-        <div class="kd up">↑ +1 за годину</div>
-      </div>
-      <div class="kcard">
-        <div class="kv">83</div>
-        <div class="kl">Сер. score</div>
-        <div class="kd up">↑ +4 сьогодні</div>
-      </div>
-      <div class="kcard">
-        <div class="kv">8</div>
-        <div class="kl">Постів / тиждень</div>
-        <div class="kd ne">→ ціль 10</div>
-      </div>
-      <div class="kcard">
-        <div class="kv">50</div>
-        <div class="kl">Підписники</div>
-        <div class="kd up">↑ +3 сьогодні</div>
-      </div>
+      <div class="kcard"><div class="kv" id="kq">3</div><div class="kl">В черзі</div><div class="kd up">↑ +1 за годину</div></div>
+      <div class="kcard"><div class="kv">83</div><div class="kl">Сер. score</div><div class="kd up">↑ +4</div></div>
+      <div class="kcard"><div class="kv">8</div><div class="kl">Постів / тиждень</div><div class="kd ne">→ ціль 10</div></div>
+      <div class="kcard"><div class="kv">50</div><div class="kl">Підписники</div><div class="kd up">↑ +3</div></div>
     </div>
-
     <div class="sbar"><span class="sico">🔍</span><input type="text" placeholder="Пошук…" id="asearch" oninput="filterArts()"></div>
     <div class="chips">
-      <button class="chip on" data-f="all" onclick="setFilter(this,'all')">Всі</button>
-      <button class="chip" data-f="hi" onclick="setFilter(this,'hi')">Score 85+</button>
-      <button class="chip" data-f="flag" onclick="setFilter(this,'flag')">⚠ Перевірити</button>
-      <button class="chip" data-f="zapas" onclick="setFilter(this,'zapas')">Запас</button>
+      <button class="chip on" onclick="setFilter(this,'all')">Всі</button>
+      <button class="chip" onclick="setFilter(this,'hi')">Score 85+</button>
+      <button class="chip" onclick="setFilter(this,'flag')">⚠ Перевірити</button>
+      <button class="chip" onclick="setFilter(this,'zapas')">Запас</button>
     </div>
-
     <div class="sh">Черга до публікації <span class="sha" onclick="clearQ()">Очистити</span></div>
     <div id="artlist"></div>
     <div id="artempty" class="empty" style="display:none">
@@ -504,47 +381,62 @@ nav{
     </div>
   </div>
 
-  <!-- ══════════════ ВІДЕО ══════════════ -->
+  <!-- ══ ВІДЕО ══ -->
   <div class="pane" id="tab-video" style="display:none">
-    <div class="krow mb12">
-      <div class="kcard"><div class="kv">3</div><div class="kl">Готові</div><div class="kd up">↑ +1</div></div>
-      <div class="kcard"><div class="kv">1.2K</div><div class="kl">Переглядів / тиждень</div><div class="kd up">↑ +18%</div></div>
-      <div class="kcard"><div class="kv">2</div><div class="kl">Обробляється</div><div class="kd ne">~5 хв</div></div>
-      <div class="kcard"><div class="kv">94%</div><div class="kl">Успішних</div><div class="kd up">↑ стаб.</div></div>
+
+    <div class="sh">Куди публікуємо</div>
+    <div class="plat-row" style="margin-bottom:14px">
+      <button class="plat-btn on" onclick="setPlatform(this,'telegram')" id="pbt-telegram">
+        <span class="pico">✈️</span>Telegram
+      </button>
+      <button class="plat-btn" onclick="setPlatform(this,'reels')" id="pbt-reels">
+        <span class="pico">📱</span>Reels
+      </button>
+      <button class="plat-btn" onclick="setPlatform(this,'youtube')" id="pbt-youtube">
+        <span class="pico">▶️</span>YouTube
+      </button>
     </div>
-    <div class="sh">Готові до завантаження <span class="sha" onclick="uploadAll()">Завантажити всі</span></div>
+
+    <div class="upload-info" id="upload-info">
+      <div class="upload-info-t">📋 Як це працює</div>
+      <div class="upload-info-s">Бот генерує відео і кладе їх у папку <code style="background:var(--s3);padding:1px 5px;border-radius:4px;font-size:10px">output/</code> на твоєму ПК. Звідси ти завантажуєш їх вручну.</div>
+      <div class="upload-steps" id="upload-steps">
+        <div class="upload-step"><div class="step-num done">✓</div>Бот згенерував відео</div>
+        <div class="upload-step"><div class="step-num">2</div><span>Відкрий папку <code style="background:var(--s3);padding:1px 4px;border-radius:3px;font-size:10px">output/</code> → вибери відео</span></div>
+        <div class="upload-step"><div class="step-num">3</div><span id="step3-text">Завантаж у Telegram канал @guar00</span></div>
+      </div>
+    </div>
+
+    <div class="sh">Готові до завантаження <span class="sha" id="upload-all-btn" onclick="uploadAll()">Позначити всі як завантажено</span></div>
     <div id="vready"></div>
+
     <div class="dv"></div>
     <div class="sh">Всі відео</div>
     <div id="vlist"></div>
   </div>
 
-  <!-- ══════════════ ПЛАН ══════════════ -->
+  <!-- ══ ПЛАН ══ -->
   <div class="pane" id="tab-plan" style="display:none">
     <div class="krow">
-      <div class="kcard"><div class="kv">8</div><div class="kl">Постів цього тижня</div><div class="kd up">Ціль: 10</div></div>
+      <div class="kcard"><div class="kv">8</div><div class="kl">Постів цього тижня</div><div class="kd up">Ціль 10</div></div>
       <div class="kcard"><div class="kv">+3</div><div class="kl">Підписників</div><div class="kd up">↑ Зростання</div></div>
     </div>
-
     <div class="card cardp mb12">
       <div class="sh" style="margin-bottom:10px">Прогрес тижня</div>
       <div class="pw"><div class="pl"><span>Пости</span><span>8 / 10</span></div><div class="pt"><div class="pf" style="width:80%"></div></div></div>
       <div class="pw"><div class="pl"><span>Охоплення</span><span>1.2K / 2K</span></div><div class="pt"><div class="pf g" style="width:60%"></div></div></div>
       <div class="pw"><div class="pl"><span>Відео</span><span>2 / 5</span></div><div class="pt"><div class="pf b" style="width:40%"></div></div></div>
     </div>
-
     <div class="sh">Опубліковано сьогодні</div>
     <div class="card mb12" style="padding:0 13px">
       <div class="srow"><div class="stime">08:00</div><div class="sdot gr"></div><div class="sinfo"><div class="st">🚀 SpaceX Starship — 7-й тест</div><div class="ss">312 👁 · 18 ❤️ · +2 підписники</div></div><div class="sstatus dn">Готово</div></div>
     </div>
-
     <div class="sh">Сьогодні в черзі</div>
     <div class="card mb12" style="padding:0 13px">
       <div class="srow"><div class="stime">10:00</div><div class="sdot or"></div><div class="sinfo"><div class="st">🇪🇺 ЄС — 20-й пакет санкцій</div><div class="ss">Reuters · score 92</div></div><div class="sstatus r">Готово</div></div>
       <div class="srow"><div class="stime">15:00</div><div class="sdot bl"></div><div class="sinfo"><div class="st">🤖 ШІ у 2026: 93% компаній</div><div class="ss">AI Focus · score 85</div></div><div class="sstatus q">Черга</div></div>
       <div class="srow"><div class="stime">Запас</div><div class="sdot bl"></div><div class="sinfo"><div class="st">📉 МВФ: Україна −0.5% ВВП</div><div class="ss">IMF · ⚠ перевір дату</div></div><div class="sstatus d">Чернетка</div></div>
     </div>
-
     <div class="sh">Завтра</div>
     <div class="card" style="padding:0 13px">
       <div class="srow"><div class="stime">09:00</div><div class="sdot or"></div><div class="sinfo"><div class="st">💰 Bitcoin — новий рекорд?</div><div class="ss">CoinDesk · Bloomberg</div></div><div class="sstatus q">Черга</div></div>
@@ -552,7 +444,7 @@ nav{
     </div>
   </div>
 
-  <!-- ══════════════ ПУЛЬТ ══════════════ -->
+  <!-- ══ ПУЛЬТ ══ -->
   <div class="pane" id="tab-pult" style="display:none">
 
     <div class="sh">Режим роботи</div>
@@ -562,63 +454,260 @@ nav{
       <button class="mbtn" onclick="setMode(this,'pause')">⏸ Пауза</button>
     </div>
 
-    <div class="sh">Статус</div>
+    <div class="sh">Статус системи</div>
     <div class="card cardp mb12">
       <div class="cr">
         <div class="cl"><div class="clabel">🤖 Bot</div><div class="csub" id="botstatus">Запущений · session.py</div></div>
         <button class="btn btn-g btn-sm" onclick="restartBot()">↺ Restart</button>
       </div>
       <div class="cr">
-        <div class="cl"><div class="clabel">📊 Агентів активних</div><div class="csub">Chief, Writer, Editor, Feeder</div></div>
+        <div class="cl"><div class="clabel">📊 Активних агентів</div><div class="csub">Chief, Writer, Editor, Feeder</div></div>
         <span class="spill">4 / 6</span>
       </div>
       <div class="cr">
         <div class="cl"><div class="clabel">⏱ Останній цикл</div></div>
         <span class="spill">3 хв тому</span>
       </div>
-    </div>
-
-    <div class="sh">Відео</div>
-    <div class="card cardp mb12">
       <div class="cr">
-        <div class="cl"><div class="clabel">Голос</div></div>
-        <select class="sel" id="sv"><option>Захар</option><option>Олена</option><option>Дмитро</option></select>
+        <div class="cl"><div class="clabel">📁 Папка виводу</div><div class="csub">C:\ALL\projects\AI\AI_Agency_V2\output\</div></div>
+        <span class="spill" style="color:var(--g);background:var(--gl)">OK</span>
       </div>
-      <div class="cr">
-        <div class="cl"><div class="clabel">Формат</div></div>
-        <select class="sel" id="sf"><option>9:16 Reels</option><option>16:9 YouTube</option><option>1:1 Square</option></select>
-      </div>
-      <div class="cr">
-        <div class="cl"><div class="clabel">Якість</div><div class="csub" id="vqlabel">720p</div></div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <input type="range" class="rng" min="480" max="1080" step="120" value="720" style="width:90px" oninput="document.getElementById('vqlabel').textContent=this.value+'p'">
-          <span class="rv" id="vq">720p</span>
-        </div>
-      </div>
-      <div class="cr">
-        <div class="cl"><div class="clabel">Музика</div></div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <input type="range" class="rng" min="0" max="100" value="30" style="width:90px" oninput="document.getElementById('vvol').textContent=this.value+'%'">
-          <span class="rv" id="vvol">30%</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="sh">Публікація</div>
-    <div class="card cardp mb12">
-      <div class="cr"><div class="cl"><div class="clabel">Музика</div></div><label class="tog"><input type="checkbox" checked id="tm"><div class="togtr"></div></label></div>
-      <div class="cr"><div class="cl"><div class="clabel">Субтитри</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
-      <div class="cr"><div class="cl"><div class="clabel">Авто-обкладинка</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
-      <div class="cr"><div class="cl"><div class="clabel">Хештеги</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
-      <div class="cr"><div class="cl"><div class="clabel">Коментарі</div></div><label class="tog"><input type="checkbox"><div class="togtr"></div></label></div>
     </div>
 
     <div class="sh">Агенти</div>
     <div class="agrid" id="agrid"></div>
 
+    <div class="sh">Автоматизація</div>
+    <div class="card cardp mb12">
+      <div class="cr">
+        <div class="cl"><div class="clabel">Автопублікація</div><div class="csub">Публікує без підтвердження якщо score ≥ 90</div></div>
+        <label class="tog"><input type="checkbox" id="t-autopub"><div class="togtr"></div></label>
+      </div>
+      <div class="cr">
+        <div class="cl"><div class="clabel">Нічний режим</div><div class="csub">Не публікує з 23:00 до 07:00</div></div>
+        <label class="tog"><input type="checkbox" checked><div class="togtr"></div></label>
+      </div>
+      <div class="cr">
+        <div class="cl"><div class="clabel">Перевірка фактів</div><div class="csub">Агент Checker верифікує дати й цифри</div></div>
+        <label class="tog"><input type="checkbox" checked><div class="togtr"></div></label>
+      </div>
+      <div class="cr">
+        <div class="cl"><div class="clabel">Дублікати</div><div class="csub">Відхиляти схожі статті (> 80% збігу)</div></div>
+        <label class="tog"><input type="checkbox" checked><div class="togtr"></div></label>
+      </div>
+    </div>
+
+    <div class="sh">Розклад публікацій</div>
+    <div class="card cardp mb12">
+      <div class="cr">
+        <div class="cl"><div class="clabel">Ранкова хвиля</div><div class="csub">Перша публікація дня</div></div>
+        <select class="sel"><option>08:00</option><option>09:00</option><option>10:00</option></select>
+      </div>
+      <div class="cr">
+        <div class="cl"><div class="clabel">Денна хвиля</div></div>
+        <select class="sel"><option>13:00</option><option>14:00</option><option>15:00</option></select>
+      </div>
+      <div class="cr">
+        <div class="cl"><div class="clabel">Вечірня хвиля</div></div>
+        <select class="sel"><option>18:00</option><option>19:00</option><option>20:00</option></select>
+      </div>
+      <div class="cr">
+        <div class="cl"><div class="clabel">Пости на день</div><div class="csub">Максимум</div></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="range" class="rng" min="1" max="10" value="3" style="width:80px" oninput="document.getElementById('rv-posts').textContent=this.value">
+          <span class="rv" id="rv-posts">3</span>
+        </div>
+      </div>
+    </div>
+
     <button class="savebtn" onclick="saveSettings()">Зберегти налаштування</button>
   </div>
 
+  <!-- ══ ОСОБИСТИЙ КАБІНЕТ ══ -->
+  <div class="pane" id="tab-profile" style="display:none">
+
+    <!-- Channel card -->
+    <div class="profile-header">
+      <div class="avatar">G</div>
+      <div style="flex:1;min-width:0">
+        <div class="channel-name">Super Business & IT</div>
+        <div class="channel-handle">@guar00</div>
+        <div class="channel-meta">Telegram канал · створено 2024</div>
+      </div>
+      <button class="btn btn-g btn-sm" onclick="toast('🔗 Посилання скопійовано')">Поділитись</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-row">
+      <div class="stat-block"><div class="stat-v">50</div><div class="stat-l">Підписники</div></div>
+      <div class="stat-block"><div class="stat-v">1.2K</div><div class="stat-l">Переглядів/тиждень</div></div>
+      <div class="stat-block"><div class="stat-v">8</div><div class="stat-l">Постів/тиждень</div></div>
+    </div>
+
+    <!-- Stats source note -->
+    <div style="font-size:10px;color:var(--t3);margin-bottom:14px;padding:8px 10px;background:var(--s2);border-radius:8px;border:1px solid var(--ln)">
+      ℹ️ Статистика переглядів береться з <strong style="color:var(--t2)">Telegram Analytics</strong> через API після публікації. Дані з'являються через ~15 хв.
+    </div>
+
+    <!-- Platforms -->
+    <div class="sh">Платформи</div>
+    <div class="set-group mb12">
+      <div class="set-group-title">Підключені канали</div>
+      <div class="plat-connected">
+        <div class="plat-chip conn" onclick="toast('✅ Telegram підключено')">
+          <span class="plat-status"></span>✈️ Telegram @guar00
+        </div>
+        <div class="plat-chip" onclick="openConnectModal('Instagram Reels')">
+          <span class="plat-status off"></span>📱 Instagram
+        </div>
+        <div class="plat-chip" onclick="openConnectModal('YouTube Shorts')">
+          <span class="plat-status off"></span>▶️ YouTube
+        </div>
+        <div class="plat-chip" onclick="openConnectModal('TikTok')">
+          <span class="plat-status off"></span>🎵 TikTok
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings sections -->
+    <div class="sh">Налаштування</div>
+
+    <div class="set-group mb12">
+      <div class="set-group-title">Контент</div>
+      <div class="set-row" onclick="openDetail('topics')">
+        <div class="set-row-left">
+          <div class="set-ico or">📂</div>
+          <div><div class="set-label">Теми контенту</div><div class="set-sub">Бізнес, IT, Криптo, AI, Україна</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-val">5 тем</span><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('sources')">
+        <div class="set-row-left">
+          <div class="set-ico bl">🌐</div>
+          <div><div class="set-label">Джерела новин</div><div class="set-sub">Reuters, Forbes UA, IMF, AI Focus…</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-val">12 джерел</span><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('style')">
+        <div class="set-row-left">
+          <div class="set-ico pu">✍️</div>
+          <div><div class="set-label">Стиль тексту</div><div class="set-sub">Нейтральний · Аналітичний</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-val"></span><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('score')">
+        <div class="set-row-left">
+          <div class="set-ico gr">📊</div>
+          <div><div class="set-label">Мінімальний score</div><div class="set-sub">Нижче не публікуємо</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-val">70</span><span class="set-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="set-group mb12">
+      <div class="set-group-title">Відео</div>
+      <div class="set-row" onclick="openDetail('video-voice')">
+        <div class="set-row-left">
+          <div class="set-ico or">🎙</div>
+          <div><div class="set-label">Голос</div><div class="set-sub">Захар · Neural TTS</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('video-format')">
+        <div class="set-row-left">
+          <div class="set-ico bl">🎬</div>
+          <div><div class="set-label">Формат відео</div><div class="set-sub">9:16 · 1080p · з субтитрами</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('video-music')">
+        <div class="set-row-left">
+          <div class="set-ico pu">🎵</div>
+          <div><div class="set-label">Фонова музика</div><div class="set-sub">Увімкнена · Гучність 30%</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('video-output')">
+        <div class="set-row-left">
+          <div class="set-ico gr">📁</div>
+          <div><div class="set-label">Папка виводу</div><div class="set-sub">C:\ALL\projects\AI\AI_Agency_V2\output\</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="set-group mb12">
+      <div class="set-group-title">Сповіщення</div>
+      <div class="set-row" onclick="">
+        <div class="set-row-left">
+          <div class="set-ico ye">🔔</div>
+          <div><div class="set-label">Нова стаття в черзі</div></div>
+        </div>
+        <label class="tog" onclick="event.stopPropagation()"><input type="checkbox" checked><div class="togtr"></div></label>
+      </div>
+      <div class="set-row">
+        <div class="set-row-left">
+          <div class="set-ico gr">✅</div>
+          <div><div class="set-label">Пост опубліковано</div></div>
+        </div>
+        <label class="tog"><input type="checkbox" checked><div class="togtr"></div></label>
+      </div>
+      <div class="set-row">
+        <div class="set-row-left">
+          <div class="set-ico re">⚠️</div>
+          <div><div class="set-label">Помилка бота</div></div>
+        </div>
+        <label class="tog"><input type="checkbox" checked><div class="togtr"></div></label>
+      </div>
+    </div>
+
+    <div class="set-group mb12">
+      <div class="set-group-title">Система</div>
+      <div class="set-row" onclick="openDetail('api-keys')">
+        <div class="set-row-left">
+          <div class="set-ico bl">🔑</div>
+          <div><div class="set-label">API ключі</div><div class="set-sub">OpenAI, Telegram Bot Token</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-badge">Активні</span><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('logs')">
+        <div class="set-row-left">
+          <div class="set-ico pu">📋</div>
+          <div><div class="set-label">Логи роботи бота</div><div class="set-sub">session.py · останні 100 рядків</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-badge new">Нові</span><span class="set-arrow">›</span></div>
+      </div>
+      <div class="set-row" onclick="openDetail('backup')">
+        <div class="set-row-left">
+          <div class="set-ico gr">💾</div>
+          <div><div class="set-label">Резервна копія</div><div class="set-sub">Останній бекап: вчора 22:14</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px"><span class="set-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="set-group" style="border-color:rgba(244,63,94,.2)">
+      <div class="set-group-title" style="color:var(--r)">Небезпечна зона</div>
+      <div class="danger-row">
+        <div class="cl"><div class="clabel">Скинути налаштування</div><div class="csub" style="color:var(--t3)">Повернути до стандартних</div></div>
+        <button class="btn btn-d btn-sm" onclick="toast('⚠ Підтвердіть скидання')">Скинути</button>
+      </div>
+      <div class="danger-row">
+        <div class="cl"><div class="clabel">Зупинити бота</div><div class="csub" style="color:var(--r)">Всі процеси зупиняться</div></div>
+        <button class="btn btn-d btn-sm" onclick="toast('🛑 Бот зупинено')">Зупинити</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DETAIL PANEL -->
+<div id="detail-panel">
+  <div class="dp-header">
+    <div class="dp-back" onclick="closeDetail()">‹ Назад</div>
+    <div class="dp-title" id="dp-title"></div>
+  </div>
+  <div class="dp-body" id="dp-body"></div>
 </div>
 
 <!-- MODAL -->
@@ -630,13 +719,11 @@ nav{
   </div>
 </div>
 
-<!-- TOAST -->
 <div id="toast"></div>
-<!-- SUCCESS FLASH -->
 <div id="flash"></div>
 
 <script>
-// ─── DATA ──────────────────────────────────────────────
+// ─── DATA ─────────────────────────────────────────────
 const articles = [
   {id:1,title:'🇪🇺 ЄС вдарив по Росії 20-м пакетом санкцій: банки, крипта, тіньовий флот',source:'Reuters · Forbes UA',score:92,time:'10:00',flags:[],preview:'Рада ЄС ухвалила 20-й пакет санкцій. Під обмеження потрапили 48 суден тіньового флоту, 3 криптобіржі та 12 банків. Загальний обсяг заморожених активів перевищив €340 млрд.'},
   {id:2,title:'🤖 ШІ у 2026: 93% компаній впровадили — але лише 1 з 50 дає результат',source:'AI Focus 2026 · Top Lead',score:85,time:'15:00',flags:[],preview:'Дослідження охопило 2 400 компаній у 18 країнах. 93% заявили про впровадження ШІ, але лише 2% відзначили суттєве зростання доходів.'},
@@ -644,10 +731,10 @@ const articles = [
 ];
 
 const videos = [
-  {id:1,title:'ЄС санкції — відеоверсія',dur:'0:48',q:1080,ico:'📺',bg:'vt1',status:'r',views:0,likes:0},
-  {id:2,title:'МВФ прогноз — аналітика',dur:'1:12',q:720,ico:'📊',bg:'vt2',status:'p',views:0,likes:0},
-  {id:3,title:'SpaceX Starlink — відео',dur:'0:58',q:1080,ico:'🚀',bg:'vt3',status:'r',views:0,likes:0},
-  {id:4,title:'ШІ у 2026 — огляд',dur:'1:05',q:720,ico:'🤖',bg:'vt4',status:'d',views:312,likes:18},
+  {id:1,title:'ЄС санкції — відеоверсія',dur:'0:48',q:1080,ico:'📺',bg:'vt1',status:'r',note:'Готово до завантаження'},
+  {id:2,title:'МВФ прогноз — аналітика',dur:'1:12',q:720,ico:'📊',bg:'vt2',status:'p',note:'Генерується…'},
+  {id:3,title:'SpaceX Starlink — відео',dur:'0:58',q:1080,ico:'🚀',bg:'vt3',status:'r',note:'Готово до завантаження'},
+  {id:4,title:'ШІ у 2026 — огляд',dur:'1:05',q:720,ico:'🤖',bg:'vt4',status:'d',note:'Завантажено вчора 20:30'},
 ];
 
 const agents = [
@@ -659,13 +746,13 @@ const agents = [
   {name:'VideoBot',status:'off',desc:'Вимкнено'},
 ];
 
-let filter = 'all', query = '';
+let filter='all', query='', currentPlatform='telegram';
 
-// ─── CLOCK ─────────────────────────────────────────────
+// ─── CLOCK ────────────────────────────────────────────
 function tick(){const n=new Date();document.getElementById('htime').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}
-tick(); setInterval(tick,15000);
+tick();setInterval(tick,15000);
 
-// ─── TABS ──────────────────────────────────────────────
+// ─── TABS ─────────────────────────────────────────────
 function tab(id,btn){
   document.querySelectorAll('.pane').forEach(p=>p.style.display='none');
   document.getElementById('tab-'+id).style.display='block';
@@ -673,13 +760,12 @@ function tab(id,btn){
   btn.classList.add('on');
 }
 
-// ─── SCORE CLASS ───────────────────────────────────────
 const sc=s=>s>=85?'hi':s>=70?'mi':'lo';
 
-// ─── FILTER ────────────────────────────────────────────
+// ─── FILTER ───────────────────────────────────────────
 function setFilter(btn,f){
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
-  btn.classList.add('on'); filter=f; renderArts();
+  btn.classList.add('on');filter=f;renderArts();
 }
 function filterArts(){query=document.getElementById('asearch').value.toLowerCase();renderArts()}
 function getFiltered(){
@@ -692,7 +778,7 @@ function getFiltered(){
   });
 }
 
-// ─── RENDER ARTICLES ───────────────────────────────────
+// ─── RENDER ARTICLES ──────────────────────────────────
 function renderArts(){
   const list=document.getElementById('artlist');
   const empty=document.getElementById('artempty');
@@ -712,9 +798,9 @@ function renderArts(){
       </div>
       <div class="aact">
         <button class="btn btn-p btn-sm" onclick="openPub(${a.id})">↑ Публікувати</button>
-        <button class="btn btn-g btn-sm" id="edbtn${a.id}" onclick="toggleEdit(${a.id})">✏ Редагувати</button>
+        <button class="btn btn-g btn-sm${''}" id="edbtn${a.id}" onclick="toggleEdit(${a.id})">✏ Редагувати</button>
         <button class="btn btn-g btn-sm" id="pvbtn${a.id}" onclick="togglePrev(${a.id})">👁 Preview</button>
-        <button class="btn btn-d btn-sm btn-ico" onclick="reject(${a.id})">✕</button>
+        <button class="btn btn-d btn-sm" onclick="reject(${a.id})" style="padding:5px 9px">✕</button>
       </div>
       <div class="aprev" id="prev${a.id}">${a.preview}</div>
       <div class="aedit" id="edit${a.id}">
@@ -730,89 +816,78 @@ function renderArts(){
 }
 
 function togglePrev(id){
-  const el=document.getElementById('prev'+id);
-  const btn=document.getElementById('pvbtn'+id);
-  el.classList.toggle('open'); btn.classList.toggle('on');
-  document.getElementById('edit'+id).classList.remove('open');
-  document.getElementById('edbtn'+id).classList.remove('on');
+  const el=document.getElementById('prev'+id);const btn=document.getElementById('pvbtn'+id);
+  el.classList.toggle('open');btn.classList.toggle('on');
+  document.getElementById('edit'+id).classList.remove('open');document.getElementById('edbtn'+id).classList.remove('on');
 }
 function toggleEdit(id){
-  const el=document.getElementById('edit'+id);
-  const btn=document.getElementById('edbtn'+id);
-  el.classList.toggle('open'); btn.classList.toggle('on');
-  document.getElementById('prev'+id).classList.remove('open');
-  document.getElementById('pvbtn'+id).classList.remove('on');
+  const el=document.getElementById('edit'+id);const btn=document.getElementById('edbtn'+id);
+  el.classList.toggle('open');btn.classList.toggle('on');
+  document.getElementById('prev'+id).classList.remove('open');document.getElementById('pvbtn'+id).classList.remove('on');
 }
 function saveEdit(id){
-  const a=articles.find(x=>x.id===id);
-  if(a)a.preview=document.getElementById('etx'+id).value;
-  toggleEdit(id); toast('💾 Збережено');
+  const a=articles.find(x=>x.id===id);if(a)a.preview=document.getElementById('etx'+id).value;
+  toggleEdit(id);flashGreen();toast('💾 Збережено');
 }
-
 function reject(id){
-  const el=document.getElementById('ac'+id);
-  el.classList.add('fly-out');
-  setTimeout(()=>{
-    const i=articles.findIndex(a=>a.id===id);
-    if(i>-1)articles.splice(i,1);
-    renderArts();
-  },290);
+  const el=document.getElementById('ac'+id);el.classList.add('fly-out');
+  setTimeout(()=>{const i=articles.findIndex(a=>a.id===id);if(i>-1)articles.splice(i,1);renderArts();},290);
   toast('🗑 Відхилено');
 }
-
 function clearQ(){
   if(!articles.length)return;
   document.querySelectorAll('.ac').forEach(el=>el.classList.add('fly-out'));
-  setTimeout(()=>{articles.length=0;renderArts();},300);
-  toast('🗑 Черга очищена');
+  setTimeout(()=>{articles.length=0;renderArts();},300);toast('🗑 Черга очищена');
 }
-
 function updateBadge(){
-  const b=document.getElementById('badge');
-  b.textContent=articles.length;
-  b.classList.remove('bump');
-  void b.offsetWidth;
-  b.classList.add('bump');
+  const b=document.getElementById('badge');b.textContent=articles.length;
+  b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
   document.getElementById('kq').textContent=articles.length;
 }
 
-// ─── PUBLISH MODAL ─────────────────────────────────────
+// ─── PUBLISH MODAL ────────────────────────────────────
+let pubPlatforms=['telegram'];
 function openPub(id){
-  const a=articles.find(x=>x.id===id);
-  if(!a)return;
-  document.getElementById('mtitle').textContent='Опублікувати в канал';
+  const a=articles.find(x=>x.id===id);if(!a)return;
+  document.getElementById('mtitle').textContent='Опублікувати';
   document.getElementById('mbody').innerHTML=`
     <div class="pub-channel">
-      <div class="pub-ch-ico">📢</div>
-      <div>
-        <div class="pub-ch-name">@guar00</div>
-        <div class="pub-ch-sub">Super Business & IT · 50 підписників</div>
+      <span>📢</span>
+      <div><div class="pub-ch-name">@guar00 Super Business & IT</div><div class="pub-ch-sub">50 підписників</div></div>
+    </div>
+    <div class="pub-plat-select">
+      <div class="pub-plat-label">Куди публікувати:</div>
+      <div class="pub-plats">
+        <div class="pub-plat on" id="pp-telegram" onclick="togglePubPlat('telegram')">✈️ Telegram</div>
+        <div class="pub-plat" id="pp-reels" onclick="togglePubPlat('reels')" style="opacity:.5;cursor:not-allowed" title="Не підключено">📱 Reels</div>
+        <div class="pub-plat" id="pp-youtube" onclick="togglePubPlat('youtube')" style="opacity:.5;cursor:not-allowed" title="Не підключено">▶️ YouTube</div>
       </div>
+      <div style="font-size:10px;color:var(--t3);margin-top:5px">Reels і YouTube підключіть у розділі Кабінет</div>
     </div>
     <div class="pub-preview">${a.title}</div>
     <div class="mactions">
-      <button class="btn btn-p" style="justify-content:center;padding:13px;width:100%;font-size:13px" onclick="confirmPub(${id})">
-        ✅ Опублікувати зараз
-      </button>
+      <button class="btn btn-p" style="justify-content:center;padding:13px;width:100%;font-size:13px" onclick="confirmPub(${id})">✅ Опублікувати зараз</button>
+      <button class="btn btn-g" style="justify-content:center;width:100%" onclick="openSched(${id});closeModal()">🕐 Запланувати</button>
       <button class="btn btn-g" style="justify-content:center;width:100%" onclick="closeModal()">Скасувати</button>
     </div>
   `;
   openModal();
 }
-
+function togglePubPlat(p){
+  if(p!=='telegram')return;// only telegram connected
+  const el=document.getElementById('pp-'+p);el.classList.toggle('on');
+}
 function confirmPub(id){
   closeModal();
   const el=document.getElementById('ac'+id);
   if(el){el.classList.add('fly-pub');setTimeout(()=>{const i=articles.findIndex(a=>a.id===id);if(i>-1)articles.splice(i,1);renderArts();},330);}
-  flashGreen();
-  toast('✅ Опубліковано в @guar00!');
+  flashGreen();toast('✅ Опубліковано в @guar00');
   try{const tg=window.Telegram?.WebApp;if(tg)tg.sendData(JSON.stringify({action:'publish',id}))}catch(e){}
 }
 
-// ─── SCHEDULE MODAL ────────────────────────────────────
+// ─── SCHEDULE ────────────────────────────────────────
 function openSched(id){
-  const a=articles.find(x=>x.id===id);
-  if(!a)return;
+  const a=articles.find(x=>x.id===id);if(!a)return;
   document.getElementById('mtitle').textContent='Запланувати';
   document.getElementById('mbody').innerHTML=`
     <div class="mart">${a.title}</div>
@@ -829,43 +904,50 @@ function openSched(id){
   `;
   openModal();
 }
-
 function pickTime(id,t,btn){
-  document.querySelectorAll('.tpopt').forEach(b=>b.classList.remove('sel'));
-  btn.classList.add('sel');
-  const a=articles.find(x=>x.id===id);
-  if(a)a.time=t;
+  document.querySelectorAll('.tpopt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+  const a=articles.find(x=>x.id===id);if(a)a.time=t;
   setTimeout(()=>{closeModal();renderArts();toast('🕐 '+t);},260);
 }
 function applyTime(id){
-  const v=document.getElementById('ctime').value;
-  if(!v){toast('⚠ Введіть час');return}
-  const a=articles.find(x=>x.id===id);
-  if(a)a.time=v;
+  const v=document.getElementById('ctime').value;if(!v){toast('⚠ Введіть час');return}
+  const a=articles.find(x=>x.id===id);if(a)a.time=v;
   closeModal();renderArts();toast('🕐 '+v);
 }
 
-// ─── MODAL ─────────────────────────────────────────────
+// ─── MODAL ───────────────────────────────────────────
 function openModal(){document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 
-// ─── GREEN FLASH ───────────────────────────────────────
 function flashGreen(){
-  const f=document.getElementById('flash');
-  f.classList.add('on');
+  const f=document.getElementById('flash');f.classList.add('on');
   setTimeout(()=>f.classList.remove('on'),300);
 }
 
-// ─── RENDER VIDEOS ─────────────────────────────────────
-const vlabels={r:'Готово',p:'Обробка',d:'Опубліковано'};
+// ─── VIDEOS ──────────────────────────────────────────
+const platStep3={telegram:'Завантаж у Telegram канал @guar00',reels:'Завантаж у Instagram через мобільний додаток',youtube:'Завантаж на YouTube Studio → нове відео'};
+function setPlatform(btn,p){
+  document.querySelectorAll('.plat-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');currentPlatform=p;
+  document.getElementById('step3-text').textContent=platStep3[p]||'';
+  renderVideos();
+}
+
+const vstlabels={r:'Готово',p:'Генерується',d:'Завантажено'};
 function renderVideos(){
   const ready=videos.filter(v=>v.status==='r');
   const rl=document.getElementById('vready');
   rl.innerHTML=ready.length?ready.map(v=>`
     <div class="vcard">
       <div class="vthumb ${v.bg}">${v.ico}</div>
-      <div class="vinfo"><div class="vt">${v.title}</div><div class="vm">${v.dur} · ${v.q}p · Telegram</div></div>
-      <div class="vright"><button class="btn btn-p btn-sm" onclick="uploadV(${v.id})">↑ Upload</button></div>
+      <div class="vinfo">
+        <div class="vt">${v.title}</div>
+        <div class="vm">${v.dur} · ${v.q}p · <code style="font-size:9px;background:var(--s3);padding:1px 4px;border-radius:3px">output\\${v.id}.mp4</code></div>
+      </div>
+      <div class="vright">
+        <span class="vstatus r">Готово</span>
+        <button class="btn btn-p btn-sm" onclick="markUploaded(${v.id})">✓ Завантажено</button>
+      </div>
     </div>
   `).join(''):`<div class="empty" style="padding:20px"><div class="empty-ico">📭</div><div class="empty-t">Немає готових</div></div>`;
 
@@ -875,19 +957,25 @@ function renderVideos(){
       <div class="vinfo">
         <div class="vt">${v.title}</div>
         <div class="vm">${v.dur} · ${v.q}p</div>
-        ${v.status==='d'?`<div class="vstats">👁 ${v.views} · ❤️ ${v.likes}</div>`:''}
+        <div class="stats-note">${v.status==='d'?'📊 Статистика: Telegram Analytics':'📁 output\\'+v.id+'.mp4'}</div>
       </div>
       <div class="vright">
-        <span class="vstatus ${v.status}">${vlabels[v.status]}</span>
-        ${v.status==='r'?`<button class="btn btn-g btn-xs" onclick="uploadV(${v.id})">↑</button>`:''}
+        <span class="vstatus ${v.status}">${vstlabels[v.status]}</span>
+        ${v.status==='r'?`<button class="btn btn-g btn-xs" onclick="markUploaded(${v.id})">✓</button>`:''}
       </div>
     </div>
   `).join('');
 }
-function uploadV(id){const v=videos.find(x=>x.id===id);if(v)v.status='d';renderVideos();toast('⬆ Завантажується…')}
-function uploadAll(){videos.filter(v=>v.status==='r').forEach(v=>v.status='d');renderVideos();toast('⬆ Всі відео завантажуються…')}
+function markUploaded(id){
+  const v=videos.find(x=>x.id===id);if(v)v.status='d';
+  renderVideos();toast('✓ Позначено як завантажено');
+}
+function uploadAll(){
+  videos.filter(v=>v.status==='r').forEach(v=>v.status='d');
+  renderVideos();toast('✓ Всі позначені як завантажені');
+}
 
-// ─── RENDER AGENTS ─────────────────────────────────────
+// ─── AGENTS ──────────────────────────────────────────
 function renderAgents(){
   document.getElementById('agrid').innerHTML=agents.map(a=>`
     <div class="agcard" onclick="agentAct('${a.name}')">
@@ -898,50 +986,176 @@ function renderAgents(){
   `).join('');
 }
 function agentAct(name){
-  const a=agents.find(x=>x.name===name);
-  if(!a)return;
+  const a=agents.find(x=>x.name===name);if(!a)return;
   if(a.status==='off'){a.status='ok';a.desc='Запускається…'}
   else if(a.status==='busy'){a.status='ok';a.desc='Зупинений'}
   else{a.status='busy';a.desc='Перезапускається…'}
   renderAgents();
-  toast(name+(a.status==='off'?'':' '+{ok:'зупинений',busy:'перезапущений'}[a.status]||''));
   setTimeout(()=>{if(a.status==='busy'){a.status='ok';a.desc='Активний';renderAgents()}},3000);
 }
 
-// ─── PULT ──────────────────────────────────────────────
+// ─── PULT ────────────────────────────────────────────
 function setMode(btn,mode){
   document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   toast({auto:'⚡ Авто-режим',human:'👤 Ручний режим',pause:'⏸ На паузі'}[mode]);
 }
-
 function restartBot(){
   document.getElementById('botstatus').textContent='Перезапускається…';
   toast('↺ Перезапуск…');
   setTimeout(()=>{document.getElementById('botstatus').textContent='Запущений · session.py';toast('✅ Бот онлайн')},3000);
 }
+function saveSettings(){flashGreen();toast('💾 Налаштування збережено')}
 
-function saveSettings(){
-  flashGreen();
-  toast('💾 Збережено');
-  try{const tg=window.Telegram?.WebApp;if(tg)tg.sendData(JSON.stringify({action:'settings'}))}catch(e){}
+// ─── DETAIL PANEL ────────────────────────────────────
+const detailContent={
+  topics:{title:'Теми контенту',body:`
+    <div class="card cardp mb12">
+      ${['Бізнес & Фінанси','Технології & IT','Криптовалюти','ШІ & Автоматизація','Україна & Світ'].map((t,i)=>`
+        <div class="cr" style="${i===4?'':''}">
+          <div class="cl"><div class="clabel">${t}</div></div>
+          <label class="tog"><input type="checkbox" checked><div class="togtr"></div></label>
+        </div>
+      `).join('')}
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  sources:{title:'Джерела новин',body:`
+    <div class="card mb12">
+      ${['Reuters','Forbes UA','IMF','AP News','AI Focus 2026','The Verge','CoinDesk','Bloomberg','TechCrunch','Wired','BBC','CNN'].map((s,i)=>`
+        <div class="cr">
+          <div class="cl"><div class="clabel">${s}</div></div>
+          <label class="tog"><input type="checkbox" ${i<6?'checked':''}><div class="togtr"></div></label>
+        </div>
+      `).join('')}
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  style:{title:'Стиль тексту',body:`
+    <div class="card cardp mb12">
+      <div class="cr"><div class="cl"><div class="clabel">Тон</div></div><select class="sel"><option>Нейтральний</option><option>Аналітичний</option><option>Емоційний</option></select></div>
+      <div class="cr"><div class="cl"><div class="clabel">Довжина посту</div></div><select class="sel"><option>Короткий (1-2 абзаци)</option><option>Середній (3-4 абзаци)</option><option>Довгий (5+)</option></select></div>
+      <div class="cr"><div class="cl"><div class="clabel">Емодзі в заголовку</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
+      <div class="cr"><div class="cl"><div class="clabel">Хештеги</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  score:{title:'Мінімальний score',body:`
+    <div class="card cardp mb12">
+      <div style="text-align:center;padding:20px 0">
+        <div style="font-size:48px;font-weight:800;letter-spacing:-2px" id="score-display">70</div>
+        <div style="font-size:12px;color:var(--t3);margin-top:4px">Статті нижче цього score відхиляються</div>
+      </div>
+      <input type="range" class="rng" min="50" max="95" value="70" style="width:100%;display:block;margin-bottom:12px" oninput="document.getElementById('score-display').textContent=this.value">
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:16px"><span>50 — мало</span><span>95 — суворо</span></div>
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  'video-voice':{title:'Голос TTS',body:`
+    <div class="card cardp mb12">
+      <div class="cr"><div class="cl"><div class="clabel">Провайдер</div></div><select class="sel"><option>ElevenLabs</option><option>OpenAI TTS</option><option>Google TTS</option></select></div>
+      <div class="cr"><div class="cl"><div class="clabel">Голос</div></div><select class="sel"><option>Захар (укр)</option><option>Олена (укр)</option><option>Дмитро (укр)</option></select></div>
+      <div class="cr"><div class="cl"><div class="clabel">Швидкість</div></div><div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end"><input type="range" class="rng" min="80" max="130" value="100" style="width:80px" oninput="document.getElementById('rv-speed').textContent=this.value+'%'"><span class="rv" id="rv-speed">100%</span></div></div>
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  'video-format':{title:'Формат відео',body:`
+    <div class="card cardp mb12">
+      <div class="cr"><div class="cl"><div class="clabel">Співвідношення сторін</div></div><select class="sel"><option>9:16 (Reels/Stories)</option><option>16:9 (YouTube)</option><option>1:1 (Square)</option></select></div>
+      <div class="cr"><div class="cl"><div class="clabel">Якість</div></div><select class="sel"><option>1080p</option><option>720p</option><option>480p</option></select></div>
+      <div class="cr"><div class="cl"><div class="clabel">Субтитри</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
+      <div class="cr"><div class="cl"><div class="clabel">Обкладинка</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  'video-music':{title:'Фонова музика',body:`
+    <div class="card cardp mb12">
+      <div class="cr"><div class="cl"><div class="clabel">Увімкнена</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
+      <div class="cr"><div class="cl"><div class="clabel">Гучність</div></div><div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end"><input type="range" class="rng" min="0" max="100" value="30" style="width:80px" oninput="document.getElementById('rv-vol').textContent=this.value+'%'"><span class="rv" id="rv-vol">30%</span></div></div>
+      <div class="cr"><div class="cl"><div class="clabel">Плейлист</div></div><select class="sel"><option>Lo-fi Beats</option><option>Cinematic</option><option>Corporate</option></select></div>
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  'video-output':{title:'Папка виводу',body:`
+    <div class="card cardp mb12">
+      <div style="font-size:12px;line-height:1.65;color:var(--t2);background:var(--s2);border-radius:8px;padding:11px;margin-bottom:12px;font-family:monospace">C:\\ALL\\projects\\AI\\AI_Agency_V2\\output\\</div>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:12px">Бот автоматично зберігає готові відео сюди. Після генерації вони з'являються у вкладці Відео зі статусом "Готово".</div>
+      <div class="cr"><div class="cl"><div class="clabel">Авто-очищення</div><div class="csub">Видаляти завантажені відео через 7 днів</div></div><label class="tog"><input type="checkbox"><div class="togtr"></div></label></div>
+    </div>
+    <button class="savebtn" onclick="toast('💾 Збережено');closeDetail()">Зберегти</button>
+  `},
+  'api-keys':{title:'API ключі',body:`
+    <div class="card cardp mb12">
+      ${[['OpenAI','sk-...тут твій ключ','Активний'],['Telegram Bot','7xxx:xxx...','Активний'],['ElevenLabs','el_...','Активний']].map(([n,v,s])=>`
+        <div class="cr">
+          <div class="cl"><div class="clabel">${n}</div><div class="csub" style="font-family:monospace;font-size:10px">${v}</div></div>
+          <span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--gl);color:var(--g)">${s}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div style="font-size:11px;color:var(--t3);margin-bottom:14px">Ключі зберігаються у файлі .env на твоєму ПК і не передаються на сервер.</div>
+  `},
+  logs:{title:'Логи бота',body:`
+    <div style="background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);padding:12px;font-family:monospace;font-size:10px;line-height:1.9;color:var(--g);max-height:400px;overflow-y:auto">
+      [15:48:02] Chief: Аналіз черги — 3 статті<br>
+      [15:48:03] Feeder: Нова стаття від Reuters<br>
+      [15:48:05] Checker: score 92 — OK<br>
+      [15:48:06] Writer: Текст готовий<br>
+      [15:48:07] Editor: Відредаговано<br>
+      [15:47:30] VideoBot: OFF<br>
+      [15:47:00] Chief: Цикл завершено<br>
+      [15:46:55] Feeder: Перевірка 12 джерел…<br>
+      [15:46:50] Bot: session.py запущений
+    </div>
+  `},
+  backup:{title:'Резервна копія',body:`
+    <div class="card cardp mb12">
+      <div class="cr"><div class="cl"><div class="clabel">Останній бекап</div><div class="csub">Вчора 22:14</div></div><span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--gl);color:var(--g)">OK</span></div>
+      <div class="cr"><div class="cl"><div class="clabel">Авто-бекап</div><div class="csub">Щодня о 22:00</div></div><label class="tog"><input type="checkbox" checked><div class="togtr"></div></label></div>
+    </div>
+    <button class="btn btn-g" style="width:100%;justify-content:center;margin-bottom:8px" onclick="toast('💾 Бекап запущено…')">Зробити бекап зараз</button>
+  `},
+};
+
+function openDetail(key){
+  const d=detailContent[key];if(!d)return;
+  document.getElementById('dp-title').textContent=d.title;
+  document.getElementById('dp-body').innerHTML=d.body;
+  document.getElementById('detail-panel').classList.add('open');
+}
+function closeDetail(){document.getElementById('detail-panel').classList.remove('open')}
+
+// ─── CONNECT MODAL ───────────────────────────────────
+function openConnectModal(platform){
+  document.getElementById('mtitle').textContent='Підключити '+platform;
+  document.getElementById('mbody').innerHTML=`
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:40px;margin-bottom:12px">🔗</div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px">${platform}</div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.6;margin-bottom:20px">Для підключення тобі потрібен access token або API ключ від ${platform}. Це налаштовується у файлі .env на ПК.</div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-p" style="justify-content:center;width:100%" onclick="toast('⚙️ Відкрий .env файл на ПК');closeModal()">Як підключити →</button>
+      <button class="btn btn-g" style="justify-content:center;width:100%" onclick="closeModal()">Пізніше</button>
+    </div>
+  `;
+  openModal();
 }
 
-// ─── TOAST ─────────────────────────────────────────────
+// ─── TOAST ───────────────────────────────────────────
 let _tt;
 function toast(msg){
-  const el=document.getElementById('toast');
-  el.textContent=msg;
+  const el=document.getElementById('toast');el.textContent=msg;
   el.classList.remove('out');el.classList.add('in');
   clearTimeout(_tt);
   _tt=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.classList.remove('in','out'),200)},2500);
 }
 
-// ─── TELEGRAM ──────────────────────────────────────────
+// ─── TELEGRAM ────────────────────────────────────────
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();tg.setHeaderColor?.('#07090d')}
 
-// ─── INIT ──────────────────────────────────────────────
+// ─── INIT ────────────────────────────────────────────
 renderArts();
 renderVideos();
 renderAgents();
