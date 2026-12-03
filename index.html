@@ -2,1494 +2,859 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agency Pult</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root {
-  --accent: #f97316;
-  --accent2: #fb923c;
-  --accent-dark: #c2510a;
-  --accent-glow: rgba(249,115,22,0.25);
-  --bg: #0a0d13;
-  --bg2: #111520;
-  --bg3: #191f2e;
-  --bg4: #1f2740;
-  --text: #e8eaf0;
-  --text2: #c0c8d8;
-  --muted: #5a6880;
-  --border: #1e2840;
-  --border2: #2a3450;
-  --green: #22c55e;
-  --green-glow: rgba(34,197,94,0.2);
-  --yellow: #eab308;
-  --blue: #3b82f6;
-  --blue-dark: #1e3a6e;
-  --red: #ef4444;
-  --purple: #a855f7;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
-body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:        #090b0f;
+  --bg1:       #0d1017;
+  --bg2:       #111520;
+  --bg3:       #161b27;
+  --bg4:       #1c2233;
+  --line:      rgba(255,255,255,0.06);
+  --line2:     rgba(255,255,255,0.10);
+  --text:      #e6e8f0;
+  --text2:     #8890a4;
+  --text3:     #4a5368;
+  --accent:    #f97316;
+  --accent-lo: rgba(249,115,22,0.12);
+  --accent-md: rgba(249,115,22,0.22);
+  --green:     #22c55e;
+  --green-lo:  rgba(34,197,94,0.12);
+  --yellow:    #eab308;
+  --yellow-lo: rgba(234,179,8,0.12);
+  --red:       #ef4444;
+  --red-lo:    rgba(239,68,68,0.12);
+  --blue:      #60a5fa;
+  --blue-lo:   rgba(96,165,250,0.12);
+  --radius:    10px;
+  --radius-lg: 14px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.5);
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+
+/* ─── LAYOUT ─── */
+#app{display:flex;flex-direction:column;height:100dvh}
 
 /* ─── HEADER ─── */
-.header {
-  background: linear-gradient(180deg, #131926 0%, #0f1420 100%);
-  border-bottom: 1px solid var(--border2);
-  padding: 10px 16px 0;
-  flex-shrink: 0;
-  position: relative;
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;height:52px;
+  background:linear-gradient(to bottom,var(--bg1),var(--bg));
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
 }
-.header::after {
-  content: '';
-  position: absolute;
-  bottom: -1px; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.6;
+.logo{display:flex;align-items:center;gap:8px}
+.logo-mark{
+  width:28px;height:28px;border-radius:7px;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+  box-shadow:0 0 16px rgba(249,115,22,0.35);
 }
-.header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-
-.logo-wrap { display: flex; align-items: center; gap: 8px; }
-.logo-icon {
-  width: 30px; height: 30px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 15px;
-  box-shadow: 0 0 12px var(--accent-glow);
-}
-.logo { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: 0.5px; }
-.logo span { color: var(--accent); }
-
-.header-right { display: flex; align-items: center; gap: 10px; }
-.live-badge {
-  display: flex; align-items: center; gap: 5px;
-  background: rgba(34,197,94,0.12);
-  border: 1px solid rgba(34,197,94,0.3);
-  border-radius: 20px;
-  padding: 3px 10px;
-  font-size: 11px; font-weight: 700; color: var(--green);
-}
-.status-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--green);
-  animation: pulse-dot 2s infinite;
-}
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
-}
-
-.channel-info { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.logo-name{font-size:15px;font-weight:600;letter-spacing:-0.3px;color:var(--text)}
+.logo-name span{color:var(--accent)}
+.header-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse-live 2s ease-in-out infinite}
+@keyframes pulse-live{0%,100%{opacity:1}50%{opacity:0.4}}
 
 /* ─── TABS ─── */
-.tabs { display: flex; gap: 0; }
-.tab {
-  flex: 1; padding: 9px 4px 10px; text-align: center;
-  font-size: 11px; font-weight: 700; color: var(--muted);
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  transition: all .25s;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  position: relative;
+.tabs{
+  display:flex;border-bottom:1px solid var(--line);
+  background:var(--bg1);flex-shrink:0;
+  overflow-x:auto;scrollbar-width:none;
 }
-.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-.tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px; left: 20%; right: 20%;
-  height: 2px;
-  background: var(--accent);
-  filter: blur(4px);
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:12px 8px;cursor:pointer;
+  font-size:12px;font-weight:500;
+  color:var(--text3);
+  position:relative;white-space:nowrap;
+  transition:color .18s;
+  border:none;background:none;
 }
-
-/* ─── CONTENT ─── */
-.content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
-.pane { display: none; padding: 14px 12px; }
-.pane.active { display: block; animation: fadeIn .28s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-/* ─── STATS STRIP ─── */
-.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px; }
-.stat-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 6px;
-  text-align: center;
-  cursor: pointer;
-  transition: all .2s;
-  position: relative;
-  overflow: hidden;
+.tab .tab-icon{font-size:14px}
+.tab.active{color:var(--text)}
+.tab.active::after{
+  content:'';position:absolute;bottom:0;left:16px;right:16px;height:2px;
+  background:var(--accent);border-radius:2px 2px 0 0;
 }
-.stat-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  opacity: 0;
-  transition: opacity .2s;
-}
-.stat-card:active { transform: scale(0.96); }
-.stat-card:active::before { opacity: 1; }
-.stat-val { font-size: 18px; font-weight: 800; color: var(--accent); line-height: 1; }
-.stat-val.green { color: var(--green); }
-.stat-val.blue { color: var(--blue); }
-.stat-lbl { font-size: 9px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
-
-/* ─── SECTION LABEL ─── */
-.section-label {
-  font-size: 10px; font-weight: 800; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 1.5px;
-  margin: 2px 0 10px;
-  display: flex; align-items: center; gap: 7px;
-}
-.section-label::after { content:''; flex:1; height:1px; background: var(--border); }
-
-/* ─── ARTICLE CARD ─── */
-.article-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 13px;
-  margin-bottom: 10px;
-  transition: all .22s;
-  position: relative;
-  overflow: hidden;
-  animation: slideUp .35s ease both;
-}
-.article-card:nth-child(2) { animation-delay: .05s; }
-.article-card:nth-child(3) { animation-delay: .10s; }
-.article-card:nth-child(4) { animation-delay: .15s; }
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.article-card:active { transform: scale(0.985); }
-.article-card.published {
-  border-color: rgba(34,197,94,0.3);
-  background: rgba(34,197,94,0.04);
-}
-.article-card.rejected { opacity: 0.45; }
-
-.card-stripe {
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  border-radius: 12px 0 0 12px;
-  background: var(--accent);
-}
-.card-stripe.green { background: var(--green); }
-.card-stripe.red { background: var(--red); }
-.card-stripe.blue { background: var(--blue); }
-
-.article-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; padding-left: 8px; }
-.article-title { font-size: 13px; font-weight: 700; line-height: 1.4; flex: 1; }
-.score-badge {
-  background: rgba(249,115,22,0.15);
-  color: var(--accent);
-  font-size: 12px; font-weight: 800;
-  padding: 3px 8px; border-radius: 20px;
-  white-space: nowrap; flex-shrink: 0;
-  border: 1px solid rgba(249,115,22,0.3);
-  min-width: 36px; text-align: center;
-}
-.score-badge.green { background: rgba(34,197,94,0.15); color: var(--green); border-color: rgba(34,197,94,0.3); }
-.score-badge.blue { background: rgba(59,130,246,0.15); color: var(--blue); border-color: rgba(59,130,246,0.3); }
-
-.article-preview {
-  font-size: 11.5px; color: var(--text2); line-height: 1.5;
-  padding-left: 8px; margin-bottom: 8px;
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height .35s ease, opacity .3s;
-  opacity: 0;
-}
-.article-preview.open { max-height: 120px; opacity: 1; }
-
-.article-meta { font-size: 11px; color: var(--muted); padding-left: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.meta-tag {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2px 8px;
-  font-size: 10px; color: var(--muted);
-}
-.meta-tag.warn { border-color: rgba(234,179,8,0.3); color: var(--yellow); background: rgba(234,179,8,0.08); }
-
-.article-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-left: 8px; }
-
-/* ─── BUTTONS ─── */
-.btn {
-  padding: 7px 13px;
-  border-radius: 8px;
-  font-size: 11.5px; font-weight: 700;
-  border: none; cursor: pointer;
-  transition: all .15s;
-  letter-spacing: 0.3px;
-  position: relative;
-  overflow: hidden;
-}
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(255,255,255,0);
-  transition: background .15s;
-}
-.btn:active::after { background: rgba(255,255,255,0.1); }
-.btn:active { transform: scale(0.95); }
-
-.btn-pub {
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: #fff;
-  box-shadow: 0 2px 10px rgba(249,115,22,0.3);
-}
-.btn-pub:active { box-shadow: 0 1px 5px rgba(249,115,22,0.2); }
-.btn-sched {
-  background: rgba(59,130,246,0.15);
-  color: var(--blue);
-  border: 1px solid rgba(59,130,246,0.3);
-}
-.btn-edit {
-  background: var(--bg3);
-  color: var(--text2);
-  border: 1px solid var(--border2);
-}
-.btn-rej {
-  background: rgba(239,68,68,0.1);
-  color: var(--red);
-  border: 1px solid rgba(239,68,68,0.2);
-}
-.btn-preview {
-  background: rgba(168,85,247,0.12);
-  color: var(--purple);
-  border: 1px solid rgba(168,85,247,0.25);
-}
-.btn-green {
-  background: linear-gradient(135deg, #16a34a, #15803d);
-  color: #fff;
-  box-shadow: 0 2px 10px rgba(34,197,94,0.25);
-}
-.btn-sm { padding: 5px 10px; font-size: 10.5px; }
-
-/* ─── SCHEDULE TIME ─── */
-.sched-row {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px; background: var(--bg3);
-  border: 1px solid var(--border2); border-radius: 8px;
-  margin: 8px 8px 0;
-  animation: fadeIn .2s;
-}
-.sched-row.hidden { display: none; }
-.sched-label { font-size: 11px; color: var(--muted); flex: 1; }
-.time-input {
-  background: var(--bg4); color: var(--text);
-  border: 1px solid var(--border2); border-radius: 6px;
-  padding: 4px 8px; font-size: 12px; font-weight: 700;
-  width: 80px; text-align: center;
-}
-.time-input:focus { outline: none; border-color: var(--accent); }
-.btn-confirm-sched {
-  background: var(--accent); color: #fff;
-  border: none; border-radius: 6px;
-  padding: 5px 12px; font-size: 11px; font-weight: 700;
-  cursor: pointer;
+.tab:hover:not(.active){color:var(--text2)}
+.tab-badge{
+  font-size:10px;font-weight:600;padding:1px 5px;border-radius:20px;
+  background:var(--accent-lo);color:var(--accent);line-height:1.6;
 }
 
-/* ─── VIDEO SECTION ─── */
-.ready-section {
-  background: linear-gradient(135deg, rgba(249,115,22,0.07), rgba(249,115,22,0.03));
-  border: 1px solid rgba(249,115,22,0.25);
-  border-radius: 14px;
-  padding: 13px;
-  margin-bottom: 16px;
-  position: relative;
-  overflow: hidden;
-}
-.ready-section::before {
-  content: '';
-  position: absolute;
-  top: -40px; right: -40px;
-  width: 100px; height: 100px;
-  background: radial-gradient(circle, rgba(249,115,22,0.15), transparent 70%);
-}
-.ready-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.ready-title { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
-.ready-count {
-  background: var(--accent); color: #fff;
-  font-size: 11px; font-weight: 800;
-  padding: 2px 9px; border-radius: 20px;
-  box-shadow: 0 0 8px rgba(249,115,22,0.4);
-}
-.ready-list { display: flex; flex-direction: column; gap: 8px; }
-.ready-item {
-  background: rgba(10,13,19,0.7);
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex; align-items: center; gap: 10px;
-  transition: all .2s;
-  animation: slideUp .3s ease both;
-}
-.ready-item:nth-child(2) { animation-delay: .07s; }
-.ready-item:nth-child(3) { animation-delay: .14s; }
-.ready-item:active { transform: scale(0.985); }
+/* ─── SCROLL BODY ─── */
+.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;scroll-behavior:smooth;background:var(--bg)}
+.body::-webkit-scrollbar{width:4px}
+.body::-webkit-scrollbar-track{background:transparent}
+.body::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}
 
-.ready-thumb {
-  width: 44px; height: 44px;
-  border-radius: 8px;
-  background: var(--bg3);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; flex-shrink: 0;
-  border: 1px solid var(--border2);
-  position: relative; overflow: hidden;
-}
-.thumb-play {
-  position: absolute; inset: 0;
-  background: rgba(0,0,0,0.4);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; transition: opacity .2s;
-  font-size: 16px;
-}
-.ready-thumb:hover .thumb-play { opacity: 1; }
-
-.ready-info { flex: 1; min-width: 0; }
-.ready-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ready-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
-.quality-pill {
-  display: inline-block;
-  background: rgba(59,130,246,0.15);
-  color: var(--blue); border: 1px solid rgba(59,130,246,0.25);
-  border-radius: 20px; padding: 1px 7px;
-  font-size: 9px; font-weight: 700;
-  margin-left: 4px;
+/* ─── SECTION / PANEL ─── */
+.section{margin-bottom:20px}
+.section-label{
+  font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:10px;padding-left:2px;
 }
 
-.ready-actions { display: flex; gap: 5px; flex-shrink: 0; }
-.btn-upload {
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: #fff; padding: 7px 13px;
-  border-radius: 8px; font-size: 11px; font-weight: 800;
-  border: none; cursor: pointer;
-  box-shadow: 0 2px 8px rgba(249,115,22,0.3);
-  transition: all .15s;
-  white-space: nowrap;
+/* ─── CARDS ─── */
+.card{
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:border-color .18s;
 }
-.btn-upload:active { transform: scale(0.93); }
+.card:hover{border-color:var(--line2)}
+
+/* ─── KPI ROW ─── */
+.kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.kpi{
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:14px 15px;
+}
+.kpi-val{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:var(--text);line-height:1}
+.kpi-label{font-size:11px;color:var(--text3);margin-top:4px;font-weight:400}
+.kpi-delta{font-size:11px;font-weight:500;margin-top:6px}
+.kpi-delta.up{color:var(--green)}
+.kpi-delta.dn{color:var(--red)}
+
+/* ─── ARTICLE ITEM ─── */
+.article{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--radius-lg);margin-bottom:10px;overflow:hidden;
+  transition:border-color .2s, box-shadow .2s;
+}
+.article:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+.article-head{padding:14px 15px 0}
+.article-meta{display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap}
+.score{
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;
+  line-height:1.5;
+}
+.score.hi{background:var(--green-lo);color:var(--green)}
+.score.mid{background:var(--yellow-lo);color:var(--yellow)}
+.score.lo{background:var(--red-lo);color:var(--red)}
+.source{font-size:11px;color:var(--text3)}
+.time-badge{
+  font-size:10px;font-weight:600;padding:2px 6px;border-radius:5px;
+  background:var(--bg4);color:var(--text2);margin-left:auto;
+}
+.flag-badge{
+  font-size:10px;font-weight:500;padding:2px 7px;border-radius:5px;
+  background:var(--yellow-lo);color:var(--yellow);border:1px solid rgba(234,179,8,0.2);
+}
+.article-title{
+  font-size:14px;font-weight:600;line-height:1.45;
+  color:var(--text);letter-spacing:-0.1px;margin-bottom:12px;
+}
+.preview-block{
+  display:none;padding:12px 15px;
+  border-top:1px solid var(--line);
+  font-size:12px;line-height:1.6;color:var(--text2);
+  background:var(--bg3);
+}
+.preview-block.open{display:block}
+.article-actions{
+  display:flex;gap:7px;padding:10px 15px 12px;
+  border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:7px;border:none;
+  font-size:11px;font-weight:600;cursor:pointer;
+  transition:opacity .15s, transform .1s;
+  font-family:inherit;letter-spacing:.01em;white-space:nowrap;
+}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{background:var(--bg4);color:var(--text2);border:1px solid var(--line2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--line2)}
+.btn-ghost.active-btn{background:var(--accent-lo);color:var(--accent);border-color:rgba(249,115,22,0.3)}
+.btn-danger{background:var(--red-lo);color:var(--red);border:1px solid rgba(239,68,68,0.2)}
+.btn-danger:hover{opacity:.8}
+.btn-sm{padding:5px 10px;font-size:10px;border-radius:6px}
+.btn-icon{padding:6px 8px}
+
+/* ─── SCHEDULE ITEM ─── */
+.sched-row{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 0;border-bottom:1px solid var(--line);
+}
+.sched-row:last-child{border-bottom:none}
+.sched-time{
+  font-size:13px;font-weight:700;color:var(--text);
+  min-width:40px;letter-spacing:-.3px;
+}
+.sched-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.sched-dot.orange{background:var(--accent)}
+.sched-dot.green{background:var(--green)}
+.sched-dot.blue{background:var(--blue)}
+.sched-info{flex:1;min-width:0}
+.sched-title{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.sched-status{
+  font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;
+  white-space:nowrap;
+}
+.sched-status.queued{background:var(--bg4);color:var(--text2)}
+.sched-status.ready{background:var(--green-lo);color:var(--green)}
+.sched-status.draft{background:var(--blue-lo);color:var(--blue)}
+
+/* ─── PROGRESS BAR ─── */
+.progress-wrap{margin-bottom:14px}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:5px}
+.progress-label span:first-child{font-size:12px;color:var(--text2)}
+.progress-label span:last-child{font-size:12px;font-weight:600;color:var(--text)}
+.progress-track{height:4px;background:var(--bg4);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;background:var(--accent);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.progress-fill.green{background:var(--green)}
+.progress-fill.blue{background:var(--blue)}
 
 /* ─── VIDEO CARD ─── */
-.video-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 12px;
-  overflow: hidden;
-  transition: all .22s;
-  animation: slideUp .35s ease both;
+.video-grid{display:grid;gap:10px}
+.video-card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-lg);
+  display:flex;gap:12px;padding:12px 14px;align-items:center;
+  transition:border-color .2s;
 }
-.video-card:nth-child(2) { animation-delay: .07s; }
-.video-card:nth-child(3) { animation-delay: .14s; }
-.video-card:active { transform: scale(0.985); }
+.video-card:hover{border-color:var(--line2)}
+.video-thumb{
+  width:52px;height:52px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+}
+.vbg1{background:linear-gradient(135deg,#1e293b,#0f172a)}
+.vbg2{background:linear-gradient(135deg,#1a1a2e,#16213e)}
+.vbg3{background:linear-gradient(135deg,#0d1b2a,#1b2838)}
+.video-info{flex:1;min-width:0}
+.video-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video-meta{font-size:11px;color:var(--text3)}
+.video-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.vstatus{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px}
+.vstatus.ready{background:var(--green-lo);color:var(--green)}
+.vstatus.proc{background:var(--yellow-lo);color:var(--yellow)}
 
-/* FAKE VIDEO THUMBNAIL */
-.video-thumb-wrap { position: relative; height: 150px; overflow: hidden; }
-.video-bg {
-  width: 100%; height: 100%;
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 44px;
+/* ─── AGENT GRID ─── */
+.agent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.agent-card{
+  background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;display:flex;flex-direction:column;gap:4px;
 }
-.video-bg-1 { background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 50%, #0d2244 100%); }
-.video-bg-2 { background: linear-gradient(135deg, #0a1a0a 0%, #0d4d1a 50%, #061a0a 100%); }
-.video-bg-3 { background: linear-gradient(135deg, #1a0a28 0%, #3d1a6e 50%, #150a44 100%); }
-.video-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(10,13,19,0.9) 0%, transparent 60%);
-}
-.play-btn-big {
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%,-50%);
-  width: 46px; height: 46px;
-  background: rgba(255,255,255,0.15);
-  border: 2px solid rgba(255,255,255,0.4);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  backdrop-filter: blur(4px);
-  transition: all .2s;
-  cursor: pointer;
-}
-.play-btn-big:active { transform: translate(-50%,-50%) scale(0.9); background: rgba(249,115,22,0.3); }
+.agent-top{display:flex;align-items:center;justify-content:space-between}
+.agent-name{font-size:12px;font-weight:600;color:var(--text)}
+.agent-indicator{width:8px;height:8px;border-radius:50%}
+.agent-indicator.ok{background:var(--green);box-shadow:0 0 6px var(--green)}
+.agent-indicator.busy{background:var(--yellow);animation:pulse-live 1.5s ease-in-out infinite}
+.agent-indicator.off{background:var(--text3)}
+.agent-desc{font-size:11px;color:var(--text3)}
 
-.video-dur {
-  position: absolute; bottom: 8px; right: 8px;
-  background: rgba(0,0,0,0.75);
-  color: #fff; font-size: 10px; font-weight: 700;
-  padding: 2px 7px; border-radius: 4px;
-  backdrop-filter: blur(4px);
+/* ─── CONTROL / PULT ─── */
+.control-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 0;border-bottom:1px solid var(--line);gap:12px;
 }
-.video-platform {
-  position: absolute; top: 8px; left: 8px;
-  background: rgba(0,0,0,0.6);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 20px; padding: 3px 9px;
-  font-size: 10px; color: #fff; font-weight: 600;
-  backdrop-filter: blur(4px);
+.control-row:last-child{border-bottom:none}
+.ctrl-label{font-size:13px;font-weight:500;color:var(--text)}
+.ctrl-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.toggle{
+  position:relative;width:40px;height:22px;flex-shrink:0;
 }
+.toggle input{opacity:0;width:0;height:0}
+.toggle-track{
+  position:absolute;inset:0;border-radius:11px;
+  background:var(--bg4);border:1px solid var(--line2);
+  transition:background .2s, border-color .2s;cursor:pointer;
+}
+.toggle input:checked + .toggle-track{background:var(--accent);border-color:var(--accent)}
+.toggle-track::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:14px;height:14px;border-radius:50%;background:#fff;
+  transition:transform .2s;
+}
+.toggle input:checked + .toggle-track::after{transform:translateX(18px)}
+.slider-wrap{flex:1;display:flex;align-items:center;gap:10px}
+.range{
+  -webkit-appearance:none;appearance:none;
+  flex:1;height:3px;border-radius:3px;
+  background:var(--bg4);cursor:pointer;outline:none;
+}
+.range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg);
+  box-shadow:0 0 8px rgba(249,115,22,0.4);
+}
+.range-val{font-size:11px;font-weight:600;color:var(--text2);min-width:28px;text-align:right}
+.mode-row{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{
+  flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);
+  background:var(--bg4);color:var(--text2);font-size:11px;font-weight:600;
+  cursor:pointer;text-align:center;transition:all .15s;font-family:inherit;
+}
+.mode-btn.active{background:var(--accent-lo);color:var(--accent);border-color:rgba(249,115,22,0.35)}
+.select{
+  background:var(--bg4);border:1px solid var(--line2);border-radius:8px;
+  color:var(--text);font-size:12px;padding:7px 10px;
+  font-family:inherit;cursor:pointer;outline:none;width:100%;
+}
+.select:focus{border-color:var(--accent)}
 
-.video-body { padding: 11px 12px; }
-.video-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-.video-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
-
-.quality-row { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
-.quality-label { font-size: 11px; color: var(--muted); }
-.q-pills { display: flex; gap: 5px; }
-.q-pill {
-  padding: 4px 10px; border-radius: 20px;
-  font-size: 11px; font-weight: 700;
-  border: 1px solid var(--border2); background: var(--bg3);
-  color: var(--muted); cursor: pointer; transition: all .15s;
+/* ─── SAVE BUTTON ─── */
+.save-btn{
+  width:100%;padding:13px;border-radius:var(--radius-lg);border:none;
+  font-size:13px;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;font-family:inherit;
+  background:var(--accent);color:#fff;
+  box-shadow:0 4px 20px rgba(249,115,22,0.3);
+  position:relative;overflow:hidden;
+  transition:box-shadow .2s, transform .1s;
 }
-.q-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(249,115,22,0.1); }
-.q-pill:active { transform: scale(0.93); }
-
-.video-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-/* ─── CLIP CARD ─── */
-.clip-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 10px;
-  display: flex; gap: 11px;
-  animation: slideUp .35s ease both;
+.save-btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.08) 50%,transparent 100%);
+  transform:translateX(-100%);
 }
-.clip-logo {
-  width: 42px; height: 42px; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; flex-shrink: 0;
-}
-.clip-logo.kick { background: rgba(83,186,2,0.15); border: 1px solid rgba(83,186,2,0.3); }
-.clip-logo.twitch { background: rgba(145,70,255,0.15); border: 1px solid rgba(145,70,255,0.3); }
-.clip-info { flex: 1; min-width: 0; }
-.clip-title { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.clip-meta { font-size: 10.5px; color: var(--muted); margin-bottom: 8px; }
-.clip-actions { display: flex; gap: 5px; }
-
-/* ─── PULT TAB ─── */
-.pult-section { margin-bottom: 18px; }
-.pult-section-title {
-  font-size: 10px; font-weight: 800; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 1.5px;
-  margin-bottom: 10px;
-  display: flex; align-items: center; gap: 7px;
-}
-.pult-section-title::after { content:''; flex:1; height:1px; background: var(--border); }
-
-.mode-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
-.mode-btn {
-  padding: 12px 6px;
-  border-radius: 10px;
-  font-size: 11px; font-weight: 700;
-  text-align: center;
-  border: 1px solid var(--border2);
-  background: var(--bg3);
-  color: var(--muted);
-  cursor: pointer;
-  transition: all .2s;
-  line-height: 1.4;
-}
-.mode-btn:active { transform: scale(0.95); }
-.mode-btn.active {
-  border-color: var(--accent);
-  color: var(--text);
-  background: rgba(249,115,22,0.12);
-  box-shadow: 0 0 12px rgba(249,115,22,0.15);
-}
-.mode-emoji { font-size: 18px; display: block; margin-bottom: 3px; }
-
-/* KPI ROW */
-.kpi-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; margin-bottom: 14px; }
-.kpi-card {
-  background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: 10px; padding: 11px;
-}
-.kpi-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
-.kpi-change { font-size: 10px; font-weight: 700; }
-.kpi-change.up { color: var(--green); }
-.kpi-change.down { color: var(--red); }
-.kpi-val { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 4px; }
-.kpi-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
-
-/* PROGRESS BAR */
-.prog-row { margin-bottom: 10px; }
-.prog-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
-.prog-label span { color: var(--text); font-weight: 700; }
-.prog-track {
-  height: 5px; background: var(--bg3);
-  border-radius: 10px; overflow: hidden;
-}
-.prog-fill {
-  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
-  border-radius: 10px; transition: width .6s cubic-bezier(.23,1,.32,1);
-  box-shadow: 0 0 8px rgba(249,115,22,0.4);
-}
-.prog-fill.green { background: linear-gradient(90deg, var(--green), #4ade80); box-shadow: 0 0 8px var(--green-glow); }
-.prog-fill.blue { background: linear-gradient(90deg, var(--blue), #60a5fa); }
-
-/* TOGGLE ROW */
-.toggle-row {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 11px 0; border-bottom: 1px solid var(--border);
-}
-.toggle-row:last-child { border-bottom: none; }
-.toggle-left { display: flex; align-items: center; gap: 10px; }
-.toggle-icon { font-size: 18px; }
-.toggle-label { font-size: 13px; font-weight: 500; }
-.toggle-desc { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
-
-.toggle {
-  width: 42px; height: 24px;
-  background: var(--bg3); border-radius: 12px;
-  border: 1px solid var(--border2);
-  position: relative; cursor: pointer;
-  transition: all .25s;
-  flex-shrink: 0;
-}
-.toggle.on { background: var(--accent); border-color: var(--accent-dark); box-shadow: 0 0 10px rgba(249,115,22,0.3); }
-.toggle::after {
-  content:''; position:absolute;
-  top: 2px; left: 2px;
-  width: 18px; height: 18px;
-  background: #fff; border-radius: 50%;
-  transition: left .25s cubic-bezier(.23,1,.32,1);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-}
-.toggle.on::after { left: 20px; }
-
-/* SELECT */
-.select-card {
-  background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: 10px; padding: 11px 13px;
-  margin-bottom: 7px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.select-label { font-size: 12.5px; }
-.select-label small { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
-select {
-  background: var(--bg4); color: var(--text);
-  border: 1px solid var(--border2); border-radius: 8px;
-  padding: 6px 10px; font-size: 12px;
-  appearance: none; -webkit-appearance: none;
-}
-select:focus { outline: none; border-color: var(--accent); }
-
-/* SLIDER */
-.slider-row { margin-bottom: 10px; }
-.slider-row .sl-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 7px; }
-.slider-row .sl-label span { color: var(--text); font-weight: 700; }
-input[type=range] { width: 100%; -webkit-appearance: none; height: 4px; border-radius: 10px; background: var(--bg4); accent-color: var(--accent); cursor: pointer; }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.4); cursor: pointer; }
-
-/* AGENTS */
-.agent-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; }
-.agent-card {
-  background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: 10px; padding: 10px 11px;
-  display: flex; align-items: center; gap: 8px;
-  transition: all .2s;
-  cursor: pointer;
-}
-.agent-card:active { transform: scale(0.96); }
-.agent-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.agent-dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green-glow); }
-.agent-dot.busy { background: var(--yellow); animation: pulse-dot 1.5s infinite; }
-.agent-dot.off { background: var(--muted); }
-.agent-name { font-size: 12px; font-weight: 700; }
-.agent-status { font-size: 10px; color: var(--muted); margin-top: 1px; }
-
-/* SAVE BTN */
-.save-btn {
-  width: 100%; padding: 15px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: #fff; border: none; border-radius: 12px;
-  font-size: 15px; font-weight: 800;
-  cursor: pointer; margin-top: 14px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 20px rgba(249,115,22,0.35);
-  transition: all .2s;
-  position: relative; overflow: hidden;
-}
-.save-btn::after {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 60%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transform: skewX(-20deg);
-  animation: shimmer 3s infinite;
-}
-@keyframes shimmer { 0%,100%{left:-100%} 60%{left:160%} }
-.save-btn:active { transform: scale(0.97); }
-
-/* ─── TOAST ─── */
-.toast {
-  position: fixed;
-  bottom: 24px; left: 50%;
-  transform: translateX(-50%) translateY(80px);
-  background: rgba(30,37,53,0.95);
-  backdrop-filter: blur(10px);
-  color: var(--text);
-  padding: 11px 22px;
-  border-radius: 24px;
-  font-size: 13px; font-weight: 700;
-  white-space: nowrap;
-  transition: transform .3s cubic-bezier(.23,1,.32,1), opacity .3s;
-  z-index: 999;
-  border: 1px solid var(--border2);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-}
-.toast.show { transform: translateX(-50%) translateY(0); }
+.save-btn:hover{box-shadow:0 6px 28px rgba(249,115,22,0.45)}
+.save-btn:hover::after{animation:sheen .6s ease forwards}
+.save-btn:active{transform:scale(0.99)}
+@keyframes sheen{to{transform:translateX(100%)}}
 
 /* ─── MODAL ─── */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.65);
-  backdrop-filter: blur(4px);
-  z-index: 998;
-  display: none; align-items: flex-end; justify-content: center;
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;z-index:100;
+  opacity:0;pointer-events:none;transition:opacity .22s;
 }
-.modal-overlay.open { display: flex; }
-.modal-sheet {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  border-radius: 20px 20px 0 0;
-  padding: 20px 16px 32px;
-  width: 100%;
-  animation: sheetUp .3s cubic-bezier(.23,1,.32,1);
-  max-height: 85dvh;
-  overflow-y: auto;
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{
+  width:100%;background:var(--bg2);
+  border-radius:18px 18px 0 0;padding:20px 18px 32px;
+  border-top:1px solid var(--line2);
+  transform:translateY(60px);transition:transform .28s cubic-bezier(.4,0,.2,1);
 }
-@keyframes sheetUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
-.modal-handle {
-  width: 36px; height: 4px;
-  background: var(--border2); border-radius: 2px;
-  margin: 0 auto 16px;
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{
+  width:36px;height:4px;border-radius:4px;
+  background:var(--bg4);margin:0 auto 18px;
 }
-.modal-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
-.modal-body { font-size: 13px; line-height: 1.6; color: var(--text2); }
-.modal-actions { display: flex; gap: 8px; margin-top: 16px; }
-.modal-close { position: absolute; top: 16px; right: 16px; font-size: 20px; cursor: pointer; color: var(--muted); background: none; border: none; }
+.modal-title{font-size:15px;font-weight:700;margin-bottom:14px;color:var(--text)}
+.modal-article-title{
+  font-size:13px;line-height:1.5;color:var(--text2);
+  padding:12px 14px;background:var(--bg3);border-radius:var(--radius);
+  margin-bottom:14px;border:1px solid var(--line);
+}
+.modal-actions{display:flex;flex-direction:column;gap:8px}
 
-/* ─── SCHEDULE PREVIEW ─── */
-.sched-preview {
-  background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: 10px; padding: 12px; margin-bottom: 14px;
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(0);
+  background:var(--bg3);border:1px solid var(--line2);
+  border-radius:10px;padding:10px 18px;
+  font-size:12px;font-weight:600;color:var(--text);
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;
+  white-space:nowrap;z-index:200;
 }
-.sched-preview-title {
-  font-size: 11px; font-weight: 700; color: var(--accent);
-  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px;
+.toast.show{opacity:1}
+.toast.hide{opacity:0;transform:translateX(-50%) translateY(8px)}
+
+/* ─── EMPTY STATE ─── */
+.empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 24px;text-align:center;
 }
-.sched-slot {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 0; border-bottom: 1px solid var(--border);
-}
-.sched-slot:last-child { border-bottom: none; }
-.sched-time { font-size: 13px; font-weight: 800; color: var(--accent); min-width: 42px; }
-.sched-type-icon { font-size: 16px; }
-.sched-info { flex: 1; min-width: 0; }
-.sched-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sched-status {
-  display: inline-block;
-  font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 20px;
-  margin-top: 2px;
-}
-.sched-status.ready { background: rgba(34,197,94,0.15); color: var(--green); }
-.sched-status.pending { background: rgba(234,179,8,0.12); color: var(--yellow); }
-.sched-status.sched { background: rgba(59,130,246,0.12); color: var(--blue); }
+.empty-icon{font-size:36px;opacity:.3;margin-bottom:12px}
+.empty-text{font-size:13px;color:var(--text3)}
+
+/* ─── UTILITY ─── */
+.divider{height:1px;background:var(--line);margin:16px 0}
+.flex{display:flex}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.gap8{gap:8px}
+.mt8{margin-top:8px}
+.mt12{margin-top:12px}
+.w100{width:100%}
 </style>
 </head>
 <body>
+<div id="app">
 
-<div class="header">
-  <div class="header-top">
-    <div class="logo-wrap">
-      <div class="logo-icon">⚡</div>
-      <div class="logo">AGENCY <span>PULT</span></div>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      <span class="logo-name">Agency <span>Pult</span></span>
     </div>
-    <div class="header-right">
-      <div class="live-badge">
-        <div class="status-dot" id="status-dot"></div>
-        <span id="status-text">LIVE</span>
-      </div>
+    <div class="header-status">
+      <div class="dot-live"></div>
+      Активно
     </div>
-  </div>
-  <div class="channel-info">
-    <span>📢</span>
-    <span>@guar00 · Super Business & IT</span>
-  </div>
-  <div style="height:8px"></div>
+  </header>
+
+  <!-- TABS -->
   <div class="tabs">
-    <div class="tab active" data-pane="articles" onclick="switchTab('articles',this)">📰 Статті</div>
-    <div class="tab" data-pane="video" onclick="switchTab('video',this)">🎬 Відео</div>
-    <div class="tab" data-pane="schedule" onclick="switchTab('schedule',this)">📅 План</div>
-    <div class="tab" data-pane="pult" onclick="switchTab('pult',this)">🎛 Пульт</div>
-  </div>
-</div>
-
-<div class="content">
-
-<!-- ═══════════ TAB 1: СТАТТІ ═══════════ -->
-<div class="pane active" id="pane-articles">
-  <div class="stats-strip">
-    <div class="stat-card"><div class="stat-val" id="s-posts">3</div><div class="stat-lbl">черга</div></div>
-    <div class="stat-card"><div class="stat-val green" id="s-score">85</div><div class="stat-lbl">avg score</div></div>
-    <div class="stat-card"><div class="stat-val blue" id="s-pub">7</div><div class="stat-lbl">сьогодні</div></div>
-    <div class="stat-card"><div class="stat-val" id="s-quota">50</div><div class="stat-lbl">ліміт/день</div></div>
-  </div>
-
-  <div class="section-label">📋 Черга до публікації</div>
-  <div id="articles-list"></div>
-</div>
-
-<!-- ═══════════ TAB 2: ВІДЕО ═══════════ -->
-<div class="pane" id="pane-video">
-
-  <div class="ready-section">
-    <div class="ready-header">
-      <div class="ready-title">🚀 Готові до завантаження</div>
-      <div class="ready-count" id="ready-count">3</div>
-    </div>
-    <div class="ready-list" id="ready-list"></div>
+    <button class="tab active" onclick="switchTab('articles',this)">
+      <span class="tab-icon">📰</span>
+      Статті
+      <span class="tab-badge" id="badge-articles">3</span>
+    </button>
+    <button class="tab" onclick="switchTab('video',this)">
+      <span class="tab-icon">🎬</span>
+      Відео
+    </button>
+    <button class="tab" onclick="switchTab('plan',this)">
+      <span class="tab-icon">📅</span>
+      План
+    </button>
+    <button class="tab" onclick="switchTab('pult',this)">
+      <span class="tab-icon">🎛</span>
+      Пульт
+    </button>
   </div>
 
-  <div class="section-label">🎬 Відеотека</div>
-  <div id="video-list"></div>
-
-  <div class="section-label">🎮 Кліпи</div>
-  <div id="clips-list"></div>
-
-</div>
-
-<!-- ═══════════ TAB 3: ПЛАН ═══════════ -->
-<div class="pane" id="pane-schedule">
-
-  <div class="kpi-row">
-    <div class="kpi-card">
-      <div class="kpi-top">
-        <div class="kpi-label">Пости сьогодні</div>
-        <div class="kpi-change up">↑ 2 від вчора</div>
+  <!-- BODY -->
+  <div class="body" id="body-articles">
+    <!-- KPI -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-val" id="kpi-queue">3</div>
+        <div class="kpi-label">В черзі</div>
+        <div class="kpi-delta up">↑ +1 за годину</div>
       </div>
-      <div class="kpi-val">3<span style="font-size:14px;color:var(--muted);">/3</span></div>
-      <div class="kpi-sub">план виконано ✅</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-top">
+      <div class="kpi">
+        <div class="kpi-val">85</div>
+        <div class="kpi-label">Сер. score</div>
+        <div class="kpi-delta up">↑ +4 сьогодні</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">7</div>
+        <div class="kpi-label">За добу</div>
+        <div class="kpi-delta dn">↓ −1 вчора</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">50</div>
         <div class="kpi-label">Підписники</div>
-        <div class="kpi-change up">↑ +12</div>
+        <div class="kpi-delta up">↑ +3</div>
       </div>
-      <div class="kpi-val">1.4K</div>
-      <div class="kpi-sub">за тиждень: +47</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-top">
-        <div class="kpi-label">Охоплення</div>
-        <div class="kpi-change up">↑ +34%</div>
+
+    <!-- ARTICLES LIST -->
+    <div class="section-label">Черга до публікації</div>
+    <div id="articles-list"></div>
+  </div>
+
+  <div class="body" id="body-video" style="display:none">
+    <div class="section-label">Готові до завантаження</div>
+    <div class="video-grid" id="ready-list"></div>
+
+    <div class="divider"></div>
+    <div class="section-label">Всі відео</div>
+    <div class="video-grid" id="video-list"></div>
+  </div>
+
+  <div class="body" id="body-plan" style="display:none">
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-val">7</div>
+        <div class="kpi-label">Постів цього тижня</div>
+        <div class="kpi-delta up">Ціль: 10</div>
       </div>
-      <div class="kpi-val">2.8K</div>
-      <div class="kpi-sub">в середньому / пост</div>
+      <div class="kpi">
+        <div class="kpi-val">+3</div>
+        <div class="kpi-label">Нових підписників</div>
+        <div class="kpi-delta up">↑ Зростання</div>
+      </div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-top">
-        <div class="kpi-label">Відео сьогодні</div>
-        <div class="kpi-change">1/1</div>
+
+    <div class="card" style="padding:16px;margin-bottom:16px">
+      <div class="section-label" style="margin-bottom:12px">Прогрес тижня</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Пости</span><span>7 / 10</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:70%"></div></div>
       </div>
-      <div class="kpi-val">1</div>
-      <div class="kpi-sub">план виконано ✅</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Охоплення</span><span>1.2K / 2K</span></div>
+        <div class="progress-track"><div class="progress-fill green" style="width:60%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Відео</span><span>2 / 5</span></div>
+        <div class="progress-track"><div class="progress-fill blue" style="width:40%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Розклад сьогодні</div>
+    <div class="card" style="padding:0 16px;margin-bottom:16px">
+      <div class="sched-row">
+        <div class="sched-time">10:00</div>
+        <div class="sched-dot orange"></div>
+        <div class="sched-info">
+          <div class="sched-title">🇪🇺 ЄС — 20-й пакет санкцій</div>
+          <div class="sched-sub">Текст + відео · Reuters</div>
+        </div>
+        <div class="sched-status ready">Готово</div>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">15:00</div>
+        <div class="sched-dot blue"></div>
+        <div class="sched-info">
+          <div class="sched-title">🤖 ШІ у 2026: 93% компаній</div>
+          <div class="sched-sub">Аналітика · AI Focus</div>
+        </div>
+        <div class="sched-status queued">Черга</div>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">19:30</div>
+        <div class="sched-dot green"></div>
+        <div class="sched-info">
+          <div class="sched-title">📉 МВФ прогноз — Україна</div>
+          <div class="sched-sub">Коротко · IMF · AP News</div>
+        </div>
+        <div class="sched-status draft">Чернетка</div>
+      </div>
+    </div>
+
+    <div class="section-label">Завтра</div>
+    <div class="card" style="padding:0 16px">
+      <div class="sched-row">
+        <div class="sched-time">09:00</div>
+        <div class="sched-dot orange"></div>
+        <div class="sched-info">
+          <div class="sched-title">🚀 SpaceX — новий запуск</div>
+          <div class="sched-sub">Технології · NASA · SpaceX</div>
+        </div>
+        <div class="sched-status queued">Черга</div>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">14:00</div>
+        <div class="sched-dot blue"></div>
+        <div class="sched-info">
+          <div class="sched-title">💰 Bitcoin — новий рекорд?</div>
+          <div class="sched-sub">Крипто · CoinDesk</div>
+        </div>
+        <div class="sched-status queued">Черга</div>
+      </div>
     </div>
   </div>
 
-  <div class="pult-section-title">📅 Розклад на сьогодні</div>
+  <div class="body" id="body-pult" style="display:none">
+    <!-- MODE -->
+    <div class="section-label">Режим роботи</div>
+    <div class="mode-row" style="margin-bottom:16px">
+      <button class="mode-btn active" onclick="setMode(this,'auto')">⚡ Авто</button>
+      <button class="mode-btn" onclick="setMode(this,'human')">👤 Ручний</button>
+      <button class="mode-btn" onclick="setMode(this,'pause')">⏸ Пауза</button>
+    </div>
 
-  <div class="sched-preview">
-    <div class="sched-preview-title">📌 3 грудня 2026</div>
-    <div class="sched-slot">
-      <div class="sched-time">10:00</div>
-      <div class="sched-type-icon">📄</div>
-      <div class="sched-info">
-        <div class="sched-name">ЄС 20-й пакет санкцій: банки, крипта, флот</div>
-        <span class="sched-status sched">🕐 Заплановано</span>
+    <!-- SETTINGS CARD -->
+    <div class="card" style="padding:0 16px;margin-bottom:16px">
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Голос</div>
+          <div class="ctrl-sub">Для відео-наративу</div>
+        </div>
+        <select class="select" style="max-width:130px">
+          <option>Захар</option>
+          <option>Олена</option>
+          <option>Дмитро</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Музика</div>
+          <div class="ctrl-sub">Фонова доріжка</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked id="music-toggle"><div class="toggle-track"></div></label>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Гучність</div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="range" min="0" max="100" value="30" oninput="document.getElementById('vol-val').textContent=this.value+'%'">
+          <span class="range-val" id="vol-val">30%</span>
+        </div>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">BPM</div>
+          <div class="ctrl-sub">Темп монтажу</div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="range" min="60" max="160" value="90" oninput="document.getElementById('bpm-val').textContent=this.value">
+          <span class="range-val" id="bpm-val">90</span>
+        </div>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Формат відео</div>
+        </div>
+        <select class="select" style="max-width:130px">
+          <option>9:16 Reels</option>
+          <option>16:9 YouTube</option>
+          <option>1:1 Square</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Мін. якість</div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="range" min="480" max="1080" step="120" value="720" oninput="document.getElementById('q-val').textContent=this.value+'p'">
+          <span class="range-val" id="q-val">720p</span>
+        </div>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Субтитри</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div></label>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Авто-обкладинка</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div></label>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Хештеги</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div></label>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="ctrl-label">Коментарі</div>
+        </div>
+        <label class="toggle"><input type="checkbox"><div class="toggle-track"></div></label>
       </div>
     </div>
-    <div class="sched-slot">
-      <div class="sched-time">15:00</div>
-      <div class="sched-type-icon">📄</div>
-      <div class="sched-info">
-        <div class="sched-name">ШІ у 2026: 93% компаній, 1 з 50 — результат</div>
-        <span class="sched-status sched">🕐 Заплановано</span>
-      </div>
-    </div>
-    <div class="sched-slot">
-      <div class="sched-time">19:30</div>
-      <div class="sched-type-icon">🎬</div>
-      <div class="sched-info">
-        <div class="sched-name">ЄС санкції — відеоверсія 60 сек</div>
-        <span class="sched-status ready">✅ Готово</span>
-      </div>
-    </div>
-  </div>
 
-  <div class="pult-section-title">📊 Прогрес</div>
+    <!-- AGENTS -->
+    <div class="section-label">Агенти</div>
+    <div class="agent-grid" style="margin-bottom:20px" id="agent-grid"></div>
 
-  <div class="prog-row">
-    <div class="prog-label">Статті за тиждень <span>2/14</span></div>
-    <div class="prog-track"><div class="prog-fill" style="width:14%"></div></div>
-  </div>
-  <div class="prog-row">
-    <div class="prog-label">Відео за тиждень <span>1/7</span></div>
-    <div class="prog-track"><div class="prog-fill green" style="width:14%"></div></div>
-  </div>
-  <div class="prog-row">
-    <div class="prog-label">Охоплення (ціль 5K) <span>2.8K</span></div>
-    <div class="prog-track"><div class="prog-fill blue" style="width:56%"></div></div>
-  </div>
-  <div class="prog-row">
-    <div class="prog-label">Підписники (ціль 2K) <span>1.4K</span></div>
-    <div class="prog-track"><div class="prog-fill green" style="width:70%"></div></div>
-  </div>
-
-  <div class="pult-section-title" style="margin-top:16px">📆 Завтра</div>
-  <div class="sched-preview">
-    <div class="sched-preview-title">📌 4 грудня 2026</div>
-    <div class="sched-slot">
-      <div class="sched-time">10:00</div>
-      <div class="sched-type-icon">📄</div>
-      <div class="sched-info">
-        <div class="sched-name">Нова стаття (генерується...)</div>
-        <span class="sched-status pending">⏳ Генерація</span>
-      </div>
-    </div>
-    <div class="sched-slot">
-      <div class="sched-time">15:00</div>
-      <div class="sched-type-icon">📄</div>
-      <div class="sched-info">
-        <div class="sched-name">Нова стаття (генерується...)</div>
-        <span class="sched-status pending">⏳ Генерація</span>
-      </div>
-    </div>
-    <div class="sched-slot">
-      <div class="sched-time">19:30</div>
-      <div class="sched-type-icon">🎬</div>
-      <div class="sched-info">
-        <div class="sched-name">Відео (тема в роботі)</div>
-        <span class="sched-status pending">⏳ Підбір</span>
-      </div>
-    </div>
+    <!-- SAVE -->
+    <button class="save-btn" onclick="saveSettings()">Зберегти налаштування</button>
   </div>
 
 </div>
-
-<!-- ═══════════ TAB 4: ПУЛЬТ ═══════════ -->
-<div class="pane" id="pane-pult">
-
-  <div class="pult-section">
-    <div class="pult-section-title">⚙️ Режим роботи</div>
-    <div class="mode-grid">
-      <div class="mode-btn active" id="mode-auto" onclick="setMode('auto')">
-        <span class="mode-emoji">🤖</span>Авто
-      </div>
-      <div class="mode-btn" id="mode-human" onclick="setMode('human')">
-        <span class="mode-emoji">🧑</span>Людина
-      </div>
-      <div class="mode-btn" id="mode-pause" onclick="setMode('pause')">
-        <span class="mode-emoji">⏸</span>Пауза
-      </div>
-    </div>
-  </div>
-
-  <div class="pult-section">
-    <div class="pult-section-title">🎙️ Голос та аудіо</div>
-    <div class="select-card">
-      <div class="select-label">
-        Голос
-        <small>Для озвучення відео</small>
-      </div>
-      <select id="voice-select">
-        <option value="ostap">🎙 Остап (uk)</option>
-        <option value="polina">🎙 Поліна (uk)</option>
-        <option value="alex">🎙 Алекс (ru)</option>
-        <option value="auto">🤖 Авто</option>
-      </select>
-    </div>
-    <div class="toggle-row">
-      <div class="toggle-left">
-        <div class="toggle-icon">🎵</div>
-        <div>
-          <div class="toggle-label">Фонова музика</div>
-          <div class="toggle-desc">Підкладка під текст</div>
-        </div>
-      </div>
-      <div class="toggle on" id="toggle-music" onclick="toggleItem('music')"></div>
-    </div>
-    <div class="slider-row">
-      <div class="sl-label">Гучність музики <span id="music-vol-val">35</span>%</div>
-      <input type="range" id="music-vol" min="10" max="80" value="35" oninput="document.getElementById('music-vol-val').textContent=this.value">
-    </div>
-    <div class="slider-row">
-      <div class="sl-label">BPM <span id="bpm-val">120</span></div>
-      <input type="range" id="bpm" min="80" max="180" value="120" oninput="document.getElementById('bpm-val').textContent=this.value">
-    </div>
-  </div>
-
-  <div class="pult-section">
-    <div class="pult-section-title">🎬 Відео налаштування</div>
-    <div class="select-card">
-      <div class="select-label">
-        Формат
-        <small>Розмір відео</small>
-      </div>
-      <select id="fmt-select">
-        <option value="vertical">📱 Вертикальний 9:16</option>
-        <option value="square">⬜ Квадрат 1:1</option>
-        <option value="wide">📺 Широкий 16:9</option>
-      </select>
-    </div>
-    <div class="slider-row">
-      <div class="sl-label">Мін. якість <span id="quality-val">720</span>p</div>
-      <input type="range" id="quality-floor" min="480" max="1080" step="300" value="720" oninput="document.getElementById('quality-val').textContent=this.value">
-    </div>
-    <div class="slider-row">
-      <div class="sl-label">Макс. тривалість <span id="dur-val">60</span>с</div>
-      <input type="range" id="dur" min="15" max="180" step="15" value="60" oninput="document.getElementById('dur-val').textContent=this.value">
-    </div>
-    <div class="toggle-row">
-      <div class="toggle-left">
-        <div class="toggle-icon">🇺🇸</div>
-        <div>
-          <div class="toggle-label">American mode</div>
-          <div class="toggle-desc">Адаптація для США</div>
-        </div>
-      </div>
-      <div class="toggle" id="toggle-usa" onclick="toggleItem('usa')"></div>
-    </div>
-    <div class="toggle-row">
-      <div class="toggle-left">
-        <div class="toggle-icon">🔡</div>
-        <div>
-          <div class="toggle-label">Автосубтитри</div>
-          <div class="toggle-desc">Whisper AI</div>
-        </div>
-      </div>
-      <div class="toggle on" id="toggle-subs" onclick="toggleItem('subs')"></div>
-    </div>
-    <div class="toggle-row">
-      <div class="toggle-left">
-        <div class="toggle-icon">🖼</div>
-        <div>
-          <div class="toggle-label">Автообкладинка</div>
-          <div class="toggle-desc">AI генерація</div>
-        </div>
-      </div>
-      <div class="toggle on" id="toggle-thumb" onclick="toggleItem('thumb')"></div>
-    </div>
-  </div>
-
-  <div class="pult-section">
-    <div class="pult-section-title">🗞️ Контент</div>
-    <div class="select-card">
-      <div class="select-label">
-        Мова статей
-        <small>Основна мова публікацій</small>
-      </div>
-      <select id="lang-select">
-        <option value="uk">🇺🇦 Українська</option>
-        <option value="ru">🇷🇺 Російська</option>
-        <option value="en">🇬🇧 Англійська</option>
-      </select>
-    </div>
-    <div class="slider-row">
-      <div class="sl-label">Постів на день <span id="posts-val">3</span></div>
-      <input type="range" id="posts-day" min="1" max="10" value="3" oninput="document.getElementById('posts-val').textContent=this.value">
-    </div>
-    <div class="toggle-row">
-      <div class="toggle-left">
-        <div class="toggle-icon">📢</div>
-        <div>
-          <div class="toggle-label">Хештеги</div>
-          <div class="toggle-desc">Автодобавка хештегів</div>
-        </div>
-      </div>
-      <div class="toggle on" id="toggle-tags" onclick="toggleItem('tags')"></div>
-    </div>
-    <div class="toggle-row">
-      <div class="toggle-left">
-        <div class="toggle-icon">🤖</div>
-        <div>
-          <div class="toggle-label">Анонси в коментарях</div>
-          <div class="toggle-desc">Бот у першому коменті</div>
-        </div>
-      </div>
-      <div class="toggle" id="toggle-comments" onclick="toggleItem('comments')"></div>
-    </div>
-  </div>
-
-  <div class="pult-section">
-    <div class="pult-section-title">🤖 Агенти</div>
-    <div class="agent-grid" id="agent-grid"></div>
-  </div>
-
-  <button class="save-btn" onclick="saveSettings()">💾 Зберегти налаштування</button>
-
-</div>
-
-</div><!-- /content -->
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
 
 <!-- MODAL -->
-<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
-  <div class="modal-sheet" onclick="event.stopPropagation()">
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-title" id="modal-title">...</div>
-    <div class="modal-body" id="modal-body">...</div>
+    <div class="modal-title" id="modal-title">Дія</div>
+    <div class="modal-article-title" id="modal-article"></div>
     <div class="modal-actions" id="modal-actions"></div>
   </div>
 </div>
 
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
 <script>
-const tg = window.Telegram?.WebApp;
-if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#0a0d13'); }
-
 // ─── DATA ───
-const mockArticles = [
-  {
-    id: 1,
-    title: '🇪🇺 ЄС вдарив по Росії 20-м пакетом санкцій: банки, крипта, тіньовий флот',
-    source: 'Reuters · Forbes UA',
-    score: 92,
-    time: '10:00',
-    flags: [],
-    preview: 'Рада ЄС затвердила наймасштабніший за 2 роки санкційний пакет — 120 нових осіб та організацій. Санкції проти 20 регіональних банків РФ, цифрового рубля, заборона обслуговування LNG-танкерів.',
-    color: 'green',
-    status: 'queue'
-  },
-  {
-    id: 2,
-    title: '🤖 ШІ у 2026: 93% компаній впровадили — але лише 1 з 50 дає результат',
-    source: 'AI Focus 2026 · Top Lead',
-    score: 85,
-    time: '15:00',
-    flags: [],
-    preview: 'Дослідження 200+ бізнесів України. Компанії звільняють людей "на випередження". Новий ризик — дипфейк-кандидати на співбесідах.',
-    color: '',
-    status: 'queue'
-  },
-  {
-    id: 3,
-    title: '📉 МВФ: Україна — мінус 0.5% ВВП у 2026, мінус 1% у 2027',
-    source: 'IMF · AP News',
-    score: 78,
-    time: 'запас',
-    flags: ['перевір дату'],
-    preview: 'МВФ переглянув прогноз вниз. Раніше очікувалось +1% у 2026. Причина — затяжна війна та удари по енергоінфраструктурі.',
-    color: 'blue',
-    status: 'queue'
-  }
+const articles = [
+  {id:1,title:'🇪🇺 ЄС вдарив по Росії 20-м пакетом санкцій: банки, крипта, тіньовий флот',source:'Reuters · Forbes UA',score:92,time:'10:00',flags:[],preview:'Рада ЄС ухвалила 20-й пакет санкцій проти Росії. Під обмеження потрапили 48 суден тіньового флоту, 3 криптобіржі та 12 банків. Загальний обсяг заморожених активів перевищив €340 млрд. Нові санкції набудуть чинності після публікації в Офіційному журналі ЄС.'},
+  {id:2,title:'🤖 ШІ у 2026: 93% компаній впровадили — але лише 1 з 50 дає результат',source:'AI Focus 2026 · Top Lead',score:85,time:'15:00',flags:[],preview:'Дослідження охопило 2 400 компаній у 18 країнах. 93% заявили про впровадження ШІ, але лише 2% відзначили суттєве зростання доходів. Головні проблеми: брак даних (67%), опір персоналу (54%), відсутність стратегії (48%).'},
+  {id:3,title:'📉 МВФ: Україна — мінус 0.5% ВВП у 2026, мінус 1% у 2027',source:'IMF · AP News',score:72,time:'запас',flags:['⚠ перевір дату'],preview:'МВФ переглянув прогноз для України. Очікується скорочення ВВП на 0.5% у 2026 через продовження бойових дій та енергетичну кризу. У 2027 прогнозується спад на 1% без нових траншів підтримки.'}
 ];
 
-const mockReady = [
-  { id:1, title:'ЄС санкції — відеоверсія', duration:'0:48', quality:'1080p', thumb:'📺', platform:'TG', views:'—' },
-  { id:2, title:'МВФ прогноз — аналітика', duration:'1:12', quality:'720p', thumb:'📊', platform:'TG', views:'—' },
-  { id:3, title:'SpaceX Starlink — відео', duration:'0:58', quality:'1080p', thumb:'🚀', platform:'TG', views:'—' },
+const readyVideos = [
+  {id:1,title:'ЄС санкції — відеоверсія',duration:'0:48',quality:'1080p',emoji:'📺',bg:'vbg1',platform:'Telegram'},
+  {id:2,title:'МВФ прогноз — аналітика',duration:'1:12',quality:'720p',emoji:'📊',bg:'vbg2',platform:'Telegram'},
+  {id:3,title:'SpaceX Starlink — відео',duration:'0:58',quality:'1080p',emoji:'🚀',bg:'vbg3',platform:'TikTok'},
 ];
 
-const mockVideos = [
-  { id:1, title:'ЄС санкції — відеоверсія', duration:'0:48', quality:1080, thumb:'📺', bg:'video-bg-1', platform:'Telegram', views:'—', status:'ready' },
-  { id:2, title:'МВФ прогноз — аналітика', duration:'1:12', quality:720, thumb:'📊', bg:'video-bg-2', platform:'Telegram', views:'—', status:'processing' },
-  { id:3, title:'SpaceX Starlink — відео', duration:'0:58', quality:1080, thumb:'🚀', bg:'video-bg-3', platform:'TikTok', views:'—', status:'ready' },
-];
-
-const mockClips = [
-  { id:1, title:'stray228 — неймовірний 1v5 у CS2', channel:'stray228', views:'245K', platform:'kick', emoji:'🟢' },
-  { id:2, title:'buster — ваншот через стіну', channel:'buster', views:'89K', platform:'twitch', emoji:'🟣' },
+const videos = [
+  {id:1,title:'ЄС санкції — відеоверсія',duration:'0:48',quality:1080,emoji:'📺',bg:'vbg1',status:'ready'},
+  {id:2,title:'МВФ прогноз — аналітика',duration:'1:12',quality:720,emoji:'📊',bg:'vbg2',status:'proc'},
+  {id:3,title:'SpaceX Starlink — відео',duration:'0:58',quality:1080,emoji:'🚀',bg:'vbg3',status:'ready'},
 ];
 
 const agents = [
-  { name:'Writer', status:'ok', desc:'Пише статті' },
-  { name:'Editor', status:'ok', desc:'Редагує текст' },
-  { name:'Checker', status:'ok', desc:'Перевіряє факти' },
-  { name:'Chief', status:'busy', desc:'Аналізує черга...' },
-  { name:'Feeder', status:'ok', desc:'Збирає новини' },
-  { name:'VideoBot', status:'off', desc:'Вимкнено' },
+  {name:'Writer',status:'ok',desc:'Пише статті'},
+  {name:'Editor',status:'ok',desc:'Редагує текст'},
+  {name:'Checker',status:'ok',desc:'Перевіряє факти'},
+  {name:'Chief',status:'busy',desc:'Аналізує чергу…'},
+  {name:'Feeder',status:'ok',desc:'Збирає новини'},
+  {name:'VideoBot',status:'off',desc:'Вимкнено'},
 ];
 
-const toggles = { music:true, usa:false, subs:true, thumb:true, tags:true, comments:false };
-const videoQuality = {};
-const usaState = {};
-let currentMode = 'auto';
-let currentArticleId = null;
-let schedRows = {};
+// ─── RENDER ───
+function scoreClass(s){return s>=85?'hi':s>=70?'mid':'lo'}
 
-// ─── TABS ───
-function switchTab(name, el) {
-  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('pane-'+name).classList.add('active');
-  el.classList.add('active');
-}
-
-// ─── RENDER ARTICLES ───
-function renderArticles() {
-  const list = document.getElementById('articles-list');
-  document.getElementById('s-posts').textContent = mockArticles.filter(a=>a.status==='queue').length;
-  const avg = Math.round(mockArticles.reduce((a,b)=>a+b.score,0)/mockArticles.length);
-  document.getElementById('s-score').textContent = avg;
-
-  list.innerHTML = mockArticles.map(a => {
-    const stripe = a.score >= 88 ? 'green' : a.score >= 75 ? '' : 'blue';
-    const badgeCls = a.score >= 88 ? 'green' : a.score >= 75 ? '' : 'blue';
-    const flags = a.flags.map(f => `<span class="meta-tag warn">⚠️ ${f}</span>`).join('');
-    const statusCls = a.status === 'published' ? ' published' : a.status === 'rejected' ? ' rejected' : '';
-    const schedId = `sched-${a.id}`;
-    return `
-    <div class="article-card${statusCls}" id="ac-${a.id}">
-      <div class="card-stripe ${stripe}"></div>
-      <div class="article-top">
+function renderArticles(){
+  const list=document.getElementById('articles-list');
+  list.innerHTML=articles.map(a=>`
+    <div class="article" id="art-${a.id}">
+      <div class="article-head">
+        <div class="article-meta">
+          <span class="score ${scoreClass(a.score)}">${a.score}</span>
+          <span class="source">${a.source}</span>
+          ${a.flags.map(f=>`<span class="flag-badge">${f}</span>`).join('')}
+          <span class="time-badge">${a.time}</span>
+        </div>
         <div class="article-title">${a.title}</div>
-        <div class="score-badge ${badgeCls}">${a.score}</div>
-      </div>
-      <div class="article-preview" id="prev-${a.id}">${a.preview}</div>
-      <div class="article-meta">
-        <span>${a.source}</span>
-        <span class="meta-tag">🕐 ${a.time}</span>
-        ${flags}
       </div>
       <div class="article-actions">
-        <button class="btn btn-pub" onclick="publishArticle(${a.id})">✅ Публікувати</button>
-        <button class="btn btn-sched" onclick="toggleSched(${a.id})">📅 Запланувати</button>
-        <button class="btn btn-preview" onclick="togglePreview(${a.id})">👁 Preview</button>
-        <button class="btn btn-edit" onclick="toast('✏️ Відкрий у боті')">✏️</button>
-        <button class="btn btn-rej" onclick="rejectArticle(${a.id})">❌</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal(${a.id})">Публікувати</button>
+        <button class="btn btn-ghost btn-sm" onclick="openModal(${a.id},'sched')">Відкласти</button>
+        <button class="btn btn-ghost btn-sm" onclick="togglePreview(${a.id})" id="prev-btn-${a.id}">Preview</button>
+        <button class="btn btn-danger btn-sm btn-icon" onclick="rejectArticle(${a.id})">✕</button>
       </div>
-      <div class="sched-row hidden" id="${schedId}">
-        <span class="sched-label">📅 Час публікації:</span>
-        <input class="time-input" type="time" id="time-${a.id}" value="${a.time === 'запас' ? '12:00' : a.time}">
-        <button class="btn-confirm-sched" onclick="confirmSched(${a.id})">✓ OK</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function togglePreview(id) {
-  const el = document.getElementById('prev-'+id);
-  el.classList.toggle('open');
-}
-function toggleSched(id) {
-  const row = document.getElementById('sched-'+id);
-  row.classList.toggle('hidden');
-}
-function confirmSched(id) {
-  const timeVal = document.getElementById('time-'+id).value;
-  const a = mockArticles.find(x => x.id === id);
-  if (a) a.time = timeVal;
-  document.getElementById('sched-'+id).classList.add('hidden');
-  renderArticles();
-  toast(`📅 Заплановано на ${timeVal}`);
-  sendToBot({ action:'schedule_article', article_id:id, time:timeVal });
-}
-
-function publishArticle(id) {
-  const a = mockArticles.find(x => x.id === id);
-  if (!a) return;
-  a.status = 'published';
-  document.getElementById('s-pub').textContent = parseInt(document.getElementById('s-pub').textContent) + 1;
-  renderArticles();
-  sendToBot({ action:'publish_article', article_id:id });
-  toast('📤 Публікую в канал…');
-}
-function rejectArticle(id) {
-  const a = mockArticles.find(x => x.id === id);
-  if (!a) return;
-  openModal('❌ Відхилити статтю?',
-    `"${a.title.substring(0,50)}..."<br><br>Статтю буде виключено з черги.`,
-    [
-      { label:'❌ Відхилити', cls:'btn-rej', action:`doReject(${id})` },
-      { label:'Скасувати', cls:'btn-edit', action:'closeModal()' }
-    ]
-  );
-}
-window.doReject = function(id) {
-  const a = mockArticles.find(x=>x.id===id);
-  if (a) { a.status = 'rejected'; renderArticles(); }
-  sendToBot({ action:'reject_article', article_id:id });
-  toast('❌ Відхилено');
-  closeModal();
-};
-
-// ─── RENDER READY ───
-function renderReady() {
-  const list = document.getElementById('ready-list');
-  document.getElementById('ready-count').textContent = mockReady.length;
-  list.innerHTML = mockReady.map(v => `
-    <div class="ready-item" id="ri-${v.id}">
-      <div class="ready-thumb">
-        ${v.thumb}
-        <div class="thumb-play">▶</div>
-      </div>
-      <div class="ready-info">
-        <div class="ready-name">${v.title}</div>
-        <div class="ready-meta">${v.duration} · <span class="quality-pill">${v.quality}</span> · ${v.platform}</div>
-      </div>
-      <div class="ready-actions">
-        <button class="btn-upload" onclick="uploadVideo(${v.id})">⬆️ Upload</button>
-      </div>
+      <div class="preview-block" id="prev-${a.id}">${a.preview}</div>
     </div>
   `).join('');
 }
 
-// ─── RENDER VIDEOS ───
-function renderVideos() {
-  const list = document.getElementById('video-list');
-  list.innerHTML = mockVideos.map(v => {
-    videoQuality[v.id] = v.quality;
-    const qs = [480,720,1080];
-    const qpills = qs.map(q=>`<div class="q-pill${v.quality===q?' active':''}" onclick="setQuality(${v.id},${q})">${q}p</div>`).join('');
-    const statusColor = v.status === 'ready' ? 'var(--green)' : 'var(--yellow)';
-    const statusTxt = v.status === 'ready' ? '● Ready' : '⏳ Обробка';
-    return `
-    <div class="video-card" id="vc-${v.id}">
-      <div class="video-thumb-wrap">
-        <div class="video-bg ${v.bg}">${v.thumb}</div>
-        <div class="video-overlay"></div>
-        <div class="play-btn-big" onclick="toast('▶ Відтворення у боті…')">▶</div>
-        <div class="video-dur">${v.duration}</div>
-        <div class="video-platform">${v.platform}</div>
-      </div>
-      <div class="video-body">
+function renderVideos(){
+  const rl=document.getElementById('ready-list');
+  rl.innerHTML=readyVideos.map(v=>`
+    <div class="video-card">
+      <div class="video-thumb ${v.bg}">${v.emoji}</div>
+      <div class="video-info">
         <div class="video-title">${v.title}</div>
-        <div class="video-meta">
-          <span style="color:${statusColor};font-weight:700;font-size:10px">${statusTxt}</span>
-          · ${v.views} переглядів
-        </div>
-        <div class="quality-row">
-          <span class="quality-label">Якість:</span>
-          <div class="q-pills">${qpills}</div>
-        </div>
-        <div class="video-actions">
-          <button class="btn btn-pub" onclick="toast('⬆️ Завантажую в канал…')">⬆️ В канал</button>
-          <button class="btn btn-edit" onclick="toast('📝 Опис надіслано')">📝 Опис</button>
-          <button class="btn btn-preview" onclick="toast('🖼 Генерую обкладинку…')">🖼 Cover</button>
-          <button class="btn btn-edit btn-sm ${usaState[v.id]?'btn-usa-on':''}" id="usa-btn-${v.id}" onclick="toggleUSA(${v.id})">🇺🇸 USA</button>
-        </div>
+        <div class="video-meta">${v.duration} · ${v.quality} · ${v.platform}</div>
       </div>
-    </div>`;
-  }).join('');
+      <div class="video-right">
+        <button class="btn btn-primary btn-sm" onclick="uploadVideo(${v.id})">↑ Upload</button>
+      </div>
+    </div>
+  `).join('');
 
-  // Clips
-  const clips = document.getElementById('clips-list');
-  clips.innerHTML = mockClips.map(c => `
-    <div class="clip-card" id="cc-${c.id}">
-      <div class="clip-logo ${c.platform}">${c.emoji}</div>
-      <div class="clip-info">
-        <div class="clip-title">${c.title}</div>
-        <div class="clip-meta">@${c.channel} · 👁 ${c.views} · ${c.platform.toUpperCase()}</div>
-        <div class="clip-actions">
-          <button class="btn btn-pub btn-sm" onclick="toast('⬇️ Завантажую кліп…')">⬇️ Скачати</button>
-          <button class="btn btn-edit btn-sm" onclick="toast('↕️ Конвертую 1080×1920…')">↕️ Вертикаль</button>
-          <button class="btn btn-preview btn-sm" onclick="toast('⬆️ Завантажую в TG…')">📢 В TG</button>
-        </div>
+  const vl=document.getElementById('video-list');
+  vl.innerHTML=videos.map(v=>`
+    <div class="video-card">
+      <div class="video-thumb ${v.bg}">${v.emoji}</div>
+      <div class="video-info">
+        <div class="video-title">${v.title}</div>
+        <div class="video-meta">${v.duration} · ${v.quality}p</div>
+      </div>
+      <div class="video-right">
+        <span class="vstatus ${v.status==='ready'?'ready':'proc'}">${v.status==='ready'?'Готово':'Обробка'}</span>
       </div>
     </div>
   `).join('');
 }
 
-// ─── RENDER AGENTS ───
-function renderAgents() {
-  const grid = document.getElementById('agent-grid');
-  grid.innerHTML = agents.map(a => `
-    <div class="agent-card" onclick="toast('🤖 ${a.name}: ${a.desc}')">
-      <div class="agent-dot ${a.status}"></div>
-      <div>
-        <div class="agent-name">${a.name}</div>
-        <div class="agent-status">${a.desc}</div>
+function renderAgents(){
+  document.getElementById('agent-grid').innerHTML=agents.map(a=>`
+    <div class="agent-card">
+      <div class="agent-top">
+        <span class="agent-name">${a.name}</span>
+        <span class="agent-indicator ${a.status}"></span>
       </div>
+      <div class="agent-desc">${a.desc}</div>
     </div>
   `).join('');
 }
 
-// ─── QUALITY ───
-function setQuality(vid, q) {
-  videoQuality[vid] = q;
-  document.querySelectorAll(`#vc-${vid} .q-pill`).forEach(b => {
-    b.classList.toggle('active', b.textContent === q+'p');
-  });
-  toast(`✅ Якість: ${q}p`);
+// ─── TAB SWITCH ───
+const bodies={articles:'body-articles',video:'body-video',plan:'body-plan',pult:'body-pult'};
+function switchTab(id,btn){
+  document.querySelectorAll('.body').forEach(b=>b.style.display='none');
+  document.getElementById(bodies[id]).style.display='block';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
 }
 
-// ─── USA ───
-function toggleUSA(vid) {
-  usaState[vid] = !usaState[vid];
-  const btn = document.getElementById('usa-btn-'+vid);
-  btn.textContent = usaState[vid] ? '🇺🇸 USA ✓' : '🇺🇸 USA';
-  btn.style.color = usaState[vid] ? '#93c5fd' : '';
-  toast(usaState[vid] ? '🇺🇸 Адаптую для США' : '🇺🇦 Оригінал');
+// ─── ARTICLE ACTIONS ───
+function togglePreview(id){
+  const el=document.getElementById('prev-'+id);
+  const btn=document.getElementById('prev-btn-'+id);
+  el.classList.toggle('open');
+  btn.classList.toggle('active-btn');
 }
 
-// ─── MODE ───
-function setMode(mode) {
-  currentMode = mode;
-  ['auto','human','pause'].forEach(m => {
-    document.getElementById('mode-'+m).classList.toggle('active', m === mode);
-  });
-  if (mode === 'pause') toast('⏸ Пауза активована');
-  if (mode === 'auto') toast('🤖 Авто режим');
-  if (mode === 'human') toast('🧑 Ручний режим');
-  sendToBot({ action:'set_mode', mode });
+function rejectArticle(id){
+  const el=document.getElementById('art-'+id);
+  el.style.opacity='0';el.style.transform='translateX(16px)';el.style.transition='all .22s';
+  setTimeout(()=>{el.remove();updateQueueBadge()},220);
+  toast('Відхилено');
 }
 
-// ─── TOGGLES ───
-function toggleItem(key) {
-  toggles[key] = !toggles[key];
-  document.getElementById('toggle-'+key)?.classList.toggle('on', toggles[key]);
-  const names = {
-    music: toggles.music ? '🎵 Музика ON' : '🎵 Музика OFF',
-    usa: toggles.usa ? '🇺🇸 American mode ON' : '🇺🇸 American mode OFF',
-    subs: toggles.subs ? '🔡 Субтитри ON' : '🔡 Субтитри OFF',
-    thumb: toggles.thumb ? '🖼 Автообкладинка ON' : '🖼 Автообкладинка OFF',
-    tags: toggles.tags ? '📢 Хештеги ON' : '📢 Хештеги OFF',
-    comments: toggles.comments ? '💬 Коменти ON' : '💬 Коменти OFF',
-  };
-  toast(names[key]);
-}
-
-// ─── UPLOAD ───
-function uploadVideo(id) {
-  const v = mockReady.find(x=>x.id===id);
-  if (!v) return;
-  openModal('⬆️ Завантажити відео?',
-    `<b>${v.title}</b><br>${v.duration} · ${v.quality}<br><br>Відео буде опубліковано в @guar00 прямо зараз.`,
-    [
-      { label:'⬆️ Завантажити', cls:'btn-green', action:`doUpload(${id})` },
-      { label:'Скасувати', cls:'btn-edit', action:'closeModal()' }
-    ]
-  );
-}
-window.doUpload = function(id) {
-  const idx = mockReady.findIndex(x=>x.id===id);
-  if (idx !== -1) mockReady.splice(idx, 1);
-  renderReady();
-  sendToBot({ action:'upload_video', video_id:id });
-  toast('🚀 Завантажую в канал…');
-  closeModal();
-};
-
-// ─── SAVE ───
-function saveSettings() {
-  const data = {
-    action: 'save_settings',
-    mode: currentMode,
-    voice: document.getElementById('voice-select').value,
-    bpm: parseInt(document.getElementById('bpm').value),
-    music_vol: parseInt(document.getElementById('music-vol').value),
-    quality_floor: parseInt(document.getElementById('quality-floor').value),
-    max_duration: parseInt(document.getElementById('dur').value),
-    posts_per_day: parseInt(document.getElementById('posts-day').value),
-    lang: document.getElementById('lang-select').value,
-    format: document.getElementById('fmt-select').value,
-    music: toggles.music,
-    american_mode: toggles.usa,
-    subtitles: toggles.subs,
-    auto_thumb: toggles.thumb,
-    hashtags: toggles.tags,
-    comments_mode: toggles.comments,
-  };
-  sendToBot(data);
-  toast('✅ Збережено!');
+function updateQueueBadge(){
+  const count=document.querySelectorAll('[id^="art-"]').length;
+  document.getElementById('badge-articles').textContent=count;
+  document.getElementById('kpi-queue').textContent=count;
 }
 
 // ─── MODAL ───
-function openModal(title, body, actions) {
-  document.getElementById('modal-title').innerHTML = title;
-  document.getElementById('modal-body').innerHTML = body;
-  document.getElementById('modal-actions').innerHTML = actions.map(a =>
-    `<button class="btn ${a.cls}" style="flex:1" onclick="${a.action}">${a.label}</button>`
-  ).join('');
-  document.getElementById('modal-overlay').classList.add('open');
+let modalCtx={};
+function openModal(id,type='publish'){
+  const a=articles.find(x=>x.id===id);
+  if(!a)return;
+  modalCtx={id,type};
+  document.getElementById('modal-title').textContent=type==='publish'?'Опублікувати зараз?':'Відкласти на пізніше?';
+  document.getElementById('modal-article').textContent=a.title;
+  const act=document.getElementById('modal-actions');
+  if(type==='publish'){
+    act.innerHTML=`
+      <button class="btn btn-primary w100" style="justify-content:center;padding:12px" onclick="confirmPublish(${id})">✅ Опублікувати в канал</button>
+      <button class="btn btn-ghost w100" style="justify-content:center" onclick="closeModal()">Скасувати</button>
+    `;
+  } else {
+    act.innerHTML=`
+      <button class="btn btn-ghost w100" style="justify-content:center" onclick="scheduleFor('10:00',${id})">🕙 10:00</button>
+      <button class="btn btn-ghost w100" style="justify-content:center" onclick="scheduleFor('15:00',${id})">🕒 15:00</button>
+      <button class="btn btn-ghost w100" style="justify-content:center" onclick="scheduleFor('19:30',${id})">🕖 19:30</button>
+      <button class="btn btn-ghost w100" style="justify-content:center" onclick="closeModal()">Скасувати</button>
+    `;
+  }
+  document.getElementById('modal').classList.add('open');
 }
-function closeModal() {
-  document.getElementById('modal-overlay').classList.remove('open');
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function confirmPublish(id){
+  closeModal();
+  rejectArticle(id);
+  toast('✅ Опубліковано в канал');
 }
+function scheduleFor(time,id){
+  closeModal();
+  toast(`📅 Заплановано на ${time}`);
+}
+
+// ─── VIDEO ───
+function uploadVideo(id){toast('⬆ Завантаження розпочато…')}
+
+// ─── PULT ───
+function setMode(btn,mode){
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  toast({auto:'⚡ Авто-режим',human:'👤 Ручний режим',pause:'⏸ Пауза'}[mode]);
+}
+function saveSettings(){toast('💾 Збережено')}
 
 // ─── TOAST ───
 let toastTimer;
-function toast(msg) {
-  const el = document.getElementById('toast');
-  clearTimeout(toastTimer);
-  el.textContent = msg;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.remove('hide');
   el.classList.add('show');
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{el.classList.add('hide');setTimeout(()=>el.classList.remove('show','hide'),200)},2200);
 }
 
-// ─── SEND TO BOT ───
-function sendToBot(data) {
-  if (tg?.sendData) {
-    try { tg.sendData(JSON.stringify(data)); } catch(e) { console.log('TG data:', data); }
-  } else {
-    console.log('WebApp payload:', data);
-  }
-}
-
-// ─── REAL BOT DATA ───
-window.addEventListener('message', e => {
-  try {
-    const d = JSON.parse(e.data);
-    if (d.posts !== undefined) document.getElementById('s-posts').textContent = d.posts;
-    if (d.score !== undefined) document.getElementById('s-score').textContent = d.score;
-    if (d.published !== undefined) document.getElementById('s-pub').textContent = d.published;
-    if (d.state) {
-      const dot = document.getElementById('status-dot');
-      const txt = document.getElementById('status-text');
-      if (d.state === 'working') { dot.style.background='#22c55e'; txt.textContent='LIVE'; }
-      else if (d.state === 'sleeping') { dot.style.background='#eab308'; txt.textContent='SLEEP'; }
-      else { dot.style.background='#6b7280'; txt.textContent='OFF'; }
-    }
-    if (d.ready_videos) {
-      mockReady.length = 0;
-      d.ready_videos.forEach(v => mockReady.push(v));
-      renderReady();
-    }
-    if (d.articles) {
-      mockArticles.length = 0;
-      d.articles.forEach(a => mockArticles.push(a));
-      renderArticles();
-    }
-  } catch {}
-});
+// ─── TELEGRAM WA ───
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();tg.setHeaderColor?.('#090b0f')}
 
 // ─── INIT ───
-renderReady();
 renderArticles();
 renderVideos();
 renderAgents();
-
-// Animate progress bars
-setTimeout(() => {
-  document.querySelectorAll('.prog-fill').forEach(el => {
-    const w = el.style.width;
-    el.style.width = '0%';
-    requestAnimationFrame(() => {
-      setTimeout(() => { el.style.width = w; }, 50);
-    });
-  });
-}, 100);
 </script>
 </body>
 </html>
