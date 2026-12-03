@@ -532,217 +532,272 @@ nav{
 /* ─── VIDEO PLAYER ───────────────────────────────── */
 #vplayer{
   position:fixed;inset:0;z-index:500;
-  background:#000;
+  background:var(--bg);
   display:flex;flex-direction:column;
   transform:translateY(100%);
   transition:transform .32s cubic-bezier(.4,0,.2,1);
   max-width:430px;left:50%;margin-left:-215px;
-  border-radius:0;overflow:hidden;
+  overflow:hidden;border-left:1px solid var(--ln);border-right:1px solid var(--ln);
 }
 #vplayer.open{transform:translateY(0)}
-@media(max-width:430px){#vplayer{max-width:100%;left:0;margin-left:0}}
+@media(max-width:430px){#vplayer{max-width:100%;left:0;margin-left:0;border:none}}
 
-/* animated gradient bg */
-#vp-bg{
-  position:absolute;inset:0;z-index:0;
-  background:linear-gradient(135deg,#0a0f1e 0%,#07090d 50%,#0d0a1e 100%);
-  overflow:hidden;
-}
-#vp-bg::before{
-  content:'';position:absolute;inset:-50%;
-  background:conic-gradient(from 0deg at 50% 50%,
-    rgba(249,115,22,.08) 0deg,
-    rgba(167,139,250,.06) 120deg,
-    rgba(96,165,250,.07) 240deg,
-    rgba(249,115,22,.08) 360deg);
-  animation:vpSpin 20s linear infinite;
-  transform-origin:center;
-}
-@keyframes vpSpin{to{transform:rotate(360deg)}}
-#vp-bg::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 40% at 50% 30%,rgba(249,115,22,.12),transparent 70%);
-  animation:vpPulse 4s ease-in-out infinite alternate;
-}
-@keyframes vpPulse{from{opacity:.5}to{opacity:1}}
-
-/* preview area */
-#vp-preview{
-  position:relative;z-index:1;
-  flex:1;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  min-height:0;padding:20px;
-}
-#vp-close{
-  position:absolute;top:0;left:0;right:0;
+/* ── VP TOP BAR ─────────────────────────────────── */
+#vp-topbar{
   display:flex;align-items:center;justify-content:space-between;
-  padding:12px 16px;
+  padding:10px 14px;background:var(--s1);border-bottom:1px solid var(--ln);
+  flex-shrink:0;
 }
 #vp-close-btn{
-  width:32px;height:32px;border-radius:50%;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);
+  width:30px;height:30px;border-radius:50%;
+  background:var(--s2);border:1px solid var(--ln);
   display:flex;align-items:center;justify-content:center;
-  font-size:14px;cursor:pointer;color:#fff;
-  backdrop-filter:blur(8px);
-  transition:background .15s;
+  font-size:13px;cursor:pointer;color:var(--t2);transition:all .15s;
 }
-#vp-close-btn:hover{background:rgba(255,255,255,.2)}
-#vp-platform-badge{
-  display:flex;align-items:center;gap:5px;
-  background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);
-  border-radius:20px;padding:4px 10px;
-  font-size:10px;font-weight:700;color:var(--ac);letter-spacing:.5px;
-}
-#vp-share-btn{
-  width:32px;height:32px;border-radius:50%;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);
+#vp-close-btn:hover{background:var(--s3);color:var(--t1)}
+#vp-topbar-title{font-size:13px;font-weight:700;color:var(--t1);flex:1;text-align:center;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vp-topbar-right{display:flex;gap:6px}
+.vp-top-btn{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--s2);border:1px solid var(--ln);
   display:flex;align-items:center;justify-content:center;
-  font-size:14px;cursor:pointer;color:#fff;
-  backdrop-filter:blur(8px);transition:background .15s;
+  font-size:13px;cursor:pointer;color:var(--t2);transition:all .15s;
 }
-#vp-share-btn:hover{background:rgba(255,255,255,.2)}
+.vp-top-btn:hover{background:var(--s3);color:var(--t1)}
 
-/* center art */
-#vp-art{
-  display:flex;flex-direction:column;align-items:center;gap:16px;
-  margin-top:24px;
+/* ── VIDEO AREA ─────────────────────────────────── */
+#vp-video-area{
+  position:relative;width:100%;background:#000;
+  flex-shrink:0;overflow:hidden;
 }
-#vp-emoji-wrap{
-  position:relative;width:100px;height:100px;
+#vp-video-wrap{
+  width:100%;aspect-ratio:16/9;position:relative;
   display:flex;align-items:center;justify-content:center;
+  background:#000;cursor:pointer;
 }
-#vp-ring-svg{position:absolute;inset:0;width:100%;height:100%}
-.vp-ring-bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:4}
-.vp-ring-fg{
-  fill:none;stroke:var(--ac);stroke-width:4;
-  stroke-linecap:round;
-  stroke-dasharray:283;stroke-dashoffset:283;
-  transform:rotate(-90deg);transform-origin:50% 50%;
-  transition:stroke-dashoffset .3s linear;
-  filter:drop-shadow(0 0 6px var(--ac));
+#vp-video{
+  width:100%;height:100%;object-fit:contain;display:block;
 }
-#vp-emoji{font-size:40px;position:relative;z-index:1}
-#vp-title{font-size:17px;font-weight:800;color:#fff;text-align:center;letter-spacing:-.3px;line-height:1.3;max-width:280px}
-#vp-meta{font-size:12px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:10px}
-#vp-meta-sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25)}
-
-/* waveform */
+/* gradient overlay when no real video */
+#vp-vid-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;
+  background:linear-gradient(135deg,#0d1220 0%,#07090d 50%,#120d20 100%);
+}
+#vp-vid-placeholder::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(249,115,22,.1),transparent 70%);
+  animation:vpGlow 3s ease-in-out infinite alternate;
+}
+@keyframes vpGlow{from{opacity:.4}to{opacity:1}}
+#vp-ph-emoji{font-size:52px;position:relative;z-index:1}
+#vp-ph-title{font-size:13px;font-weight:700;color:rgba(255,255,255,.7);position:relative;z-index:1;text-align:center;padding:0 20px}
+#vp-ph-sub{font-size:10px;color:rgba(255,255,255,.3);position:relative;z-index:1}
+/* waveform bars inside video area */
 #vp-wave{
-  display:flex;align-items:center;gap:3px;height:36px;
-  margin-top:4px;
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;align-items:flex-end;gap:2px;height:28px;
+  padding:0 8px;z-index:2;
+  background:linear-gradient(to top,rgba(0,0,0,.5),transparent);
 }
 .vp-bar{
-  width:3px;border-radius:3px;
-  background:rgba(249,115,22,.5);
-  transition:height .15s ease,background .15s;
-  min-height:4px;
+  flex:1;border-radius:2px 2px 0 0;
+  background:rgba(249,115,22,.5);min-height:2px;max-height:24px;
+  transition:height .12s ease;
 }
-.vp-bar.active{background:var(--ac);filter:drop-shadow(0 0 3px var(--ac))}
+.vp-bar.a{background:var(--ac);box-shadow:0 0 4px rgba(249,115,22,.8)}
 
-/* controls bar */
-#vp-controls{
-  position:relative;z-index:2;
-  background:rgba(7,9,13,.85);backdrop-filter:blur(24px);
-  border-top:1px solid rgba(255,255,255,.08);
-  padding:16px 20px 24px;
-  display:flex;flex-direction:column;gap:14px;
+/* play/pause overlay btn */
+#vp-play-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  z-index:3;cursor:pointer;
 }
+#vp-play-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(8px);
+  border:2px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#fff;
+  transition:all .15s;opacity:0;
+}
+#vp-video-wrap:hover #vp-play-circle{opacity:1}
+#vp-play-circle.vis{opacity:1!important}
 
-/* progress */
-#vp-prog-wrap{display:flex;flex-direction:column;gap:6px}
-#vp-seek-row{display:flex;align-items:center;gap:10px}
-#vp-time-cur{font-size:11px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums;min-width:28px}
-#vp-time-tot{font-size:11px;color:rgba(255,255,255,.35);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+/* ── SEEK BAR ───────────────────────────────────── */
+#vp-seekbar-wrap{
+  padding:0 14px;background:var(--s1);border-bottom:1px solid var(--ln);
+  flex-shrink:0;
+}
+#vp-seek-row{display:flex;align-items:center;gap:8px;padding:8px 0 4px}
+#vp-time-cur{font-size:10px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums;min-width:26px}
+#vp-time-tot{font-size:10px;color:var(--t3);font-variant-numeric:tabular-nums;min-width:26px;text-align:right}
 #vp-seek{
-  flex:1;height:4px;border-radius:4px;
-  background:rgba(255,255,255,.12);
+  flex:1;height:3px;border-radius:3px;
   appearance:none;-webkit-appearance:none;cursor:pointer;
-  position:relative;overflow:visible;
 }
 #vp-seek::-webkit-slider-thumb{
   appearance:none;-webkit-appearance:none;
-  width:14px;height:14px;border-radius:50%;
-  background:var(--ac);box-shadow:0 0 8px rgba(249,115,22,.6);
-  cursor:pointer;transition:transform .15s;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--ac);box-shadow:0 0 6px rgba(249,115,22,.5);cursor:pointer;
 }
-#vp-seek::-webkit-slider-thumb:hover{transform:scale(1.3)}
 #vp-seek::-webkit-slider-runnable-track{
-  height:4px;border-radius:4px;
-  background:linear-gradient(to right,var(--ac) var(--pct,0%),rgba(255,255,255,.12) var(--pct,0%));
+  height:3px;border-radius:3px;
+  background:linear-gradient(to right,var(--ac) var(--pct,0%),var(--s4) var(--pct,0%));
 }
+/* chapters row */
+#vp-chapters{display:flex;gap:3px;padding-bottom:8px}
+.vp-ch{flex:1;height:2px;border-radius:2px;background:var(--s4);transition:background .2s}
+.vp-ch.done{background:rgba(249,115,22,.5)}
+.vp-ch.cur{background:var(--ac);box-shadow:0 0 4px var(--ac)}
 
-/* chapters */
-#vp-chapters{display:flex;gap:4px}
-.vp-ch{
-  flex:1;height:3px;border-radius:3px;
-  background:rgba(255,255,255,.1);
-  transition:background .2s;
+/* ── PLAYER CONTROLS ROW ────────────────────────── */
+#vp-ctrl-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;background:var(--s1);border-bottom:1px solid var(--ln);
+  flex-shrink:0;gap:6px;
 }
-.vp-ch.done{background:var(--ac);opacity:.7}
-.vp-ch.active{background:var(--ac);box-shadow:0 0 6px var(--ac)}
-
-/* main btns row */
-#vp-btns{display:flex;align-items:center;justify-content:space-between}
 .vp-btn{
   display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
-  border-radius:50%;cursor:pointer;color:#fff;
-  transition:all .15s;
-  font-size:14px;
+  border-radius:50%;cursor:pointer;color:var(--t2);
+  transition:all .15s;border:1px solid transparent;
+  background:transparent;font-size:16px;
 }
-.vp-btn:hover{background:rgba(255,255,255,.15)}
-.vp-btn.sm{width:38px;height:38px}
-.vp-btn.md{width:48px;height:48px;font-size:18px}
+.vp-btn:hover{color:var(--t1);background:var(--s2)}
+.vp-btn.sm{width:34px;height:34px;font-size:14px}
 .vp-btn.lg{
-  width:58px;height:58px;font-size:22px;
-  background:var(--ac);border:none;
-  box-shadow:0 0 20px rgba(249,115,22,.4);
+  width:44px;height:44px;font-size:19px;
+  background:var(--ac);color:#fff;border:none;
+  box-shadow:0 0 14px rgba(249,115,22,.35);
 }
-.vp-btn.lg:hover{background:#ea6a0c;box-shadow:0 0 28px rgba(249,115,22,.55);transform:scale(1.05)}
-.vp-btn.on{color:var(--ac);border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.12)}
-
-/* secondary row */
-#vp-secondary{display:flex;align-items:center;gap:8px}
-#vp-vol-wrap{display:flex;align-items:center;gap:6px;flex:1}
-#vp-vol-ico{font-size:13px;color:rgba(255,255,255,.5)}
+.vp-btn.lg:hover{background:#ea6a0c;transform:scale(1.06)}
+.vp-btn.on{color:var(--ac);background:var(--acl)}
+#vp-vol-wrap{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+#vp-vol-ico{font-size:12px;color:var(--t3);flex-shrink:0}
 #vp-vol{
-  flex:1;height:3px;border-radius:3px;
+  flex:1;height:2px;border-radius:2px;
   appearance:none;-webkit-appearance:none;cursor:pointer;
-  background:linear-gradient(to right,rgba(255,255,255,.5) var(--vpct,70%),rgba(255,255,255,.12) var(--vpct,70%));
+  background:linear-gradient(to right,rgba(255,255,255,.45) var(--vpct,70%),var(--s4) var(--vpct,70%));
 }
 #vp-vol::-webkit-slider-thumb{
   appearance:none;-webkit-appearance:none;
-  width:12px;height:12px;border-radius:50%;
-  background:#fff;cursor:pointer;
+  width:11px;height:11px;border-radius:50%;background:#fff;cursor:pointer;
 }
+.vp-pill{
+  background:var(--s2);border:1px solid var(--ln);
+  border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;
+  color:var(--t2);cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.vp-pill:hover{border-color:var(--ac);color:var(--ac);background:var(--acl)}
 
-#vp-speed{
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
-  border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;
-  color:#fff;cursor:pointer;white-space:nowrap;
+/* ── EDIT PANEL (scrollable bottom) ────────────── */
+#vp-edit-panel{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  background:var(--bg);
+}
+#vp-edit-panel::-webkit-scrollbar{display:none}
+.vp-section{padding:12px 14px;border-bottom:1px solid var(--ln)}
+.vp-section-title{
+  font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:10px;display:flex;align-items:center;gap:6px;
+}
+.vp-section-title::after{content:'';flex:1;height:1px;background:var(--ln)}
+
+/* meta row */
+#vp-meta-row{display:flex;flex-direction:column;gap:6px}
+#vp-meta-title{
+  font-size:14px;font-weight:800;color:var(--t1);line-height:1.35;
+  letter-spacing:-.3px;
+}
+#vp-meta-badges{display:flex;gap:5px;flex-wrap:wrap}
+.vp-badge{
+  padding:2px 8px;border-radius:5px;font-size:9px;font-weight:700;
+  display:flex;align-items:center;gap:3px;
+}
+.vp-badge.g{background:var(--gl);color:var(--g);border:1px solid var(--gm)}
+.vp-badge.y{background:var(--yl);color:var(--y);border:1px solid rgba(234,179,8,.25)}
+.vp-badge.b{background:var(--bl);color:var(--b);border:1px solid rgba(96,165,250,.2)}
+.vp-badge.ac{background:var(--acl);color:var(--ac);border:1px solid var(--acm)}
+#vp-desc{font-size:11px;color:var(--t2);line-height:1.6}
+
+/* script editor */
+#vp-script-wrap{position:relative}
+#vp-script{
+  width:100%;background:var(--s1);border:1px solid var(--ln);
+  border-radius:var(--rad);padding:10px 12px;
+  font-family:'Inter',sans-serif;font-size:12px;line-height:1.65;
+  color:var(--t1);resize:none;min-height:90px;
+  transition:border-color .15s;outline:none;
+}
+#vp-script:focus{border-color:var(--ac)}
+#vp-script-toolbar{
+  display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center;
+}
+.vp-stool{
+  background:var(--s1);border:1px solid var(--ln);
+  border-radius:6px;padding:4px 9px;font-size:10px;font-weight:600;
+  color:var(--t2);cursor:pointer;transition:all .15s;
+}
+.vp-stool:hover{border-color:var(--ac);color:var(--ac);background:var(--acl)}
+#vp-script-chars{font-size:9px;color:var(--t3);margin-left:auto}
+
+/* voice controls */
+.vp-voice-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.vp-vlabel{font-size:11px;color:var(--t2);min-width:70px;flex-shrink:0}
+.vp-vsel{
+  flex:1;background:var(--s1);border:1px solid var(--ln);border-radius:7px;
+  padding:5px 9px;font-size:11px;color:var(--t1);cursor:pointer;outline:none;
+  appearance:none;-webkit-appearance:none;
+}
+.vp-vsel:focus{border-color:var(--ac)}
+.vp-vrange{
+  flex:1;height:2px;border-radius:2px;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background:linear-gradient(to right,var(--ac) var(--vrpct,50%),var(--s4) var(--vrpct,50%));
+}
+.vp-vrange::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;
+  width:12px;height:12px;border-radius:50%;background:var(--ac);cursor:pointer;
+}
+.vp-vval{font-size:10px;font-weight:700;color:var(--ac);min-width:30px;text-align:right}
+
+/* preview voice */
+#vp-voice-preview{
+  display:flex;align-items:center;gap:8px;
+  background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);
+  padding:10px 12px;margin-top:8px;cursor:pointer;transition:border-color .15s;
+}
+#vp-voice-preview:hover{border-color:var(--ac)}
+#vp-vp-ico{
+  width:34px;height:34px;border-radius:50%;background:var(--acl);border:1px solid var(--acm);
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+}
+#vp-vp-info{flex:1}
+#vp-vp-name{font-size:12px;font-weight:700;color:var(--t1)}
+#vp-vp-sub{font-size:10px;color:var(--t3);margin-top:1px}
+#vp-vp-wave{display:flex;align-items:center;gap:2px;height:18px}
+.vp-vw-bar{width:2px;border-radius:1px;background:var(--ac);min-height:3px;transition:height .1s}
+
+/* action buttons at bottom */
+#vp-actions{
+  display:flex;gap:8px;padding:12px 14px;
+  background:var(--bg);border-top:1px solid var(--ln);
+  flex-shrink:0;
+}
+#vp-btn-regen{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--acl);border:1px solid var(--acm);border-radius:var(--rad);
+  padding:11px;font-size:12px;font-weight:700;color:var(--ac);cursor:pointer;
   transition:all .15s;
 }
-#vp-speed:hover{background:rgba(249,115,22,.15);border-color:rgba(249,115,22,.35);color:var(--ac)}
-
-#vp-qual{
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
-  border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;
-  color:#fff;cursor:pointer;
-  transition:all .15s;
+#vp-btn-regen:hover{background:var(--acm)}
+#vp-btn-upload{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--ac);border:none;border-radius:var(--rad);
+  padding:11px;font-size:12px;font-weight:700;color:#fff;cursor:pointer;
+  transition:all .15s;box-shadow:0 0 14px rgba(249,115,22,.3);
 }
-#vp-qual:hover{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.3);color:var(--b)}
-
-/* keyboard hint */
-#vp-keys{
-  display:flex;justify-content:center;gap:14px;
-  font-size:9px;color:rgba(255,255,255,.2);
-  margin-top:-4px;
-}
-#vp-keys span{display:flex;align-items:center;gap:4px}
-#vp-keys kbd{
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
-  border-radius:4px;padding:1px 5px;font-size:8px;font-family:monospace;
-}
+#vp-btn-upload:hover{background:#ea6a0c}
 </style>
 </head>
 <body>
@@ -1852,11 +1907,25 @@ const VD={
   4:{title:'ШІ у 2026 — огляд',dur:65,ico:'🤖',q:'720p',status:'Завантажено'},
 };
 
+// ── VIDEO DATA (src urls for real playback) ──────
+const VP_SOURCES={
+  1:'https://www.w3schools.com/html/mov_bbb.mp4',
+  2:'https://www.w3schools.com/html/movie.mp4',
+  3:'https://www.w3schools.com/html/mov_bbb.mp4',
+  4:'https://www.w3schools.com/html/movie.mp4',
+};
+const VP_DESCS={
+  1:'Відео про санкції ЄС проти Росії: нові обмеження в торгівлі, заморожені активи та реакція ринків.',
+  2:'МВФ переглянув прогноз зростання глобальної економіки. Аналіз чинників та ризиків для України.',
+  3:'SpaceX запустила черговий пакет супутників Starlink. Покриття, швидкість та плани розширення.',
+  4:'Огляд найважливіших AI-трендів 2026 року: мультимодальні моделі, агенти та бізнес-застосування.',
+};
+
 function buildVpWave(){
   const el=document.getElementById('vp-wave');
   if(!el)return;
-  const heights=[4,8,14,20,28,36,30,22,38,32,24,18,28,34,26,20,38,30,22,16,26,34,28,18,10];
-  el.innerHTML=heights.map(h=>`<div class="vp-bar" style="height:${h}px"></div>`).join('');
+  // 20 bars for compact overlay
+  el.innerHTML=Array.from({length:20},()=>`<div class="vp-bar" style="height:${3+Math.random()*12}px"></div>`).join('');
 }
 
 function openPlayer(id){
@@ -1869,30 +1938,104 @@ function openPlayer(id){
   clearInterval(vpState._tick);
   clearInterval(vpState._waveAnim);
 
-  document.getElementById('vp-emoji').textContent=v.ico;
-  document.getElementById('vp-title').textContent=v.title;
-  document.getElementById('vp-dur').textContent=secFmt(v.dur);
-  document.getElementById('vp-qual-label').textContent=v.q;
-  document.getElementById('vp-qual').textContent=v.q;
-  document.getElementById('vp-status-label').textContent=v.status;
-  document.getElementById('vp-time-tot').textContent=secFmt(v.dur);
-  document.getElementById('vp-time-cur').textContent='0:00';
-  document.getElementById('vp-play-btn').textContent='▶';
+  // top bar title
+  const topTitle=document.getElementById('vp-topbar-title');
+  if(topTitle)topTitle.textContent=v.ico+' '+v.title;
+
+  // set real video src
+  const videoEl=document.getElementById('vp-video');
+  const ph=document.getElementById('vp-vid-placeholder');
+  const src=VP_SOURCES[id];
+  if(videoEl&&src){
+    videoEl.src=src;
+    videoEl.load();
+    videoEl.style.display='block';
+    if(ph)ph.style.display='none';
+  } else {
+    if(videoEl)videoEl.style.display='none';
+    if(ph){
+      ph.style.display='flex';
+      const pe=ph.querySelector('#vp-ph-emoji');
+      const pt=ph.querySelector('#vp-ph-title');
+      if(pe)pe.textContent=v.ico;
+      if(pt)pt.textContent=v.title;
+    }
+  }
+
+  // meta section
+  setText('vp-meta-title',v.title);
+  setText('vp-qual-badge',v.q);
+  setText('vp-dur-badge',secFmt(v.dur));
+  const descEl=document.getElementById('vp-desc');
+  if(descEl)descEl.textContent=VP_DESCS[id]||'';
+
+  // set default script text
+  const script=document.getElementById('vp-script');
+  if(script){script.value=VP_DESCS[id]||'';vpScriptCount();}
+
+  // reset controls
+  setText('vp-time-tot',secFmt(v.dur));
+  setText('vp-time-cur','0:00');
   vpUpdateSeek(0);
-  vpUpdateRing(0);
   vpUpdateChapters(0);
+  vpSetPlayBtn(false);
+
   document.getElementById('vplayer').classList.add('open');
   document.addEventListener('keydown',vpKeyHandler);
 }
 
 function closePlayer(){
   vpPause();
+  const videoEl=document.getElementById('vp-video');
+  if(videoEl){videoEl.pause();videoEl.src='';}
   document.getElementById('vplayer').classList.remove('open');
   document.removeEventListener('keydown',vpKeyHandler);
 }
 
+function setText(id,val){const el=document.getElementById(id);if(el)el.textContent=val;}
+
+// called by video element events
+function vpSyncFromVideo(){
+  const v=document.getElementById('vp-video');
+  if(!v)return;
+  vpState.playing=!v.paused;
+  vpSetPlayBtn(vpState.playing);
+  if(vpState.playing){
+    clearInterval(vpState._waveAnim);
+    vpState._waveAnim=setInterval(vpAnimWave,120);
+  } else {
+    clearInterval(vpState._waveAnim);
+    document.querySelectorAll('.vp-bar').forEach(b=>b.classList.remove('a'));
+  }
+}
+function vpSyncTime(){
+  const v=document.getElementById('vp-video');
+  if(!v||!v.duration)return;
+  const pct=(v.currentTime/v.duration)*100;
+  vpState.progress=pct;
+  vpUpdateSeek(pct);
+  vpUpdateChapters(pct);
+  const curEl=document.getElementById('vp-time-cur');
+  if(curEl)curEl.textContent=secFmt(v.currentTime);
+}
+function vpOnMeta(){
+  const v=document.getElementById('vp-video');
+  if(!v)return;
+  vpState.duration=v.duration||vpState.duration;
+  setText('vp-time-tot',secFmt(v.duration));
+  setText('vp-dur-badge',secFmt(v.duration));
+}
+function vpOnEnded(){
+  if(vpState.loop){
+    const v=document.getElementById('vp-video');
+    if(v){v.currentTime=0;v.play();}
+  } else {
+    vpSetPlayBtn(false);
+  }
+}
+
 function vpKeyHandler(e){
-  if(e.target.tagName==='INPUT')return;
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   if(e.code==='Space'){e.preventDefault();vpToggle()}
   if(e.code==='ArrowLeft'){e.preventDefault();vpSkip(-5)}
   if(e.code==='ArrowRight'){e.preventDefault();vpSkip(5)}
@@ -1900,46 +2043,52 @@ function vpKeyHandler(e){
   if(e.code==='KeyL'){vpToggleLoop()}
 }
 
+function vpSetPlayBtn(playing){
+  document.querySelectorAll('#vp-play-btn,#vp-play-circle').forEach(b=>{
+    if(b)b.textContent=playing?'⏸':'▶';
+  });
+  const pc=document.getElementById('vp-play-circle');
+  if(pc)pc.classList.toggle('vis',!playing);
+}
+
 function vpToggle(){
-  vpState.playing?vpPause():vpPlay();
+  const v=document.getElementById('vp-video');
+  if(v&&v.src&&v.readyState>0){
+    // real video
+    if(v.paused){v.play();}else{v.pause();}
+  } else {
+    // simulated
+    vpState.playing?vpPause():vpPlay();
+  }
 }
 
 function vpPlay(){
   if(vpState.progress>=100){vpState.progress=0}
   vpState.playing=true;
-  document.getElementById('vp-play-btn').textContent='⏸';
-  // tick every 300ms, advance by speed
+  vpSetPlayBtn(true);
   clearInterval(vpState._tick);
   vpState._tick=setInterval(()=>{
-    vpState.progress+=vpState.speed*(300/vpState.duration/10);
+    vpState.progress+=vpState.speed*(300/Math.max(1,vpState.duration)/10);
     if(vpState.progress>=100){
       if(vpState.loop){vpState.progress=0}
       else{vpState.progress=100;vpPause();return}
     }
-    vpUpdateAll();
+    vpUpdateSeek(vpState.progress);
+    vpUpdateChapters(vpState.progress);
+    const cur=Math.round((vpState.progress/100)*vpState.duration);
+    setText('vp-time-cur',secFmt(cur));
   },300);
-  // wave animation
   clearInterval(vpState._waveAnim);
-  vpState._waveAnim=setInterval(vpAnimWave,100);
+  vpState._waveAnim=setInterval(vpAnimWave,120);
   vpAnimWave();
 }
 
 function vpPause(){
   vpState.playing=false;
-  const btn=document.getElementById('vp-play-btn');
-  if(btn)btn.textContent='▶';
+  vpSetPlayBtn(false);
   clearInterval(vpState._tick);
   clearInterval(vpState._waveAnim);
-  // reset wave bars
-  document.querySelectorAll('.vp-bar').forEach(b=>b.classList.remove('active'));
-}
-
-function vpUpdateAll(){
-  const p=vpState.progress;
-  vpUpdateSeek(p);
-  vpUpdateRing(p);
-  vpUpdateChapters(p);
-  vpUpdateTime(p);
+  document.querySelectorAll('.vp-bar').forEach(b=>b.classList.remove('a'));
 }
 
 function vpUpdateSeek(p){
@@ -1949,107 +2098,154 @@ function vpUpdateSeek(p){
   el.style.setProperty('--pct',p+'%');
 }
 
-function vpUpdateRing(p){
-  const ring=document.getElementById('vp-ring');
-  if(!ring)return;
-  const circum=2*Math.PI*45; // 283
-  ring.style.strokeDashoffset=circum*(1-p/100);
-}
-
-function vpUpdateTime(p){
-  const cur=Math.round((p/100)*vpState.duration);
-  document.getElementById('vp-time-cur').textContent=secFmt(cur);
-}
-
 function vpUpdateChapters(p){
   const thresholds=[0,25,50,75];
   thresholds.forEach((t,i)=>{
     const el=document.getElementById('vp-ch-'+i);
     if(!el)return;
-    if(p>=t&&p<(thresholds[i+1]||101)){el.className='vp-ch active'}
-    else if(p>=(thresholds[i+1]||101)){el.className='vp-ch done'}
-    else{el.className='vp-ch'}
+    const next=thresholds[i+1]||101;
+    el.className='vp-ch'+(p>=next?' done':p>=t?' cur':'');
   });
 }
 
 function vpAnimWave(){
   const bars=document.querySelectorAll('.vp-bar');
   if(!bars.length)return;
-  const active=Math.floor(Math.random()*bars.length);
-  bars.forEach((b,i)=>{
-    if(Math.abs(i-active)<=2){b.classList.add('active')}
-    else{b.classList.remove('active')}
-    if(vpState.playing){
-      const h=4+Math.random()*34;
-      b.style.height=h+'px';
-    }
+  bars.forEach(b=>{
+    b.style.height=(2+Math.random()*18)+'px';
+    b.classList.toggle('a',Math.random()>0.6);
   });
 }
 
 function vpSeek(val){
-  vpState.progress=parseFloat(val);
-  vpUpdateAll();
+  const p=parseFloat(val);
+  vpState.progress=p;
+  const v=document.getElementById('vp-video');
+  if(v&&v.duration){v.currentTime=(p/100)*v.duration;}
+  vpUpdateSeek(p);
+  vpUpdateChapters(p);
+  const cur=Math.round((p/100)*vpState.duration);
+  setText('vp-time-cur',secFmt(cur));
 }
 
 function vpSkip(secs){
-  const delta=(secs/vpState.duration)*100;
-  vpState.progress=Math.max(0,Math.min(100,vpState.progress+delta));
-  vpUpdateAll();
+  const v=document.getElementById('vp-video');
+  if(v&&v.src&&v.readyState>0){
+    v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+secs));
+  } else {
+    const delta=(secs/Math.max(1,vpState.duration))*100;
+    vpState.progress=Math.max(0,Math.min(100,vpState.progress+delta));
+    vpUpdateSeek(vpState.progress);
+    vpUpdateChapters(vpState.progress);
+  }
   toast((secs>0?'+':'')+secs+'с');
 }
 
 function vpPrev(){
   const ids=Object.keys(VD).map(Number);
   const idx=ids.indexOf(vpState.currentId);
-  const prev=ids[(idx-1+ids.length)%ids.length];
-  openPlayer(prev);
-  vpPlay();
+  openPlayer(ids[(idx-1+ids.length)%ids.length]);
 }
 function vpNext(){
   const ids=Object.keys(VD).map(Number);
   const idx=ids.indexOf(vpState.currentId);
-  const next=ids[(idx+1)%ids.length];
-  openPlayer(next);
-  vpPlay();
+  openPlayer(ids[(idx+1)%ids.length]);
 }
 
 function vpCycleSpeed(){
   vpState.speedIdx=(vpState.speedIdx+1)%vpState.speeds.length;
   vpState.speed=vpState.speeds[vpState.speedIdx];
-  document.getElementById('vp-speed').textContent=vpState.speed+'×';
-  if(vpState.playing){vpPause();vpPlay();}
+  setText('vp-speed',vpState.speed+'×');
+  const v=document.getElementById('vp-video');
+  if(v)v.playbackRate=vpState.speed;
   toast('Швидкість: '+vpState.speed+'×');
-}
-
-function vpCycleQual(){
-  vpState.qualIdx=(vpState.qualIdx+1)%vpState.quals.length;
-  const q=vpState.quals[vpState.qualIdx];
-  document.getElementById('vp-qual').textContent=q;
-  document.getElementById('vp-qual-label').textContent=q;
-  toast('Якість: '+q);
 }
 
 function vpVolume(val){
   vpState.volume=parseInt(val);
   const pct=val+'%';
   document.getElementById('vp-vol').style.setProperty('--vpct',pct);
-  document.getElementById('vp-vol-ico').textContent=val>50?'🔊':val>10?'🔉':'🔇';
+  setText('vp-vol-ico',val>50?'🔊':val>10?'🔉':'🔇');
+  const v=document.getElementById('vp-video');
+  if(v)v.volume=val/100;
 }
 
 function vpToggleLoop(){
   vpState.loop=!vpState.loop;
   const btn=document.getElementById('vp-loop-btn');
-  if(btn){btn.classList.toggle('on',vpState.loop)}
-  toast(vpState.loop?'🔁 Повтор увімкнено':'🔁 Повтор вимкнено');
+  if(btn)btn.classList.toggle('on',vpState.loop);
+  const v=document.getElementById('vp-video');
+  if(v)v.loop=vpState.loop;
+  toast(vpState.loop?'🔁 Повтор увімкнено':'Повтор вимкнено');
 }
 
 function vpFullscreen(){
   const el=document.getElementById('vplayer');
-  if(document.fullscreenElement){document.exitFullscreen()}
-  else{el.requestFullscreen?.()}
+  if(document.fullscreenElement){document.exitFullscreen();}
+  else{el.requestFullscreen?.();}
 }
 
 function vpShare(){toast('🔗 Посилання скопійовано')}
+
+// ── Script editor helpers ─────────────────────────
+function vpScriptCount(){
+  const ta=document.getElementById('vp-script');
+  const c=document.getElementById('vp-script-chars');
+  if(ta&&c)c.textContent=(ta.value.length)+' симв.';
+}
+function vpScriptClear(){
+  const ta=document.getElementById('vp-script');
+  if(ta){ta.value='';vpScriptCount();}
+}
+async function vpScriptPaste(){
+  try{
+    const text=await navigator.clipboard.readText();
+    const ta=document.getElementById('vp-script');
+    if(ta){ta.value=text;vpScriptCount();}
+  }catch{toast('Не вдалося — вставте вручну (Ctrl+V)');}
+}
+function vpScriptFormat(){
+  const ta=document.getElementById('vp-script');
+  if(!ta)return;
+  // basic: trim lines, collapse multiple blank lines
+  ta.value=ta.value.split('\n').map(l=>l.trim()).filter((l,i,a)=>l||a[i-1]).join('\n');
+  vpScriptCount();
+  toast('✦ Текст відформатовано');
+}
+
+// ── Voice settings helpers ────────────────────────
+function vpRangeUpdate(el,valId){
+  const v=document.getElementById(valId);
+  if(!v)return;
+  const val=parseFloat(el.value);
+  v.textContent=el.id.includes('pitch')?val.toFixed(1):val.toFixed(2)+'×';
+  const pct=((val-el.min)/(el.max-el.min)*100)+'%';
+  el.style.setProperty('--vrpct',pct);
+}
+function vpUpdateVoiceList(){
+  const prov=document.getElementById('vp-tts-provider')?.value;
+  const sel=document.getElementById('vp-voice-select');
+  if(!sel)return;
+  const voices={
+    elevenlabs:['Rachel (жін., UK)','Adam (чол., UK)','Bella (жін., US)','Josh (чол., US)','Elli (нейтр.)'],
+    openai:['Alloy','Echo','Fable','Onyx','Nova','Shimmer'],
+    google:['uk-UA-Wavenet-A','uk-UA-Wavenet-B','en-US-Neural2-C'],
+    coqui:['tts_models/uk/mai/vits','tts_models/en/ljspeech/tacotron2'],
+  };
+  sel.innerHTML=(voices[prov]||voices.elevenlabs).map(v=>`<option>${v}</option>`).join('');
+  const nameEl=document.getElementById('vp-vp-name');
+  if(nameEl)nameEl.textContent=sel.options[0]?.text+' • '+prov;
+}
+function vpPreviewVoice(){
+  toast('🎙 Попередній перегляд голосу…');
+  // animate the preview wave bars
+  const bars=document.querySelectorAll('.vp-vw-bar');
+  let i=0;
+  const anim=setInterval(()=>{
+    bars.forEach(b=>b.style.height=(2+Math.random()*14)+'px');
+    if(++i>15)clearInterval(anim);
+  },100);
+}
 
 function secFmt(s){
   s=Math.round(s);
@@ -2059,72 +2255,188 @@ function secFmt(s){
 
 <!-- ═══ VIDEO PLAYER ═══════════════════════════════ -->
 <div id="vplayer">
-  <div id="vp-bg"></div>
-  <div id="vp-preview">
-    <div id="vp-close">
-      <div id="vp-close-btn" onclick="closePlayer()">✕</div>
-      <div id="vp-platform-badge">▶ PREVIEW</div>
-      <div id="vp-share-btn" onclick="vpShare()">↗</div>
-    </div>
-    <div id="vp-art">
-      <div id="vp-emoji-wrap">
-        <svg id="vp-ring-svg" viewBox="0 0 100 100">
-          <circle class="vp-ring-bg" cx="50" cy="50" r="45"/>
-          <circle class="vp-ring-fg" id="vp-ring" cx="50" cy="50" r="45"/>
-        </svg>
-        <div id="vp-emoji">📺</div>
-      </div>
-      <div id="vp-title">Відео</div>
-      <div id="vp-meta">
-        <span id="vp-dur">0:48</span>
-        <div class="vp-meta-sep" style="width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25)"></div>
-        <span id="vp-qual-label">1080p</span>
-        <div class="vp-meta-sep" style="width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25)"></div>
-        <span id="vp-status-label">Готово</span>
-      </div>
-      <div id="vp-wave"></div>
+
+  <!-- TOP BAR -->
+  <div id="vp-topbar">
+    <div id="vp-close-btn" onclick="closePlayer()">✕</div>
+    <div id="vp-topbar-title">Відео</div>
+    <div id="vp-topbar-right">
+      <div class="vp-top-btn" onclick="vpShare()">↗</div>
+      <div class="vp-top-btn" onclick="vpFullscreen()">⛶</div>
     </div>
   </div>
-  <div id="vp-controls">
+
+  <!-- VIDEO AREA -->
+  <div id="vp-video-area">
+    <div id="vp-video-wrap" onclick="vpToggle()">
+      <video id="vp-video" preload="metadata" playsinline
+        onplay="vpSyncFromVideo()" onpause="vpSyncFromVideo()"
+        ontimeupdate="vpSyncTime()" onended="vpOnEnded()"
+        onloadedmetadata="vpOnMeta()">
+      </video>
+      <!-- placeholder shown when no real video src -->
+      <div id="vp-vid-placeholder">
+        <div id="vp-ph-emoji">📺</div>
+        <div id="vp-ph-title">Відео генерується…</div>
+        <div id="vp-ph-sub">Симуляція відтворення</div>
+      </div>
+      <!-- waveform bars overlay -->
+      <div id="vp-wave"></div>
+      <!-- center play/pause overlay -->
+      <div id="vp-play-overlay" onclick="vpToggle()">
+        <div id="vp-play-circle" id="vp-play-btn">▶</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEEKBAR + CHAPTERS -->
+  <div id="vp-seekbar-wrap">
+    <div id="vp-seek-row">
+      <span id="vp-time-cur">0:00</span>
+      <input type="range" id="vp-seek" min="0" max="100" value="0"
+        oninput="vpSeek(this.value)" onchange="vpSeek(this.value)">
+      <span id="vp-time-tot">0:48</span>
+    </div>
     <div id="vp-chapters">
-      <div class="vp-ch active" id="vp-ch-0"></div>
+      <div class="vp-ch cur" id="vp-ch-0"></div>
       <div class="vp-ch" id="vp-ch-1"></div>
       <div class="vp-ch" id="vp-ch-2"></div>
       <div class="vp-ch" id="vp-ch-3"></div>
     </div>
-    <div id="vp-prog-wrap">
-      <div id="vp-seek-row">
-        <span id="vp-time-cur">0:00</span>
-        <input type="range" id="vp-seek" min="0" max="100" value="0"
-          oninput="vpSeek(this.value)" onchange="vpSeek(this.value)">
-        <span id="vp-time-tot">0:48</span>
+  </div>
+
+  <!-- PLAYBACK CONTROLS -->
+  <div id="vp-ctrl-row">
+    <div id="vp-vol-wrap">
+      <span id="vp-vol-ico">🔊</span>
+      <input type="range" id="vp-vol" min="0" max="100" value="70"
+        oninput="vpVolume(this.value)">
+    </div>
+    <div class="vp-btn sm" onclick="vpSkip(-10)" title="−10с">⏪</div>
+    <div class="vp-btn sm" onclick="vpPrev()" title="Попереднє">⏮</div>
+    <div class="vp-btn lg" id="vp-play-btn" onclick="vpToggle()">▶</div>
+    <div class="vp-btn sm" onclick="vpNext()" title="Наступне">⏭</div>
+    <div class="vp-btn sm" onclick="vpSkip(10)" title="+10с">⏩</div>
+    <div class="vp-pill" onclick="vpCycleSpeed()" id="vp-speed">1×</div>
+    <div class="vp-btn sm" id="vp-loop-btn" onclick="vpToggleLoop()" title="Повтор">🔁</div>
+  </div>
+
+  <!-- EDIT PANEL (scrollable) -->
+  <div id="vp-edit-panel">
+
+    <!-- INFO SECTION -->
+    <div class="vp-section">
+      <div class="vp-section-title">Відео</div>
+      <div id="vp-meta-row">
+        <div id="vp-meta-title">ЄС санкції — відеоверсія</div>
+        <div id="vp-meta-badges">
+          <span class="vp-badge g">✓ Готово</span>
+          <span class="vp-badge b" id="vp-qual-badge">1080p</span>
+          <span class="vp-badge ac" id="vp-dur-badge">0:48</span>
+        </div>
+        <div id="vp-desc">Автоматично згенероване відео на основі статті. Перевірте текст і налаштуйте голос перед публікацією.</div>
       </div>
     </div>
-    <div id="vp-btns">
-      <div class="vp-btn sm" onclick="vpSkip(-10)" title="−10с">⏪</div>
-      <div class="vp-btn md" onclick="vpPrev()" title="Попереднє">⏮</div>
-      <div class="vp-btn lg" id="vp-play-btn" onclick="vpToggle()">▶</div>
-      <div class="vp-btn md" onclick="vpNext()" title="Наступне">⏭</div>
-      <div class="vp-btn sm" onclick="vpSkip(10)" title="+10с">⏩</div>
-    </div>
-    <div id="vp-secondary">
-      <div id="vp-vol-wrap">
-        <span id="vp-vol-ico">🔊</span>
-        <input type="range" id="vp-vol" min="0" max="100" value="70"
-          oninput="vpVolume(this.value)">
+
+    <!-- SCRIPT EDITOR -->
+    <div class="vp-section">
+      <div class="vp-section-title">Редактор тексту</div>
+      <div id="vp-script-wrap">
+        <textarea id="vp-script" rows="5"
+          placeholder="Вставте або відредагуйте текст для озвучення…"
+          oninput="vpScriptCount()"></textarea>
+        <div id="vp-script-toolbar">
+          <div class="vp-stool" onclick="vpScriptClear()">✕ Очистити</div>
+          <div class="vp-stool" onclick="vpScriptPaste()">📋 Вставити</div>
+          <div class="vp-stool" onclick="vpScriptFormat()">✦ Форматувати</div>
+          <div id="vp-script-chars">0 симв.</div>
+        </div>
       </div>
-      <div id="vp-speed" onclick="vpCycleSpeed()">1×</div>
-      <div id="vp-qual" onclick="vpCycleQual()">1080p</div>
-      <div class="vp-btn sm" id="vp-loop-btn" onclick="vpToggleLoop()" title="Повтор">🔁</div>
-      <div class="vp-btn sm" onclick="vpFullscreen()" title="На весь екран">⛶</div>
     </div>
-    <div id="vp-keys">
-      <span><kbd>Space</kbd> пауза</span>
-      <span><kbd>←</kbd><kbd>→</kbd> перемотка</span>
-      <span><kbd>Esc</kbd> закрити</span>
-      <span><kbd>L</kbd> повтор</span>
+
+    <!-- VOICE SETTINGS -->
+    <div class="vp-section">
+      <div class="vp-section-title">Голос і мовлення</div>
+
+      <div class="vp-voice-row">
+        <div class="vp-vlabel">Провайдер</div>
+        <select class="vp-vsel" id="vp-tts-provider" onchange="vpUpdateVoiceList()">
+          <option value="elevenlabs">ElevenLabs</option>
+          <option value="openai">OpenAI TTS</option>
+          <option value="google">Google TTS</option>
+          <option value="coqui">Coqui (локально)</option>
+        </select>
+      </div>
+
+      <div class="vp-voice-row">
+        <div class="vp-vlabel">Голос</div>
+        <select class="vp-vsel" id="vp-voice-select">
+          <option value="rachel">Rachel (жін., UK)</option>
+          <option value="adam">Adam (чол., UK)</option>
+          <option value="bella">Bella (жін., US)</option>
+          <option value="josh">Josh (чол., US)</option>
+          <option value="elli">Elli (жін., нейтр.)</option>
+        </select>
+      </div>
+
+      <div class="vp-voice-row">
+        <div class="vp-vlabel">Швидкість</div>
+        <input type="range" class="vp-vrange" id="vp-tts-speed"
+          min="0.5" max="2" step="0.05" value="1"
+          oninput="vpRangeUpdate(this,'vp-tts-speed-val')">
+        <div class="vp-vval" id="vp-tts-speed-val">1.0×</div>
+      </div>
+
+      <div class="vp-voice-row">
+        <div class="vp-vlabel">Тон (pitch)</div>
+        <input type="range" class="vp-vrange" id="vp-tts-pitch"
+          min="-10" max="10" step="0.5" value="0"
+          oninput="vpRangeUpdate(this,'vp-tts-pitch-val')">
+        <div class="vp-vval" id="vp-tts-pitch-val">0</div>
+      </div>
+
+      <div class="vp-voice-row">
+        <div class="vp-vlabel">Стиль</div>
+        <select class="vp-vsel" id="vp-tts-style">
+          <option value="news">📰 Новини</option>
+          <option value="calm">🌊 Спокійний</option>
+          <option value="energetic">⚡ Енергійний</option>
+          <option value="dramatic">🎭 Драматичний</option>
+          <option value="friendly">😊 Дружній</option>
+        </select>
+      </div>
+
+      <!-- Voice preview button -->
+      <div id="vp-voice-preview" onclick="vpPreviewVoice()">
+        <div id="vp-vp-ico">🎙</div>
+        <div id="vp-vp-info">
+          <div id="vp-vp-name">Rachel • ElevenLabs</div>
+          <div id="vp-vp-sub">Натисніть для прослуховування</div>
+        </div>
+        <div id="vp-vp-wave">
+          <div class="vp-vw-bar" style="height:4px"></div>
+          <div class="vp-vw-bar" style="height:10px"></div>
+          <div class="vp-vw-bar" style="height:7px"></div>
+          <div class="vp-vw-bar" style="height:14px"></div>
+          <div class="vp-vw-bar" style="height:5px"></div>
+          <div class="vp-vw-bar" style="height:12px"></div>
+          <div class="vp-vw-bar" style="height:8px"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /vp-edit-panel -->
+
+  <!-- BOTTOM ACTIONS -->
+  <div id="vp-actions">
+    <div id="vp-btn-regen" onclick="toast('🔄 Генерація запущена…')">
+      🔄 Перегенерувати
+    </div>
+    <div id="vp-btn-upload" onclick="toast('📤 Завантаження…')">
+      📤 Опублікувати
     </div>
   </div>
+
 </div>
 
 </body>
