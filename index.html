@@ -6,285 +6,1247 @@
 <title>Agency Pult</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  :root {
-    --accent: #f97316;
-    --accent-dark: #c2510a;
-    --bg: #0f1117;
-    --bg2: #161b27;
-    --bg3: #1e2535;
-    --text: #e8eaf0;
-    --muted: #6b7a99;
-    --border: #252f42;
-    --green: #22c55e;
-    --yellow: #eab308;
-    --blue: #3b82f6;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+:root {
+  --accent: #f97316;
+  --accent2: #fb923c;
+  --accent-dark: #c2510a;
+  --accent-glow: rgba(249,115,22,0.25);
+  --bg: #0a0d13;
+  --bg2: #111520;
+  --bg3: #191f2e;
+  --bg4: #1f2740;
+  --text: #e8eaf0;
+  --text2: #c0c8d8;
+  --muted: #5a6880;
+  --border: #1e2840;
+  --border2: #2a3450;
+  --green: #22c55e;
+  --green-glow: rgba(34,197,94,0.2);
+  --yellow: #eab308;
+  --blue: #3b82f6;
+  --blue-dark: #1e3a6e;
+  --red: #ef4444;
+  --purple: #a855f7;
+}
 
-  /* Header */
-  .header { background: var(--bg2); border-bottom: 2px solid var(--accent); padding: 10px 16px 0; flex-shrink: 0; }
-  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .logo { font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
 
-  /* Tabs */
-  .tabs { display: flex; gap: 2px; }
-  .tab { flex: 1; padding: 8px 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; transition: all .2s; letter-spacing: 0.3px; }
-  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+/* ─── HEADER ─── */
+.header {
+  background: linear-gradient(180deg, #131926 0%, #0f1420 100%);
+  border-bottom: 1px solid var(--border2);
+  padding: 10px 16px 0;
+  flex-shrink: 0;
+  position: relative;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+.header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 
-  /* Content */
-  .content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .pane { display: none; padding: 12px; }
-  .pane.active { display: block; }
+.logo-wrap { display: flex; align-items: center; gap: 8px; }
+.logo-icon {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+.logo { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: 0.5px; }
+.logo span { color: var(--accent); }
 
-  /* Stats strip */
-  .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 8px; text-align: center; }
-  .stat-val { font-size: 20px; font-weight: 700; color: var(--accent); line-height: 1; }
-  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.live-badge {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px; font-weight: 700; color: var(--green);
+}
+.status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
 
-  /* Article card */
-  .article-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-  .article-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .article-title { font-size: 13px; font-weight: 600; line-height: 1.4; flex: 1; }
-  .score-badge { background: #2a1a0a; color: var(--accent); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--accent-dark); }
-  .score-badge.green { background: #0a2a1a; color: var(--green); border-color: #15532e; }
-  .article-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
-  .article-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .btn { padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; transition: opacity .15s; }
-  .btn:active { opacity: .75; }
-  .btn-pub { background: var(--accent); color: #fff; }
-  .btn-edit { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-  .btn-rej { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
+.channel-info { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
 
-  /* Ready to upload section */
-  .ready-section { background: var(--bg2); border: 1px solid var(--accent); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
-  .ready-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .ready-title { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
-  .ready-count { background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
-  .ready-list { display: flex; flex-direction: column; gap: 8px; }
-  .ready-item { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px; }
-  .ready-thumb { width: 48px; height: 48px; border-radius: 6px; background: #0f1a2e; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-  .ready-info { flex: 1; min-width: 0; }
-  .ready-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ready-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
-  .ready-actions { display: flex; gap: 5px; flex-shrink: 0; }
-  .btn-upload { background: var(--accent); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; }
-  .btn-upload:active { opacity: .8; }
+/* ─── TABS ─── */
+.tabs { display: flex; gap: 0; }
+.tab {
+  flex: 1; padding: 9px 4px 10px; text-align: center;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all .25s;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 20%; right: 20%;
+  height: 2px;
+  background: var(--accent);
+  filter: blur(4px);
+}
 
-  /* Video card */
-  .video-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-  .video-thumb { width: 100%; height: 140px; background: var(--bg3); border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
-  .video-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-  .video-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
-  .quality-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .quality-label { font-size: 11px; color: var(--muted); }
-  .quality-picker { display: none; gap: 6px; }
-  .quality-picker.open { display: flex; }
-  .q-btn { padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--bg3); color: var(--text); cursor: pointer; }
-  .q-btn.active { border-color: var(--accent); color: var(--accent); }
-  .video-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .btn-dl { background: var(--accent); color: #fff; }
-  .btn-desc { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-  .btn-thumb { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-  .btn-usa { background: #0f1a2e; color: #60a5fa; border: 1px solid #1e3a6e; }
-  .btn-usa.on { background: #1e3a6e; color: #93c5fd; }
+/* ─── CONTENT ─── */
+.content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.pane { display: none; padding: 14px 12px; }
+.pane.active { display: block; animation: fadeIn .28s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Pult pane */
-  .section { margin-bottom: 16px; }
-  .section-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-  .mode-row { display: flex; gap: 6px; }
-  .mode-btn { flex: 1; padding: 10px 6px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; border: 1px solid var(--border); background: var(--bg3); color: var(--muted); cursor: pointer; transition: all .2s; }
-  .mode-btn.active { border-color: var(--accent); color: var(--text); background: #2a1a0a; }
-  .slider-row { margin-bottom: 10px; }
-  .slider-row label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  .slider-row label span { color: var(--text); font-weight: 600; }
-  input[type=range] { width: 100%; accent-color: var(--accent); height: 4px; }
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .toggle-row:last-child { border-bottom: none; }
-  .toggle-label { font-size: 13px; }
-  .toggle { width: 40px; height: 22px; background: var(--bg3); border-radius: 11px; border: 1px solid var(--border); position: relative; cursor: pointer; transition: background .2s; }
-  .toggle.on { background: var(--accent); border-color: var(--accent-dark); }
-  .toggle::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; background:#fff; border-radius:50%; transition: left .2s; }
-  .toggle.on::after { left:20px; }
-  .select-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .select-row label { font-size: 13px; }
-  select { background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; }
-  .agent-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .chip { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--bg3); color: var(--muted); }
-  .chip.ok { border-color: #15532e; color: var(--green); background: #0a2a1a; }
-  .chip.busy { border-color: #713f12; color: var(--yellow); background: #1a1000; }
-  .save-btn { width: 100%; padding: 13px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 12px; letter-spacing: 0.5px; }
-  .save-btn:active { opacity: .8; }
+/* ─── STATS STRIP ─── */
+.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px; }
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  opacity: 0;
+  transition: opacity .2s;
+}
+.stat-card:active { transform: scale(0.96); }
+.stat-card:active::before { opacity: 1; }
+.stat-val { font-size: 18px; font-weight: 800; color: var(--accent); line-height: 1; }
+.stat-val.green { color: var(--green); }
+.stat-val.blue { color: var(--blue); }
+.stat-lbl { font-size: 9px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
 
-  /* Divider */
-  .divider-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 4px 0 10px; }
+/* ─── SECTION LABEL ─── */
+.section-label {
+  font-size: 10px; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin: 2px 0 10px;
+  display: flex; align-items: center; gap: 7px;
+}
+.section-label::after { content:''; flex:1; height:1px; background: var(--border); }
 
-  /* Toast */
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--bg3); color: var(--text); padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: transform .3s; z-index: 999; border: 1px solid var(--accent); }
-  .toast.show { transform: translateX(-50%) translateY(0); }
+/* ─── ARTICLE CARD ─── */
+.article-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 10px;
+  transition: all .22s;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp .35s ease both;
+}
+.article-card:nth-child(2) { animation-delay: .05s; }
+.article-card:nth-child(3) { animation-delay: .10s; }
+.article-card:nth-child(4) { animation-delay: .15s; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.article-card:active { transform: scale(0.985); }
+.article-card.published {
+  border-color: rgba(34,197,94,0.3);
+  background: rgba(34,197,94,0.04);
+}
+.article-card.rejected { opacity: 0.45; }
+
+.card-stripe {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 12px 0 0 12px;
+  background: var(--accent);
+}
+.card-stripe.green { background: var(--green); }
+.card-stripe.red { background: var(--red); }
+.card-stripe.blue { background: var(--blue); }
+
+.article-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; padding-left: 8px; }
+.article-title { font-size: 13px; font-weight: 700; line-height: 1.4; flex: 1; }
+.score-badge {
+  background: rgba(249,115,22,0.15);
+  color: var(--accent);
+  font-size: 12px; font-weight: 800;
+  padding: 3px 8px; border-radius: 20px;
+  white-space: nowrap; flex-shrink: 0;
+  border: 1px solid rgba(249,115,22,0.3);
+  min-width: 36px; text-align: center;
+}
+.score-badge.green { background: rgba(34,197,94,0.15); color: var(--green); border-color: rgba(34,197,94,0.3); }
+.score-badge.blue { background: rgba(59,130,246,0.15); color: var(--blue); border-color: rgba(59,130,246,0.3); }
+
+.article-preview {
+  font-size: 11.5px; color: var(--text2); line-height: 1.5;
+  padding-left: 8px; margin-bottom: 8px;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height .35s ease, opacity .3s;
+  opacity: 0;
+}
+.article-preview.open { max-height: 120px; opacity: 1; }
+
+.article-meta { font-size: 11px; color: var(--muted); padding-left: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.meta-tag {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 10px; color: var(--muted);
+}
+.meta-tag.warn { border-color: rgba(234,179,8,0.3); color: var(--yellow); background: rgba(234,179,8,0.08); }
+
+.article-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-left: 8px; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 11.5px; font-weight: 700;
+  border: none; cursor: pointer;
+  transition: all .15s;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background .15s;
+}
+.btn:active::after { background: rgba(255,255,255,0.1); }
+.btn:active { transform: scale(0.95); }
+
+.btn-pub {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(249,115,22,0.3);
+}
+.btn-pub:active { box-shadow: 0 1px 5px rgba(249,115,22,0.2); }
+.btn-sched {
+  background: rgba(59,130,246,0.15);
+  color: var(--blue);
+  border: 1px solid rgba(59,130,246,0.3);
+}
+.btn-edit {
+  background: var(--bg3);
+  color: var(--text2);
+  border: 1px solid var(--border2);
+}
+.btn-rej {
+  background: rgba(239,68,68,0.1);
+  color: var(--red);
+  border: 1px solid rgba(239,68,68,0.2);
+}
+.btn-preview {
+  background: rgba(168,85,247,0.12);
+  color: var(--purple);
+  border: 1px solid rgba(168,85,247,0.25);
+}
+.btn-green {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(34,197,94,0.25);
+}
+.btn-sm { padding: 5px 10px; font-size: 10.5px; }
+
+/* ─── SCHEDULE TIME ─── */
+.sched-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px; background: var(--bg3);
+  border: 1px solid var(--border2); border-radius: 8px;
+  margin: 8px 8px 0;
+  animation: fadeIn .2s;
+}
+.sched-row.hidden { display: none; }
+.sched-label { font-size: 11px; color: var(--muted); flex: 1; }
+.time-input {
+  background: var(--bg4); color: var(--text);
+  border: 1px solid var(--border2); border-radius: 6px;
+  padding: 4px 8px; font-size: 12px; font-weight: 700;
+  width: 80px; text-align: center;
+}
+.time-input:focus { outline: none; border-color: var(--accent); }
+.btn-confirm-sched {
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 6px;
+  padding: 5px 12px; font-size: 11px; font-weight: 700;
+  cursor: pointer;
+}
+
+/* ─── VIDEO SECTION ─── */
+.ready-section {
+  background: linear-gradient(135deg, rgba(249,115,22,0.07), rgba(249,115,22,0.03));
+  border: 1px solid rgba(249,115,22,0.25);
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.ready-section::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, rgba(249,115,22,0.15), transparent 70%);
+}
+.ready-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ready-title { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+.ready-count {
+  background: var(--accent); color: #fff;
+  font-size: 11px; font-weight: 800;
+  padding: 2px 9px; border-radius: 20px;
+  box-shadow: 0 0 8px rgba(249,115,22,0.4);
+}
+.ready-list { display: flex; flex-direction: column; gap: 8px; }
+.ready-item {
+  background: rgba(10,13,19,0.7);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 10px;
+  transition: all .2s;
+  animation: slideUp .3s ease both;
+}
+.ready-item:nth-child(2) { animation-delay: .07s; }
+.ready-item:nth-child(3) { animation-delay: .14s; }
+.ready-item:active { transform: scale(0.985); }
+
+.ready-thumb {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+  border: 1px solid var(--border2);
+  position: relative; overflow: hidden;
+}
+.thumb-play {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .2s;
+  font-size: 16px;
+}
+.ready-thumb:hover .thumb-play { opacity: 1; }
+
+.ready-info { flex: 1; min-width: 0; }
+.ready-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ready-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.quality-pill {
+  display: inline-block;
+  background: rgba(59,130,246,0.15);
+  color: var(--blue); border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 20px; padding: 1px 7px;
+  font-size: 9px; font-weight: 700;
+  margin-left: 4px;
+}
+
+.ready-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.btn-upload {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff; padding: 7px 13px;
+  border-radius: 8px; font-size: 11px; font-weight: 800;
+  border: none; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(249,115,22,0.3);
+  transition: all .15s;
+  white-space: nowrap;
+}
+.btn-upload:active { transform: scale(0.93); }
+
+/* ─── VIDEO CARD ─── */
+.video-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all .22s;
+  animation: slideUp .35s ease both;
+}
+.video-card:nth-child(2) { animation-delay: .07s; }
+.video-card:nth-child(3) { animation-delay: .14s; }
+.video-card:active { transform: scale(0.985); }
+
+/* FAKE VIDEO THUMBNAIL */
+.video-thumb-wrap { position: relative; height: 150px; overflow: hidden; }
+.video-bg {
+  width: 100%; height: 100%;
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px;
+}
+.video-bg-1 { background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 50%, #0d2244 100%); }
+.video-bg-2 { background: linear-gradient(135deg, #0a1a0a 0%, #0d4d1a 50%, #061a0a 100%); }
+.video-bg-3 { background: linear-gradient(135deg, #1a0a28 0%, #3d1a6e 50%, #150a44 100%); }
+.video-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,13,19,0.9) 0%, transparent 60%);
+}
+.play-btn-big {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 46px; height: 46px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  backdrop-filter: blur(4px);
+  transition: all .2s;
+  cursor: pointer;
+}
+.play-btn-big:active { transform: translate(-50%,-50%) scale(0.9); background: rgba(249,115,22,0.3); }
+
+.video-dur {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,0.75);
+  color: #fff; font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+.video-platform {
+  position: absolute; top: 8px; left: 8px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px; padding: 3px 9px;
+  font-size: 10px; color: #fff; font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.video-body { padding: 11px 12px; }
+.video-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.video-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+
+.quality-row { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+.quality-label { font-size: 11px; color: var(--muted); }
+.q-pills { display: flex; gap: 5px; }
+.q-pill {
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+  border: 1px solid var(--border2); background: var(--bg3);
+  color: var(--muted); cursor: pointer; transition: all .15s;
+}
+.q-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(249,115,22,0.1); }
+.q-pill:active { transform: scale(0.93); }
+
+.video-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ─── CLIP CARD ─── */
+.clip-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex; gap: 11px;
+  animation: slideUp .35s ease both;
+}
+.clip-logo {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.clip-logo.kick { background: rgba(83,186,2,0.15); border: 1px solid rgba(83,186,2,0.3); }
+.clip-logo.twitch { background: rgba(145,70,255,0.15); border: 1px solid rgba(145,70,255,0.3); }
+.clip-info { flex: 1; min-width: 0; }
+.clip-title { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clip-meta { font-size: 10.5px; color: var(--muted); margin-bottom: 8px; }
+.clip-actions { display: flex; gap: 5px; }
+
+/* ─── PULT TAB ─── */
+.pult-section { margin-bottom: 18px; }
+.pult-section-title {
+  font-size: 10px; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 7px;
+}
+.pult-section-title::after { content:''; flex:1; height:1px; background: var(--border); }
+
+.mode-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+.mode-btn {
+  padding: 12px 6px;
+  border-radius: 10px;
+  font-size: 11px; font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .2s;
+  line-height: 1.4;
+}
+.mode-btn:active { transform: scale(0.95); }
+.mode-btn.active {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(249,115,22,0.12);
+  box-shadow: 0 0 12px rgba(249,115,22,0.15);
+}
+.mode-emoji { font-size: 18px; display: block; margin-bottom: 3px; }
+
+/* KPI ROW */
+.kpi-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; margin-bottom: 14px; }
+.kpi-card {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 11px;
+}
+.kpi-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+.kpi-change { font-size: 10px; font-weight: 700; }
+.kpi-change.up { color: var(--green); }
+.kpi-change.down { color: var(--red); }
+.kpi-val { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 4px; }
+.kpi-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+/* PROGRESS BAR */
+.prog-row { margin-bottom: 10px; }
+.prog-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
+.prog-label span { color: var(--text); font-weight: 700; }
+.prog-track {
+  height: 5px; background: var(--bg3);
+  border-radius: 10px; overflow: hidden;
+}
+.prog-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 10px; transition: width .6s cubic-bezier(.23,1,.32,1);
+  box-shadow: 0 0 8px rgba(249,115,22,0.4);
+}
+.prog-fill.green { background: linear-gradient(90deg, var(--green), #4ade80); box-shadow: 0 0 8px var(--green-glow); }
+.prog-fill.blue { background: linear-gradient(90deg, var(--blue), #60a5fa); }
+
+/* TOGGLE ROW */
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 0; border-bottom: 1px solid var(--border);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-left { display: flex; align-items: center; gap: 10px; }
+.toggle-icon { font-size: 18px; }
+.toggle-label { font-size: 13px; font-weight: 500; }
+.toggle-desc { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+
+.toggle {
+  width: 42px; height: 24px;
+  background: var(--bg3); border-radius: 12px;
+  border: 1px solid var(--border2);
+  position: relative; cursor: pointer;
+  transition: all .25s;
+  flex-shrink: 0;
+}
+.toggle.on { background: var(--accent); border-color: var(--accent-dark); box-shadow: 0 0 10px rgba(249,115,22,0.3); }
+.toggle::after {
+  content:''; position:absolute;
+  top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  background: #fff; border-radius: 50%;
+  transition: left .25s cubic-bezier(.23,1,.32,1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.toggle.on::after { left: 20px; }
+
+/* SELECT */
+.select-card {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 11px 13px;
+  margin-bottom: 7px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.select-label { font-size: 12.5px; }
+.select-label small { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+select {
+  background: var(--bg4); color: var(--text);
+  border: 1px solid var(--border2); border-radius: 8px;
+  padding: 6px 10px; font-size: 12px;
+  appearance: none; -webkit-appearance: none;
+}
+select:focus { outline: none; border-color: var(--accent); }
+
+/* SLIDER */
+.slider-row { margin-bottom: 10px; }
+.slider-row .sl-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 7px; }
+.slider-row .sl-label span { color: var(--text); font-weight: 700; }
+input[type=range] { width: 100%; -webkit-appearance: none; height: 4px; border-radius: 10px; background: var(--bg4); accent-color: var(--accent); cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.4); cursor: pointer; }
+
+/* AGENTS */
+.agent-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; }
+.agent-card {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 10px 11px;
+  display: flex; align-items: center; gap: 8px;
+  transition: all .2s;
+  cursor: pointer;
+}
+.agent-card:active { transform: scale(0.96); }
+.agent-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.agent-dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green-glow); }
+.agent-dot.busy { background: var(--yellow); animation: pulse-dot 1.5s infinite; }
+.agent-dot.off { background: var(--muted); }
+.agent-name { font-size: 12px; font-weight: 700; }
+.agent-status { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+/* SAVE BTN */
+.save-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff; border: none; border-radius: 12px;
+  font-size: 15px; font-weight: 800;
+  cursor: pointer; margin-top: 14px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 20px rgba(249,115,22,0.35);
+  transition: all .2s;
+  position: relative; overflow: hidden;
+}
+.save-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 3s infinite;
+}
+@keyframes shimmer { 0%,100%{left:-100%} 60%{left:160%} }
+.save-btn:active { transform: scale(0.97); }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(30,37,53,0.95);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  padding: 11px 22px;
+  border-radius: 24px;
+  font-size: 13px; font-weight: 700;
+  white-space: nowrap;
+  transition: transform .3s cubic-bezier(.23,1,.32,1), opacity .3s;
+  z-index: 999;
+  border: 1px solid var(--border2);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(4px);
+  z-index: 998;
+  display: none; align-items: flex-end; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-sheet {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 16px 32px;
+  width: 100%;
+  animation: sheetUp .3s cubic-bezier(.23,1,.32,1);
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+@keyframes sheetUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal-handle {
+  width: 36px; height: 4px;
+  background: var(--border2); border-radius: 2px;
+  margin: 0 auto 16px;
+}
+.modal-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+.modal-body { font-size: 13px; line-height: 1.6; color: var(--text2); }
+.modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+.modal-close { position: absolute; top: 16px; right: 16px; font-size: 20px; cursor: pointer; color: var(--muted); background: none; border: none; }
+
+/* ─── SCHEDULE PREVIEW ─── */
+.sched-preview {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 12px; margin-bottom: 14px;
+}
+.sched-preview-title {
+  font-size: 11px; font-weight: 700; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px;
+}
+.sched-slot {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.sched-slot:last-child { border-bottom: none; }
+.sched-time { font-size: 13px; font-weight: 800; color: var(--accent); min-width: 42px; }
+.sched-type-icon { font-size: 16px; }
+.sched-info { flex: 1; min-width: 0; }
+.sched-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sched-status {
+  display: inline-block;
+  font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 20px;
+  margin-top: 2px;
+}
+.sched-status.ready { background: rgba(34,197,94,0.15); color: var(--green); }
+.sched-status.pending { background: rgba(234,179,8,0.12); color: var(--yellow); }
+.sched-status.sched { background: rgba(59,130,246,0.12); color: var(--blue); }
 </style>
 </head>
 <body>
 
 <div class="header">
   <div class="header-top">
-    <div class="logo">⚡ AGENCY PULT</div>
-    <div class="status-dot" id="dot"></div>
+    <div class="logo-wrap">
+      <div class="logo-icon">⚡</div>
+      <div class="logo">AGENCY <span>PULT</span></div>
+    </div>
+    <div class="header-right">
+      <div class="live-badge">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="status-text">LIVE</span>
+      </div>
+    </div>
   </div>
+  <div class="channel-info">
+    <span>📢</span>
+    <span>@guar00 · Super Business & IT</span>
+  </div>
+  <div style="height:8px"></div>
   <div class="tabs">
-    <div class="tab active" onclick="switchTab('articles',this)">📰 Статті</div>
-    <div class="tab" onclick="switchTab('video',this)">🎬 Відео</div>
-    <div class="tab" onclick="switchTab('pult',this)">🎛 Пульт</div>
+    <div class="tab active" data-pane="articles" onclick="switchTab('articles',this)">📰 Статті</div>
+    <div class="tab" data-pane="video" onclick="switchTab('video',this)">🎬 Відео</div>
+    <div class="tab" data-pane="schedule" onclick="switchTab('schedule',this)">📅 План</div>
+    <div class="tab" data-pane="pult" onclick="switchTab('pult',this)">🎛 Пульт</div>
   </div>
 </div>
 
 <div class="content">
 
-  <!-- TAB 1: Статті -->
-  <div class="pane active" id="pane-articles">
-    <div class="stats-strip">
-      <div class="stat-card"><div class="stat-val" id="s-posts">0</div><div class="stat-lbl">постів</div></div>
-      <div class="stat-card"><div class="stat-val" id="s-score">—</div><div class="stat-lbl">avg score</div></div>
-      <div class="stat-card"><div class="stat-val" id="s-quota">50</div><div class="stat-lbl">ліміт</div></div>
-    </div>
-    <div id="articles-list"></div>
+<!-- ═══════════ TAB 1: СТАТТІ ═══════════ -->
+<div class="pane active" id="pane-articles">
+  <div class="stats-strip">
+    <div class="stat-card"><div class="stat-val" id="s-posts">3</div><div class="stat-lbl">черга</div></div>
+    <div class="stat-card"><div class="stat-val green" id="s-score">85</div><div class="stat-lbl">avg score</div></div>
+    <div class="stat-card"><div class="stat-val blue" id="s-pub">7</div><div class="stat-lbl">сьогодні</div></div>
+    <div class="stat-card"><div class="stat-val" id="s-quota">50</div><div class="stat-lbl">ліміт/день</div></div>
   </div>
 
-  <!-- TAB 2: Відео -->
-  <div class="pane" id="pane-video">
+  <div class="section-label">📋 Черга до публікації</div>
+  <div id="articles-list"></div>
+</div>
 
-    <!-- ГОТОВІ ДО ЗАВАНТАЖЕННЯ — завжди видимі, 3 шт -->
-    <div class="ready-section">
-      <div class="ready-header">
-        <div class="ready-title">🚀 Готові до завантаження</div>
-        <div class="ready-count" id="ready-count">3</div>
-      </div>
-      <div class="ready-list" id="ready-list"></div>
+<!-- ═══════════ TAB 2: ВІДЕО ═══════════ -->
+<div class="pane" id="pane-video">
+
+  <div class="ready-section">
+    <div class="ready-header">
+      <div class="ready-title">🚀 Готові до завантаження</div>
+      <div class="ready-count" id="ready-count">3</div>
     </div>
-
-    <!-- Всі відео -->
-    <div class="divider-label">📹 Всі відео</div>
-    <div id="video-list"></div>
-
-    <!-- Кліпи -->
-    <div class="divider-label" style="margin-top:4px">🎮 Кліпи (стрімери)</div>
-    <div id="clips-list"></div>
+    <div class="ready-list" id="ready-list"></div>
   </div>
 
-  <!-- TAB 3: Пульт -->
-  <div class="pane" id="pane-pult">
-    <div class="section">
-      <div class="section-title">Режим роботи</div>
-      <div class="mode-row">
-        <div class="mode-btn active" id="mode-auto" onclick="setMode('auto')">🤖 Авто</div>
-        <div class="mode-btn" id="mode-human" onclick="setMode('human')">🧑 Людина</div>
-        <div class="mode-btn" id="mode-pause" onclick="setMode('pause')">⏸ Пауза</div>
+  <div class="section-label">🎬 Відеотека</div>
+  <div id="video-list"></div>
+
+  <div class="section-label">🎮 Кліпи</div>
+  <div id="clips-list"></div>
+
+</div>
+
+<!-- ═══════════ TAB 3: ПЛАН ═══════════ -->
+<div class="pane" id="pane-schedule">
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Пости сьогодні</div>
+        <div class="kpi-change up">↑ 2 від вчора</div>
+      </div>
+      <div class="kpi-val">3<span style="font-size:14px;color:var(--muted);">/3</span></div>
+      <div class="kpi-sub">план виконано ✅</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Підписники</div>
+        <div class="kpi-change up">↑ +12</div>
+      </div>
+      <div class="kpi-val">1.4K</div>
+      <div class="kpi-sub">за тиждень: +47</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Охоплення</div>
+        <div class="kpi-change up">↑ +34%</div>
+      </div>
+      <div class="kpi-val">2.8K</div>
+      <div class="kpi-sub">в середньому / пост</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-label">Відео сьогодні</div>
+        <div class="kpi-change">1/1</div>
+      </div>
+      <div class="kpi-val">1</div>
+      <div class="kpi-sub">план виконано ✅</div>
+    </div>
+  </div>
+
+  <div class="pult-section-title">📅 Розклад на сьогодні</div>
+
+  <div class="sched-preview">
+    <div class="sched-preview-title">📌 3 грудня 2026</div>
+    <div class="sched-slot">
+      <div class="sched-time">10:00</div>
+      <div class="sched-type-icon">📄</div>
+      <div class="sched-info">
+        <div class="sched-name">ЄС 20-й пакет санкцій: банки, крипта, флот</div>
+        <span class="sched-status sched">🕐 Заплановано</span>
       </div>
     </div>
-
-    <div class="section">
-      <div class="section-title">Голос та музика</div>
-      <div class="select-row">
-        <label>Голос</label>
-        <select id="voice-select">
-          <option value="ostap">🎙 Остап (uk-UA)</option>
-          <option value="polina">🎙 Поліна (uk-UA)</option>
-          <option value="auto">🤖 Авто</option>
-        </select>
-      </div>
-      <div class="toggle-row">
-        <span class="toggle-label">🎵 Музика</span>
-        <div class="toggle on" id="toggle-music" onclick="toggleItem('music')"></div>
-      </div>
-      <div class="slider-row">
-        <label>BPM <span id="bpm-val">120</span></label>
-        <input type="range" id="bpm" min="80" max="180" value="120" oninput="document.getElementById('bpm-val').textContent=this.value">
+    <div class="sched-slot">
+      <div class="sched-time">15:00</div>
+      <div class="sched-type-icon">📄</div>
+      <div class="sched-info">
+        <div class="sched-name">ШІ у 2026: 93% компаній, 1 з 50 — результат</div>
+        <span class="sched-status sched">🕐 Заплановано</span>
       </div>
     </div>
-
-    <div class="section">
-      <div class="section-title">Відео</div>
-      <div class="slider-row">
-        <label>Мін. якість <span id="quality-val">720</span>p</label>
-        <input type="range" id="quality-floor" min="480" max="1080" step="300" value="720" oninput="document.getElementById('quality-val').textContent=this.value">
-      </div>
-      <div class="toggle-row">
-        <span class="toggle-label">🇺🇸 American mode</span>
-        <div class="toggle" id="toggle-usa" onclick="toggleItem('usa')"></div>
-      </div>
-      <div class="toggle-row">
-        <span class="toggle-label">⚡ Strobe effect</span>
-        <div class="toggle" id="toggle-strobe" onclick="toggleItem('strobe')"></div>
+    <div class="sched-slot">
+      <div class="sched-time">19:30</div>
+      <div class="sched-type-icon">🎬</div>
+      <div class="sched-info">
+        <div class="sched-name">ЄС санкції — відеоверсія 60 сек</div>
+        <span class="sched-status ready">✅ Готово</span>
       </div>
     </div>
+  </div>
 
-    <div class="section">
-      <div class="section-title">Агенти</div>
-      <div class="agent-chips">
-        <div class="chip ok">✅ Writer</div>
-        <div class="chip ok">✅ Editor</div>
-        <div class="chip ok">✅ Checker</div>
-        <div class="chip busy">⏳ Chief</div>
-        <div class="chip ok">✅ Feeder</div>
+  <div class="pult-section-title">📊 Прогрес</div>
+
+  <div class="prog-row">
+    <div class="prog-label">Статті за тиждень <span>2/14</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:14%"></div></div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label">Відео за тиждень <span>1/7</span></div>
+    <div class="prog-track"><div class="prog-fill green" style="width:14%"></div></div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label">Охоплення (ціль 5K) <span>2.8K</span></div>
+    <div class="prog-track"><div class="prog-fill blue" style="width:56%"></div></div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label">Підписники (ціль 2K) <span>1.4K</span></div>
+    <div class="prog-track"><div class="prog-fill green" style="width:70%"></div></div>
+  </div>
+
+  <div class="pult-section-title" style="margin-top:16px">📆 Завтра</div>
+  <div class="sched-preview">
+    <div class="sched-preview-title">📌 4 грудня 2026</div>
+    <div class="sched-slot">
+      <div class="sched-time">10:00</div>
+      <div class="sched-type-icon">📄</div>
+      <div class="sched-info">
+        <div class="sched-name">Нова стаття (генерується...)</div>
+        <span class="sched-status pending">⏳ Генерація</span>
       </div>
     </div>
-
-    <button class="save-btn" onclick="saveSettings()">💾 Зберегти налаштування</button>
+    <div class="sched-slot">
+      <div class="sched-time">15:00</div>
+      <div class="sched-type-icon">📄</div>
+      <div class="sched-info">
+        <div class="sched-name">Нова стаття (генерується...)</div>
+        <span class="sched-status pending">⏳ Генерація</span>
+      </div>
+    </div>
+    <div class="sched-slot">
+      <div class="sched-time">19:30</div>
+      <div class="sched-type-icon">🎬</div>
+      <div class="sched-info">
+        <div class="sched-name">Відео (тема в роботі)</div>
+        <span class="sched-status pending">⏳ Підбір</span>
+      </div>
+    </div>
   </div>
 
 </div>
 
+<!-- ═══════════ TAB 4: ПУЛЬТ ═══════════ -->
+<div class="pane" id="pane-pult">
+
+  <div class="pult-section">
+    <div class="pult-section-title">⚙️ Режим роботи</div>
+    <div class="mode-grid">
+      <div class="mode-btn active" id="mode-auto" onclick="setMode('auto')">
+        <span class="mode-emoji">🤖</span>Авто
+      </div>
+      <div class="mode-btn" id="mode-human" onclick="setMode('human')">
+        <span class="mode-emoji">🧑</span>Людина
+      </div>
+      <div class="mode-btn" id="mode-pause" onclick="setMode('pause')">
+        <span class="mode-emoji">⏸</span>Пауза
+      </div>
+    </div>
+  </div>
+
+  <div class="pult-section">
+    <div class="pult-section-title">🎙️ Голос та аудіо</div>
+    <div class="select-card">
+      <div class="select-label">
+        Голос
+        <small>Для озвучення відео</small>
+      </div>
+      <select id="voice-select">
+        <option value="ostap">🎙 Остап (uk)</option>
+        <option value="polina">🎙 Поліна (uk)</option>
+        <option value="alex">🎙 Алекс (ru)</option>
+        <option value="auto">🤖 Авто</option>
+      </select>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-left">
+        <div class="toggle-icon">🎵</div>
+        <div>
+          <div class="toggle-label">Фонова музика</div>
+          <div class="toggle-desc">Підкладка під текст</div>
+        </div>
+      </div>
+      <div class="toggle on" id="toggle-music" onclick="toggleItem('music')"></div>
+    </div>
+    <div class="slider-row">
+      <div class="sl-label">Гучність музики <span id="music-vol-val">35</span>%</div>
+      <input type="range" id="music-vol" min="10" max="80" value="35" oninput="document.getElementById('music-vol-val').textContent=this.value">
+    </div>
+    <div class="slider-row">
+      <div class="sl-label">BPM <span id="bpm-val">120</span></div>
+      <input type="range" id="bpm" min="80" max="180" value="120" oninput="document.getElementById('bpm-val').textContent=this.value">
+    </div>
+  </div>
+
+  <div class="pult-section">
+    <div class="pult-section-title">🎬 Відео налаштування</div>
+    <div class="select-card">
+      <div class="select-label">
+        Формат
+        <small>Розмір відео</small>
+      </div>
+      <select id="fmt-select">
+        <option value="vertical">📱 Вертикальний 9:16</option>
+        <option value="square">⬜ Квадрат 1:1</option>
+        <option value="wide">📺 Широкий 16:9</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <div class="sl-label">Мін. якість <span id="quality-val">720</span>p</div>
+      <input type="range" id="quality-floor" min="480" max="1080" step="300" value="720" oninput="document.getElementById('quality-val').textContent=this.value">
+    </div>
+    <div class="slider-row">
+      <div class="sl-label">Макс. тривалість <span id="dur-val">60</span>с</div>
+      <input type="range" id="dur" min="15" max="180" step="15" value="60" oninput="document.getElementById('dur-val').textContent=this.value">
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-left">
+        <div class="toggle-icon">🇺🇸</div>
+        <div>
+          <div class="toggle-label">American mode</div>
+          <div class="toggle-desc">Адаптація для США</div>
+        </div>
+      </div>
+      <div class="toggle" id="toggle-usa" onclick="toggleItem('usa')"></div>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-left">
+        <div class="toggle-icon">🔡</div>
+        <div>
+          <div class="toggle-label">Автосубтитри</div>
+          <div class="toggle-desc">Whisper AI</div>
+        </div>
+      </div>
+      <div class="toggle on" id="toggle-subs" onclick="toggleItem('subs')"></div>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-left">
+        <div class="toggle-icon">🖼</div>
+        <div>
+          <div class="toggle-label">Автообкладинка</div>
+          <div class="toggle-desc">AI генерація</div>
+        </div>
+      </div>
+      <div class="toggle on" id="toggle-thumb" onclick="toggleItem('thumb')"></div>
+    </div>
+  </div>
+
+  <div class="pult-section">
+    <div class="pult-section-title">🗞️ Контент</div>
+    <div class="select-card">
+      <div class="select-label">
+        Мова статей
+        <small>Основна мова публікацій</small>
+      </div>
+      <select id="lang-select">
+        <option value="uk">🇺🇦 Українська</option>
+        <option value="ru">🇷🇺 Російська</option>
+        <option value="en">🇬🇧 Англійська</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <div class="sl-label">Постів на день <span id="posts-val">3</span></div>
+      <input type="range" id="posts-day" min="1" max="10" value="3" oninput="document.getElementById('posts-val').textContent=this.value">
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-left">
+        <div class="toggle-icon">📢</div>
+        <div>
+          <div class="toggle-label">Хештеги</div>
+          <div class="toggle-desc">Автодобавка хештегів</div>
+        </div>
+      </div>
+      <div class="toggle on" id="toggle-tags" onclick="toggleItem('tags')"></div>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-left">
+        <div class="toggle-icon">🤖</div>
+        <div>
+          <div class="toggle-label">Анонси в коментарях</div>
+          <div class="toggle-desc">Бот у першому коменті</div>
+        </div>
+      </div>
+      <div class="toggle" id="toggle-comments" onclick="toggleItem('comments')"></div>
+    </div>
+  </div>
+
+  <div class="pult-section">
+    <div class="pult-section-title">🤖 Агенти</div>
+    <div class="agent-grid" id="agent-grid"></div>
+  </div>
+
+  <button class="save-btn" onclick="saveSettings()">💾 Зберегти налаштування</button>
+
+</div>
+
+</div><!-- /content -->
+
+<!-- TOAST -->
 <div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-title">...</div>
+    <div class="modal-body" id="modal-body">...</div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
 
 <script>
 const tg = window.Telegram?.WebApp;
-if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#0f1117'); }
+if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#0a0d13'); }
 
-// --- Mock data ---
+// ─── DATA ───
 const mockArticles = [
-  { id: 1, title: 'ЄС схвалив новий пакет санкцій проти Росії', source: 'Reuters', score: 92, flags: [] },
-  { id: 2, title: 'МВФ переглянув прогноз ВВП України на 2027 рік', source: 'AP News', score: 78, flags: ['unconfirmed'] },
-  { id: 3, title: 'SpaceX запустила нову серію супутників Starlink', source: 'TechCrunch', score: 85, flags: [] },
-];
-const mockVideos = [
-  { id: 1, title: 'ЄС санкції — відеоверсія', duration: '0:45', quality: '1080p', thumb: '📺' },
-  { id: 2, title: 'МВФ прогноз — аналітика', duration: '1:12', quality: '720p', thumb: '📊' },
-  { id: 3, title: 'SpaceX Starlink — відео', duration: '0:58', quality: '1080p', thumb: '🚀' },
-];
-const mockClips = [
-  { id: 1, title: 'stray228 — неймовірний 1v5', channel: 'stray228', views: '245K', platform: 'kick' },
-  { id: 2, title: 'buster — ваншот через стіну', channel: 'buster', views: '89K', platform: 'twitch' },
+  {
+    id: 1,
+    title: '🇪🇺 ЄС вдарив по Росії 20-м пакетом санкцій: банки, крипта, тіньовий флот',
+    source: 'Reuters · Forbes UA',
+    score: 92,
+    time: '10:00',
+    flags: [],
+    preview: 'Рада ЄС затвердила наймасштабніший за 2 роки санкційний пакет — 120 нових осіб та організацій. Санкції проти 20 регіональних банків РФ, цифрового рубля, заборона обслуговування LNG-танкерів.',
+    color: 'green',
+    status: 'queue'
+  },
+  {
+    id: 2,
+    title: '🤖 ШІ у 2026: 93% компаній впровадили — але лише 1 з 50 дає результат',
+    source: 'AI Focus 2026 · Top Lead',
+    score: 85,
+    time: '15:00',
+    flags: [],
+    preview: 'Дослідження 200+ бізнесів України. Компанії звільняють людей "на випередження". Новий ризик — дипфейк-кандидати на співбесідах.',
+    color: '',
+    status: 'queue'
+  },
+  {
+    id: 3,
+    title: '📉 МВФ: Україна — мінус 0.5% ВВП у 2026, мінус 1% у 2027',
+    source: 'IMF · AP News',
+    score: 78,
+    time: 'запас',
+    flags: ['перевір дату'],
+    preview: 'МВФ переглянув прогноз вниз. Раніше очікувалось +1% у 2026. Причина — затяжна війна та удари по енергоінфраструктурі.',
+    color: 'blue',
+    status: 'queue'
+  }
 ];
 
-// Готові до завантаження — завжди 3 шт
 const mockReady = [
-  { id: 1, title: 'ЄС санкції — відеоверсія', duration: '0:45', quality: '1080p', thumb: '📺', platform: 'TG' },
-  { id: 2, title: 'МВФ прогноз — аналітика', duration: '1:12', quality: '720p', thumb: '📊', platform: 'TG' },
-  { id: 3, title: 'SpaceX Starlink — відео', duration: '0:58', quality: '1080p', thumb: '🚀', platform: 'TG' },
+  { id:1, title:'ЄС санкції — відеоверсія', duration:'0:48', quality:'1080p', thumb:'📺', platform:'TG', views:'—' },
+  { id:2, title:'МВФ прогноз — аналітика', duration:'1:12', quality:'720p', thumb:'📊', platform:'TG', views:'—' },
+  { id:3, title:'SpaceX Starlink — відео', duration:'0:58', quality:'1080p', thumb:'🚀', platform:'TG', views:'—' },
 ];
 
-// --- Tabs ---
+const mockVideos = [
+  { id:1, title:'ЄС санкції — відеоверсія', duration:'0:48', quality:1080, thumb:'📺', bg:'video-bg-1', platform:'Telegram', views:'—', status:'ready' },
+  { id:2, title:'МВФ прогноз — аналітика', duration:'1:12', quality:720, thumb:'📊', bg:'video-bg-2', platform:'Telegram', views:'—', status:'processing' },
+  { id:3, title:'SpaceX Starlink — відео', duration:'0:58', quality:1080, thumb:'🚀', bg:'video-bg-3', platform:'TikTok', views:'—', status:'ready' },
+];
+
+const mockClips = [
+  { id:1, title:'stray228 — неймовірний 1v5 у CS2', channel:'stray228', views:'245K', platform:'kick', emoji:'🟢' },
+  { id:2, title:'buster — ваншот через стіну', channel:'buster', views:'89K', platform:'twitch', emoji:'🟣' },
+];
+
+const agents = [
+  { name:'Writer', status:'ok', desc:'Пише статті' },
+  { name:'Editor', status:'ok', desc:'Редагує текст' },
+  { name:'Checker', status:'ok', desc:'Перевіряє факти' },
+  { name:'Chief', status:'busy', desc:'Аналізує черга...' },
+  { name:'Feeder', status:'ok', desc:'Збирає новини' },
+  { name:'VideoBot', status:'off', desc:'Вимкнено' },
+];
+
+const toggles = { music:true, usa:false, subs:true, thumb:true, tags:true, comments:false };
+const videoQuality = {};
+const usaState = {};
+let currentMode = 'auto';
+let currentArticleId = null;
+let schedRows = {};
+
+// ─── TABS ───
 function switchTab(name, el) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('pane-' + name).classList.add('active');
+  document.getElementById('pane-'+name).classList.add('active');
   el.classList.add('active');
 }
 
-// --- Render ready to upload ---
+// ─── RENDER ARTICLES ───
+function renderArticles() {
+  const list = document.getElementById('articles-list');
+  document.getElementById('s-posts').textContent = mockArticles.filter(a=>a.status==='queue').length;
+  const avg = Math.round(mockArticles.reduce((a,b)=>a+b.score,0)/mockArticles.length);
+  document.getElementById('s-score').textContent = avg;
+
+  list.innerHTML = mockArticles.map(a => {
+    const stripe = a.score >= 88 ? 'green' : a.score >= 75 ? '' : 'blue';
+    const badgeCls = a.score >= 88 ? 'green' : a.score >= 75 ? '' : 'blue';
+    const flags = a.flags.map(f => `<span class="meta-tag warn">⚠️ ${f}</span>`).join('');
+    const statusCls = a.status === 'published' ? ' published' : a.status === 'rejected' ? ' rejected' : '';
+    const schedId = `sched-${a.id}`;
+    return `
+    <div class="article-card${statusCls}" id="ac-${a.id}">
+      <div class="card-stripe ${stripe}"></div>
+      <div class="article-top">
+        <div class="article-title">${a.title}</div>
+        <div class="score-badge ${badgeCls}">${a.score}</div>
+      </div>
+      <div class="article-preview" id="prev-${a.id}">${a.preview}</div>
+      <div class="article-meta">
+        <span>${a.source}</span>
+        <span class="meta-tag">🕐 ${a.time}</span>
+        ${flags}
+      </div>
+      <div class="article-actions">
+        <button class="btn btn-pub" onclick="publishArticle(${a.id})">✅ Публікувати</button>
+        <button class="btn btn-sched" onclick="toggleSched(${a.id})">📅 Запланувати</button>
+        <button class="btn btn-preview" onclick="togglePreview(${a.id})">👁 Preview</button>
+        <button class="btn btn-edit" onclick="toast('✏️ Відкрий у боті')">✏️</button>
+        <button class="btn btn-rej" onclick="rejectArticle(${a.id})">❌</button>
+      </div>
+      <div class="sched-row hidden" id="${schedId}">
+        <span class="sched-label">📅 Час публікації:</span>
+        <input class="time-input" type="time" id="time-${a.id}" value="${a.time === 'запас' ? '12:00' : a.time}">
+        <button class="btn-confirm-sched" onclick="confirmSched(${a.id})">✓ OK</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function togglePreview(id) {
+  const el = document.getElementById('prev-'+id);
+  el.classList.toggle('open');
+}
+function toggleSched(id) {
+  const row = document.getElementById('sched-'+id);
+  row.classList.toggle('hidden');
+}
+function confirmSched(id) {
+  const timeVal = document.getElementById('time-'+id).value;
+  const a = mockArticles.find(x => x.id === id);
+  if (a) a.time = timeVal;
+  document.getElementById('sched-'+id).classList.add('hidden');
+  renderArticles();
+  toast(`📅 Заплановано на ${timeVal}`);
+  sendToBot({ action:'schedule_article', article_id:id, time:timeVal });
+}
+
+function publishArticle(id) {
+  const a = mockArticles.find(x => x.id === id);
+  if (!a) return;
+  a.status = 'published';
+  document.getElementById('s-pub').textContent = parseInt(document.getElementById('s-pub').textContent) + 1;
+  renderArticles();
+  sendToBot({ action:'publish_article', article_id:id });
+  toast('📤 Публікую в канал…');
+}
+function rejectArticle(id) {
+  const a = mockArticles.find(x => x.id === id);
+  if (!a) return;
+  openModal('❌ Відхилити статтю?',
+    `"${a.title.substring(0,50)}..."<br><br>Статтю буде виключено з черги.`,
+    [
+      { label:'❌ Відхилити', cls:'btn-rej', action:`doReject(${id})` },
+      { label:'Скасувати', cls:'btn-edit', action:'closeModal()' }
+    ]
+  );
+}
+window.doReject = function(id) {
+  const a = mockArticles.find(x=>x.id===id);
+  if (a) { a.status = 'rejected'; renderArticles(); }
+  sendToBot({ action:'reject_article', article_id:id });
+  toast('❌ Відхилено');
+  closeModal();
+};
+
+// ─── RENDER READY ───
 function renderReady() {
   const list = document.getElementById('ready-list');
   document.getElementById('ready-count').textContent = mockReady.length;
   list.innerHTML = mockReady.map(v => `
-    <div class="ready-item">
-      <div class="ready-thumb">${v.thumb}</div>
+    <div class="ready-item" id="ri-${v.id}">
+      <div class="ready-thumb">
+        ${v.thumb}
+        <div class="thumb-play">▶</div>
+      </div>
       <div class="ready-info">
         <div class="ready-name">${v.title}</div>
-        <div class="ready-meta">${v.duration} · ${v.quality} · ${v.platform}</div>
+        <div class="ready-meta">${v.duration} · <span class="quality-pill">${v.quality}</span> · ${v.platform}</div>
       </div>
       <div class="ready-actions">
         <button class="btn-upload" onclick="uploadVideo(${v.id})">⬆️ Upload</button>
@@ -293,171 +1255,241 @@ function renderReady() {
   `).join('');
 }
 
-// --- Render articles ---
-function renderArticles() {
-  const list = document.getElementById('articles-list');
-  document.getElementById('s-posts').textContent = mockArticles.length;
-  const avg = Math.round(mockArticles.reduce((a,b)=>a+b.score,0)/mockArticles.length);
-  document.getElementById('s-score').textContent = avg;
-  list.innerHTML = mockArticles.map(a => `
-    <div class="article-card">
-      <div class="article-header">
-        <div class="article-title">${a.title}</div>
-        <div class="score-badge ${a.score>=85?'green':''}">${a.score}</div>
-      </div>
-      <div class="article-meta">${a.source}${a.flags.length?' · ⚠️ '+a.flags.join(', '):''}</div>
-      <div class="article-actions">
-        <button class="btn btn-pub" onclick="publishArticle(${a.id})">✅ Публікувати</button>
-        <button class="btn btn-edit" onclick="toast('✏️ Відкрий у боті для редагування')">✏️ Редагувати</button>
-        <button class="btn btn-rej" onclick="rejectArticle(${a.id})">❌ Відхилити</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-// --- Render videos ---
+// ─── RENDER VIDEOS ───
 function renderVideos() {
   const list = document.getElementById('video-list');
-  list.innerHTML = mockVideos.map(v => `
-    <div class="video-card">
-      <div class="video-thumb">${v.thumb}</div>
-      <div class="video-title">${v.title}</div>
-      <div class="video-meta">${v.duration} · ${v.quality}</div>
-      <div class="quality-row">
-        <span class="quality-label">Якість:</span>
-        <div class="quality-picker" id="qp-${v.id}">
-          <button class="q-btn" onclick="setQuality(${v.id},480)">480p</button>
-          <button class="q-btn active" onclick="setQuality(${v.id},720)">720p</button>
-          <button class="q-btn" onclick="setQuality(${v.id},1080)">1080p</button>
+  list.innerHTML = mockVideos.map(v => {
+    videoQuality[v.id] = v.quality;
+    const qs = [480,720,1080];
+    const qpills = qs.map(q=>`<div class="q-pill${v.quality===q?' active':''}" onclick="setQuality(${v.id},${q})">${q}p</div>`).join('');
+    const statusColor = v.status === 'ready' ? 'var(--green)' : 'var(--yellow)';
+    const statusTxt = v.status === 'ready' ? '● Ready' : '⏳ Обробка';
+    return `
+    <div class="video-card" id="vc-${v.id}">
+      <div class="video-thumb-wrap">
+        <div class="video-bg ${v.bg}">${v.thumb}</div>
+        <div class="video-overlay"></div>
+        <div class="play-btn-big" onclick="toast('▶ Відтворення у боті…')">▶</div>
+        <div class="video-dur">${v.duration}</div>
+        <div class="video-platform">${v.platform}</div>
+      </div>
+      <div class="video-body">
+        <div class="video-title">${v.title}</div>
+        <div class="video-meta">
+          <span style="color:${statusColor};font-weight:700;font-size:10px">${statusTxt}</span>
+          · ${v.views} переглядів
         </div>
-        <button class="btn btn-edit" style="font-size:11px;padding:5px 10px" onclick="document.getElementById('qp-${v.id}').classList.toggle('open')">▾ ${v.quality}</button>
+        <div class="quality-row">
+          <span class="quality-label">Якість:</span>
+          <div class="q-pills">${qpills}</div>
+        </div>
+        <div class="video-actions">
+          <button class="btn btn-pub" onclick="toast('⬆️ Завантажую в канал…')">⬆️ В канал</button>
+          <button class="btn btn-edit" onclick="toast('📝 Опис надіслано')">📝 Опис</button>
+          <button class="btn btn-preview" onclick="toast('🖼 Генерую обкладинку…')">🖼 Cover</button>
+          <button class="btn btn-edit btn-sm ${usaState[v.id]?'btn-usa-on':''}" id="usa-btn-${v.id}" onclick="toggleUSA(${v.id})">🇺🇸 USA</button>
+        </div>
       </div>
-      <div class="video-actions">
-        <button class="btn btn-dl" onclick="downloadVideo(${v.id})">⬇️ Скачати</button>
-        <button class="btn btn-desc" onclick="toast('📝 Опис надіслано в бот')">📝 Опис</button>
-        <button class="btn btn-thumb" onclick="toast('🖼 Перемальовую обкладинку…')">🖼 Обкладинка</button>
-        <button class="btn btn-usa" id="usa-${v.id}" onclick="toggleUSA(${v.id})">🇺🇸 American</button>
-      </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 
+  // Clips
   const clips = document.getElementById('clips-list');
   clips.innerHTML = mockClips.map(c => `
-    <div class="article-card">
-      <div class="article-header">
-        <div class="article-title">${c.title}</div>
-        <div class="score-badge">${c.platform.toUpperCase()}</div>
-      </div>
-      <div class="article-meta">${c.channel} · 👁 ${c.views}</div>
-      <div class="article-actions">
-        <button class="btn btn-pub" onclick="toast('⬇️ Завантажую кліп…')">⬇️ Завантажити</button>
-        <button class="btn btn-edit" onclick="toast('🔄 Конвертую у вертикаль 1080×1920…')">↕️ Вертикаль</button>
+    <div class="clip-card" id="cc-${c.id}">
+      <div class="clip-logo ${c.platform}">${c.emoji}</div>
+      <div class="clip-info">
+        <div class="clip-title">${c.title}</div>
+        <div class="clip-meta">@${c.channel} · 👁 ${c.views} · ${c.platform.toUpperCase()}</div>
+        <div class="clip-actions">
+          <button class="btn btn-pub btn-sm" onclick="toast('⬇️ Завантажую кліп…')">⬇️ Скачати</button>
+          <button class="btn btn-edit btn-sm" onclick="toast('↕️ Конвертую 1080×1920…')">↕️ Вертикаль</button>
+          <button class="btn btn-preview btn-sm" onclick="toast('⬆️ Завантажую в TG…')">📢 В TG</button>
+        </div>
       </div>
     </div>
   `).join('');
 }
 
-// --- Mode ---
-let currentMode = 'auto';
-function setMode(mode) {
-  currentMode = mode;
-  ['auto','human','pause'].forEach(m => document.getElementById('mode-'+m).classList.toggle('active', m===mode));
-  if (mode === 'pause') { sendToBot({action:'set_mode', mode:'pause'}); toast('⏸ Паузу поставлено'); }
+// ─── RENDER AGENTS ───
+function renderAgents() {
+  const grid = document.getElementById('agent-grid');
+  grid.innerHTML = agents.map(a => `
+    <div class="agent-card" onclick="toast('🤖 ${a.name}: ${a.desc}')">
+      <div class="agent-dot ${a.status}"></div>
+      <div>
+        <div class="agent-name">${a.name}</div>
+        <div class="agent-status">${a.desc}</div>
+      </div>
+    </div>
+  `).join('');
 }
 
-// --- Toggles ---
-const toggles = { music: true, usa: false, strobe: false };
-function toggleItem(key) {
-  toggles[key] = !toggles[key];
-  document.getElementById('toggle-'+key).classList.toggle('on', toggles[key]);
-}
-
-// --- Quality ---
+// ─── QUALITY ───
 function setQuality(vid, q) {
-  document.querySelectorAll(`#qp-${vid} .q-btn`).forEach(b => b.classList.toggle('active', b.textContent===q+'p'));
+  videoQuality[vid] = q;
+  document.querySelectorAll(`#vc-${vid} .q-pill`).forEach(b => {
+    b.classList.toggle('active', b.textContent === q+'p');
+  });
   toast(`✅ Якість: ${q}p`);
 }
 
-// --- USA mode ---
-const usaState = {};
+// ─── USA ───
 function toggleUSA(vid) {
   usaState[vid] = !usaState[vid];
-  const btn = document.getElementById('usa-'+vid);
-  btn.classList.toggle('on', usaState[vid]);
-  btn.textContent = usaState[vid] ? '🇺🇸 American ✓' : '🇺🇸 American';
-  toast(usaState[vid] ? '🇺🇸 Адаптую для США' : '🇺🇦 Повертаю оригінал');
+  const btn = document.getElementById('usa-btn-'+vid);
+  btn.textContent = usaState[vid] ? '🇺🇸 USA ✓' : '🇺🇸 USA';
+  btn.style.color = usaState[vid] ? '#93c5fd' : '';
+  toast(usaState[vid] ? '🇺🇸 Адаптую для США' : '🇺🇦 Оригінал');
 }
 
-// --- Actions ---
+// ─── MODE ───
+function setMode(mode) {
+  currentMode = mode;
+  ['auto','human','pause'].forEach(m => {
+    document.getElementById('mode-'+m).classList.toggle('active', m === mode);
+  });
+  if (mode === 'pause') toast('⏸ Пауза активована');
+  if (mode === 'auto') toast('🤖 Авто режим');
+  if (mode === 'human') toast('🧑 Ручний режим');
+  sendToBot({ action:'set_mode', mode });
+}
+
+// ─── TOGGLES ───
+function toggleItem(key) {
+  toggles[key] = !toggles[key];
+  document.getElementById('toggle-'+key)?.classList.toggle('on', toggles[key]);
+  const names = {
+    music: toggles.music ? '🎵 Музика ON' : '🎵 Музика OFF',
+    usa: toggles.usa ? '🇺🇸 American mode ON' : '🇺🇸 American mode OFF',
+    subs: toggles.subs ? '🔡 Субтитри ON' : '🔡 Субтитри OFF',
+    thumb: toggles.thumb ? '🖼 Автообкладинка ON' : '🖼 Автообкладинка OFF',
+    tags: toggles.tags ? '📢 Хештеги ON' : '📢 Хештеги OFF',
+    comments: toggles.comments ? '💬 Коменти ON' : '💬 Коменти OFF',
+  };
+  toast(names[key]);
+}
+
+// ─── UPLOAD ───
 function uploadVideo(id) {
-  sendToBot({action:'upload_video', video_id: id});
+  const v = mockReady.find(x=>x.id===id);
+  if (!v) return;
+  openModal('⬆️ Завантажити відео?',
+    `<b>${v.title}</b><br>${v.duration} · ${v.quality}<br><br>Відео буде опубліковано в @guar00 прямо зараз.`,
+    [
+      { label:'⬆️ Завантажити', cls:'btn-green', action:`doUpload(${id})` },
+      { label:'Скасувати', cls:'btn-edit', action:'closeModal()' }
+    ]
+  );
+}
+window.doUpload = function(id) {
+  const idx = mockReady.findIndex(x=>x.id===id);
+  if (idx !== -1) mockReady.splice(idx, 1);
+  renderReady();
+  sendToBot({ action:'upload_video', video_id:id });
   toast('🚀 Завантажую в канал…');
-}
-function publishArticle(id) {
-  sendToBot({action:'publish_article', article_id: id});
-  toast('📤 Публікую…');
-}
-function rejectArticle(id) {
-  sendToBot({action:'reject_article', article_id: id, reason:'відхилено через пульт'});
-  toast('❌ Відхилено');
-}
-function downloadVideo(id) {
-  sendToBot({action:'download_video', video_id: id, quality: 1080});
-  toast('⬇️ Завантажую 1080p…');
-}
+  closeModal();
+};
+
+// ─── SAVE ───
 function saveSettings() {
   const data = {
     action: 'save_settings',
     mode: currentMode,
     voice: document.getElementById('voice-select').value,
     bpm: parseInt(document.getElementById('bpm').value),
+    music_vol: parseInt(document.getElementById('music-vol').value),
     quality_floor: parseInt(document.getElementById('quality-floor').value),
+    max_duration: parseInt(document.getElementById('dur').value),
+    posts_per_day: parseInt(document.getElementById('posts-day').value),
+    lang: document.getElementById('lang-select').value,
+    format: document.getElementById('fmt-select').value,
     music: toggles.music,
     american_mode: toggles.usa,
-    strobe: toggles.strobe,
+    subtitles: toggles.subs,
+    auto_thumb: toggles.thumb,
+    hashtags: toggles.tags,
+    comments_mode: toggles.comments,
   };
   sendToBot(data);
   toast('✅ Збережено!');
 }
 
-// --- Send to bot ---
+// ─── MODAL ───
+function openModal(title, body, actions) {
+  document.getElementById('modal-title').innerHTML = title;
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal-actions').innerHTML = actions.map(a =>
+    `<button class="btn ${a.cls}" style="flex:1" onclick="${a.action}">${a.label}</button>`
+  ).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+// ─── TOAST ───
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  clearTimeout(toastTimer);
+  el.textContent = msg;
+  el.classList.add('show');
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+// ─── SEND TO BOT ───
 function sendToBot(data) {
   if (tg?.sendData) {
-    tg.sendData(JSON.stringify(data));
+    try { tg.sendData(JSON.stringify(data)); } catch(e) { console.log('TG data:', data); }
   } else {
-    console.log('WebApp data:', data);
+    console.log('WebApp payload:', data);
   }
 }
 
-// --- Toast ---
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2200);
-}
-
-// --- Real bot data ---
+// ─── REAL BOT DATA ───
 window.addEventListener('message', e => {
   try {
     const d = JSON.parse(e.data);
     if (d.posts !== undefined) document.getElementById('s-posts').textContent = d.posts;
     if (d.score !== undefined) document.getElementById('s-score').textContent = d.score;
-    if (d.quota !== undefined) document.getElementById('s-quota').textContent = d.quota;
-    if (d.state) document.getElementById('dot').style.background =
-      d.state === 'working' ? '#22c55e' : d.state === 'sleeping' ? '#eab308' : '#6b7280';
+    if (d.published !== undefined) document.getElementById('s-pub').textContent = d.published;
+    if (d.state) {
+      const dot = document.getElementById('status-dot');
+      const txt = document.getElementById('status-text');
+      if (d.state === 'working') { dot.style.background='#22c55e'; txt.textContent='LIVE'; }
+      else if (d.state === 'sleeping') { dot.style.background='#eab308'; txt.textContent='SLEEP'; }
+      else { dot.style.background='#6b7280'; txt.textContent='OFF'; }
+    }
     if (d.ready_videos) {
       mockReady.length = 0;
       d.ready_videos.forEach(v => mockReady.push(v));
       renderReady();
     }
+    if (d.articles) {
+      mockArticles.length = 0;
+      d.articles.forEach(a => mockArticles.push(a));
+      renderArticles();
+    }
   } catch {}
 });
 
-// Init
+// ─── INIT ───
 renderReady();
 renderArticles();
 renderVideos();
+renderAgents();
+
+// Animate progress bars
+setTimeout(() => {
+  document.querySelectorAll('.prog-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0%';
+    requestAnimationFrame(() => {
+      setTimeout(() => { el.style.width = w; }, 50);
+    });
+  });
+}, 100);
 </script>
 </body>
 </html>
