@@ -528,6 +528,221 @@ nav{
   background:rgba(34,197,94,.12);opacity:0;transition:opacity .15s;
 }
 #flash.on{opacity:1}
+
+/* ─── VIDEO PLAYER ───────────────────────────────── */
+#vplayer{
+  position:fixed;inset:0;z-index:500;
+  background:#000;
+  display:flex;flex-direction:column;
+  transform:translateY(100%);
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+  max-width:430px;left:50%;margin-left:-215px;
+  border-radius:0;overflow:hidden;
+}
+#vplayer.open{transform:translateY(0)}
+@media(max-width:430px){#vplayer{max-width:100%;left:0;margin-left:0}}
+
+/* animated gradient bg */
+#vp-bg{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,#0a0f1e 0%,#07090d 50%,#0d0a1e 100%);
+  overflow:hidden;
+}
+#vp-bg::before{
+  content:'';position:absolute;inset:-50%;
+  background:conic-gradient(from 0deg at 50% 50%,
+    rgba(249,115,22,.08) 0deg,
+    rgba(167,139,250,.06) 120deg,
+    rgba(96,165,250,.07) 240deg,
+    rgba(249,115,22,.08) 360deg);
+  animation:vpSpin 20s linear infinite;
+  transform-origin:center;
+}
+@keyframes vpSpin{to{transform:rotate(360deg)}}
+#vp-bg::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 30%,rgba(249,115,22,.12),transparent 70%);
+  animation:vpPulse 4s ease-in-out infinite alternate;
+}
+@keyframes vpPulse{from{opacity:.5}to{opacity:1}}
+
+/* preview area */
+#vp-preview{
+  position:relative;z-index:1;
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  min-height:0;padding:20px;
+}
+#vp-close{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;
+}
+#vp-close-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;color:#fff;
+  backdrop-filter:blur(8px);
+  transition:background .15s;
+}
+#vp-close-btn:hover{background:rgba(255,255,255,.2)}
+#vp-platform-badge{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);
+  border-radius:20px;padding:4px 10px;
+  font-size:10px;font-weight:700;color:var(--ac);letter-spacing:.5px;
+}
+#vp-share-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;color:#fff;
+  backdrop-filter:blur(8px);transition:background .15s;
+}
+#vp-share-btn:hover{background:rgba(255,255,255,.2)}
+
+/* center art */
+#vp-art{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  margin-top:24px;
+}
+#vp-emoji-wrap{
+  position:relative;width:100px;height:100px;
+  display:flex;align-items:center;justify-content:center;
+}
+#vp-ring-svg{position:absolute;inset:0;width:100%;height:100%}
+.vp-ring-bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:4}
+.vp-ring-fg{
+  fill:none;stroke:var(--ac);stroke-width:4;
+  stroke-linecap:round;
+  stroke-dasharray:283;stroke-dashoffset:283;
+  transform:rotate(-90deg);transform-origin:50% 50%;
+  transition:stroke-dashoffset .3s linear;
+  filter:drop-shadow(0 0 6px var(--ac));
+}
+#vp-emoji{font-size:40px;position:relative;z-index:1}
+#vp-title{font-size:17px;font-weight:800;color:#fff;text-align:center;letter-spacing:-.3px;line-height:1.3;max-width:280px}
+#vp-meta{font-size:12px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:10px}
+#vp-meta-sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25)}
+
+/* waveform */
+#vp-wave{
+  display:flex;align-items:center;gap:3px;height:36px;
+  margin-top:4px;
+}
+.vp-bar{
+  width:3px;border-radius:3px;
+  background:rgba(249,115,22,.5);
+  transition:height .15s ease,background .15s;
+  min-height:4px;
+}
+.vp-bar.active{background:var(--ac);filter:drop-shadow(0 0 3px var(--ac))}
+
+/* controls bar */
+#vp-controls{
+  position:relative;z-index:2;
+  background:rgba(7,9,13,.85);backdrop-filter:blur(24px);
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:16px 20px 24px;
+  display:flex;flex-direction:column;gap:14px;
+}
+
+/* progress */
+#vp-prog-wrap{display:flex;flex-direction:column;gap:6px}
+#vp-seek-row{display:flex;align-items:center;gap:10px}
+#vp-time-cur{font-size:11px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums;min-width:28px}
+#vp-time-tot{font-size:11px;color:rgba(255,255,255,.35);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+#vp-seek{
+  flex:1;height:4px;border-radius:4px;
+  background:rgba(255,255,255,.12);
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  position:relative;overflow:visible;
+}
+#vp-seek::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--ac);box-shadow:0 0 8px rgba(249,115,22,.6);
+  cursor:pointer;transition:transform .15s;
+}
+#vp-seek::-webkit-slider-thumb:hover{transform:scale(1.3)}
+#vp-seek::-webkit-slider-runnable-track{
+  height:4px;border-radius:4px;
+  background:linear-gradient(to right,var(--ac) var(--pct,0%),rgba(255,255,255,.12) var(--pct,0%));
+}
+
+/* chapters */
+#vp-chapters{display:flex;gap:4px}
+.vp-ch{
+  flex:1;height:3px;border-radius:3px;
+  background:rgba(255,255,255,.1);
+  transition:background .2s;
+}
+.vp-ch.done{background:var(--ac);opacity:.7}
+.vp-ch.active{background:var(--ac);box-shadow:0 0 6px var(--ac)}
+
+/* main btns row */
+#vp-btns{display:flex;align-items:center;justify-content:space-between}
+.vp-btn{
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;cursor:pointer;color:#fff;
+  transition:all .15s;
+  font-size:14px;
+}
+.vp-btn:hover{background:rgba(255,255,255,.15)}
+.vp-btn.sm{width:38px;height:38px}
+.vp-btn.md{width:48px;height:48px;font-size:18px}
+.vp-btn.lg{
+  width:58px;height:58px;font-size:22px;
+  background:var(--ac);border:none;
+  box-shadow:0 0 20px rgba(249,115,22,.4);
+}
+.vp-btn.lg:hover{background:#ea6a0c;box-shadow:0 0 28px rgba(249,115,22,.55);transform:scale(1.05)}
+.vp-btn.on{color:var(--ac);border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.12)}
+
+/* secondary row */
+#vp-secondary{display:flex;align-items:center;gap:8px}
+#vp-vol-wrap{display:flex;align-items:center;gap:6px;flex:1}
+#vp-vol-ico{font-size:13px;color:rgba(255,255,255,.5)}
+#vp-vol{
+  flex:1;height:3px;border-radius:3px;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background:linear-gradient(to right,rgba(255,255,255,.5) var(--vpct,70%),rgba(255,255,255,.12) var(--vpct,70%));
+}
+#vp-vol::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;
+  width:12px;height:12px;border-radius:50%;
+  background:#fff;cursor:pointer;
+}
+
+#vp-speed{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;
+  color:#fff;cursor:pointer;white-space:nowrap;
+  transition:all .15s;
+}
+#vp-speed:hover{background:rgba(249,115,22,.15);border-color:rgba(249,115,22,.35);color:var(--ac)}
+
+#vp-qual{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;
+  color:#fff;cursor:pointer;
+  transition:all .15s;
+}
+#vp-qual:hover{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.3);color:var(--b)}
+
+/* keyboard hint */
+#vp-keys{
+  display:flex;justify-content:center;gap:14px;
+  font-size:9px;color:rgba(255,255,255,.2);
+  margin-top:-4px;
+}
+#vp-keys span{display:flex;align-items:center;gap:4px}
+#vp-keys kbd{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:4px;padding:1px 5px;font-size:8px;font-family:monospace;
+}
 </style>
 </head>
 <body>
@@ -1372,7 +1587,7 @@ function renderVideos(){
       ?`<div class="vid-btn vid-btn-p" onclick="markUploaded(${v.id})">↑ Upload</div>`
       :`<div class="vid-btn vid-btn-g">${v.status==='p'?'⏳':'✓'}</div>`;
     return`<div class="vid-card">
-      <div class="vid-thumb">
+      <div class="vid-thumb" onclick="openPlayer(${v.id})" style="cursor:pointer">
         <div class="vid-thumb-bg ${v.bg}"></div>
         <div class="vid-thumb-ico">${v.ico}</div>
         <div class="vid-status-badge ${statusClass}">${statusLabel}</div>
@@ -1384,7 +1599,7 @@ function renderVideos(){
         </div>
         <div class="vid-actions">
           ${uploadBtn}
-          <div class="vid-btn vid-btn-g" onclick="toast('▶ Відтворення: ${v.title}')">▶</div>
+          <div class="vid-btn vid-btn-g" onclick="openPlayer(${v.id})">▶</div>
         </div>
       </div>
     </div>`;
@@ -1611,6 +1826,306 @@ if(tg){tg.ready();tg.expand();tg.setHeaderColor?.('#07090d')}
 renderArts();
 renderVideos();
 renderCal();
+buildVpWave();
+
+// ─── VIDEO PLAYER ─────────────────────────────────
+let vpState={
+  playing:false,
+  progress:0,  // 0–100
+  duration:48, // seconds
+  speed:1,
+  volume:70,
+  loop:false,
+  currentId:null,
+  speeds:[0.5,0.75,1,1.25,1.5,2],
+  speedIdx:2,
+  quals:['720p','1080p','4K'],
+  qualIdx:1,
+  _tick:null,
+  _waveAnim:null,
+};
+
+const VD={
+  1:{title:'ЄС санкції — відеоверсія',dur:48,ico:'📺',q:'1080p',status:'Готово'},
+  2:{title:'МВФ прогноз — аналітика',dur:72,ico:'📊',q:'720p',status:'Генерується'},
+  3:{title:'SpaceX Starlink — відео',dur:58,ico:'🚀',q:'1080p',status:'Готово'},
+  4:{title:'ШІ у 2026 — огляд',dur:65,ico:'🤖',q:'720p',status:'Завантажено'},
+};
+
+function buildVpWave(){
+  const el=document.getElementById('vp-wave');
+  if(!el)return;
+  const heights=[4,8,14,20,28,36,30,22,38,32,24,18,28,34,26,20,38,30,22,16,26,34,28,18,10];
+  el.innerHTML=heights.map(h=>`<div class="vp-bar" style="height:${h}px"></div>`).join('');
+}
+
+function openPlayer(id){
+  const v=VD[id];
+  if(!v)return;
+  vpState.currentId=id;
+  vpState.playing=false;
+  vpState.progress=0;
+  vpState.duration=v.dur;
+  clearInterval(vpState._tick);
+  clearInterval(vpState._waveAnim);
+
+  document.getElementById('vp-emoji').textContent=v.ico;
+  document.getElementById('vp-title').textContent=v.title;
+  document.getElementById('vp-dur').textContent=secFmt(v.dur);
+  document.getElementById('vp-qual-label').textContent=v.q;
+  document.getElementById('vp-qual').textContent=v.q;
+  document.getElementById('vp-status-label').textContent=v.status;
+  document.getElementById('vp-time-tot').textContent=secFmt(v.dur);
+  document.getElementById('vp-time-cur').textContent='0:00';
+  document.getElementById('vp-play-btn').textContent='▶';
+  vpUpdateSeek(0);
+  vpUpdateRing(0);
+  vpUpdateChapters(0);
+  document.getElementById('vplayer').classList.add('open');
+  document.addEventListener('keydown',vpKeyHandler);
+}
+
+function closePlayer(){
+  vpPause();
+  document.getElementById('vplayer').classList.remove('open');
+  document.removeEventListener('keydown',vpKeyHandler);
+}
+
+function vpKeyHandler(e){
+  if(e.target.tagName==='INPUT')return;
+  if(e.code==='Space'){e.preventDefault();vpToggle()}
+  if(e.code==='ArrowLeft'){e.preventDefault();vpSkip(-5)}
+  if(e.code==='ArrowRight'){e.preventDefault();vpSkip(5)}
+  if(e.code==='Escape'){closePlayer()}
+  if(e.code==='KeyL'){vpToggleLoop()}
+}
+
+function vpToggle(){
+  vpState.playing?vpPause():vpPlay();
+}
+
+function vpPlay(){
+  if(vpState.progress>=100){vpState.progress=0}
+  vpState.playing=true;
+  document.getElementById('vp-play-btn').textContent='⏸';
+  // tick every 300ms, advance by speed
+  clearInterval(vpState._tick);
+  vpState._tick=setInterval(()=>{
+    vpState.progress+=vpState.speed*(300/vpState.duration/10);
+    if(vpState.progress>=100){
+      if(vpState.loop){vpState.progress=0}
+      else{vpState.progress=100;vpPause();return}
+    }
+    vpUpdateAll();
+  },300);
+  // wave animation
+  clearInterval(vpState._waveAnim);
+  vpState._waveAnim=setInterval(vpAnimWave,100);
+  vpAnimWave();
+}
+
+function vpPause(){
+  vpState.playing=false;
+  const btn=document.getElementById('vp-play-btn');
+  if(btn)btn.textContent='▶';
+  clearInterval(vpState._tick);
+  clearInterval(vpState._waveAnim);
+  // reset wave bars
+  document.querySelectorAll('.vp-bar').forEach(b=>b.classList.remove('active'));
+}
+
+function vpUpdateAll(){
+  const p=vpState.progress;
+  vpUpdateSeek(p);
+  vpUpdateRing(p);
+  vpUpdateChapters(p);
+  vpUpdateTime(p);
+}
+
+function vpUpdateSeek(p){
+  const el=document.getElementById('vp-seek');
+  if(!el)return;
+  el.value=p;
+  el.style.setProperty('--pct',p+'%');
+}
+
+function vpUpdateRing(p){
+  const ring=document.getElementById('vp-ring');
+  if(!ring)return;
+  const circum=2*Math.PI*45; // 283
+  ring.style.strokeDashoffset=circum*(1-p/100);
+}
+
+function vpUpdateTime(p){
+  const cur=Math.round((p/100)*vpState.duration);
+  document.getElementById('vp-time-cur').textContent=secFmt(cur);
+}
+
+function vpUpdateChapters(p){
+  const thresholds=[0,25,50,75];
+  thresholds.forEach((t,i)=>{
+    const el=document.getElementById('vp-ch-'+i);
+    if(!el)return;
+    if(p>=t&&p<(thresholds[i+1]||101)){el.className='vp-ch active'}
+    else if(p>=(thresholds[i+1]||101)){el.className='vp-ch done'}
+    else{el.className='vp-ch'}
+  });
+}
+
+function vpAnimWave(){
+  const bars=document.querySelectorAll('.vp-bar');
+  if(!bars.length)return;
+  const active=Math.floor(Math.random()*bars.length);
+  bars.forEach((b,i)=>{
+    if(Math.abs(i-active)<=2){b.classList.add('active')}
+    else{b.classList.remove('active')}
+    if(vpState.playing){
+      const h=4+Math.random()*34;
+      b.style.height=h+'px';
+    }
+  });
+}
+
+function vpSeek(val){
+  vpState.progress=parseFloat(val);
+  vpUpdateAll();
+}
+
+function vpSkip(secs){
+  const delta=(secs/vpState.duration)*100;
+  vpState.progress=Math.max(0,Math.min(100,vpState.progress+delta));
+  vpUpdateAll();
+  toast((secs>0?'+':'')+secs+'с');
+}
+
+function vpPrev(){
+  const ids=Object.keys(VD).map(Number);
+  const idx=ids.indexOf(vpState.currentId);
+  const prev=ids[(idx-1+ids.length)%ids.length];
+  openPlayer(prev);
+  vpPlay();
+}
+function vpNext(){
+  const ids=Object.keys(VD).map(Number);
+  const idx=ids.indexOf(vpState.currentId);
+  const next=ids[(idx+1)%ids.length];
+  openPlayer(next);
+  vpPlay();
+}
+
+function vpCycleSpeed(){
+  vpState.speedIdx=(vpState.speedIdx+1)%vpState.speeds.length;
+  vpState.speed=vpState.speeds[vpState.speedIdx];
+  document.getElementById('vp-speed').textContent=vpState.speed+'×';
+  if(vpState.playing){vpPause();vpPlay();}
+  toast('Швидкість: '+vpState.speed+'×');
+}
+
+function vpCycleQual(){
+  vpState.qualIdx=(vpState.qualIdx+1)%vpState.quals.length;
+  const q=vpState.quals[vpState.qualIdx];
+  document.getElementById('vp-qual').textContent=q;
+  document.getElementById('vp-qual-label').textContent=q;
+  toast('Якість: '+q);
+}
+
+function vpVolume(val){
+  vpState.volume=parseInt(val);
+  const pct=val+'%';
+  document.getElementById('vp-vol').style.setProperty('--vpct',pct);
+  document.getElementById('vp-vol-ico').textContent=val>50?'🔊':val>10?'🔉':'🔇';
+}
+
+function vpToggleLoop(){
+  vpState.loop=!vpState.loop;
+  const btn=document.getElementById('vp-loop-btn');
+  if(btn){btn.classList.toggle('on',vpState.loop)}
+  toast(vpState.loop?'🔁 Повтор увімкнено':'🔁 Повтор вимкнено');
+}
+
+function vpFullscreen(){
+  const el=document.getElementById('vplayer');
+  if(document.fullscreenElement){document.exitFullscreen()}
+  else{el.requestFullscreen?.()}
+}
+
+function vpShare(){toast('🔗 Посилання скопійовано')}
+
+function secFmt(s){
+  s=Math.round(s);
+  return Math.floor(s/60)+':'+(s%60).toString().padStart(2,'0');
+}
 </script>
+
+<!-- ═══ VIDEO PLAYER ═══════════════════════════════ -->
+<div id="vplayer">
+  <div id="vp-bg"></div>
+  <div id="vp-preview">
+    <div id="vp-close">
+      <div id="vp-close-btn" onclick="closePlayer()">✕</div>
+      <div id="vp-platform-badge">▶ PREVIEW</div>
+      <div id="vp-share-btn" onclick="vpShare()">↗</div>
+    </div>
+    <div id="vp-art">
+      <div id="vp-emoji-wrap">
+        <svg id="vp-ring-svg" viewBox="0 0 100 100">
+          <circle class="vp-ring-bg" cx="50" cy="50" r="45"/>
+          <circle class="vp-ring-fg" id="vp-ring" cx="50" cy="50" r="45"/>
+        </svg>
+        <div id="vp-emoji">📺</div>
+      </div>
+      <div id="vp-title">Відео</div>
+      <div id="vp-meta">
+        <span id="vp-dur">0:48</span>
+        <div class="vp-meta-sep" style="width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25)"></div>
+        <span id="vp-qual-label">1080p</span>
+        <div class="vp-meta-sep" style="width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25)"></div>
+        <span id="vp-status-label">Готово</span>
+      </div>
+      <div id="vp-wave"></div>
+    </div>
+  </div>
+  <div id="vp-controls">
+    <div id="vp-chapters">
+      <div class="vp-ch active" id="vp-ch-0"></div>
+      <div class="vp-ch" id="vp-ch-1"></div>
+      <div class="vp-ch" id="vp-ch-2"></div>
+      <div class="vp-ch" id="vp-ch-3"></div>
+    </div>
+    <div id="vp-prog-wrap">
+      <div id="vp-seek-row">
+        <span id="vp-time-cur">0:00</span>
+        <input type="range" id="vp-seek" min="0" max="100" value="0"
+          oninput="vpSeek(this.value)" onchange="vpSeek(this.value)">
+        <span id="vp-time-tot">0:48</span>
+      </div>
+    </div>
+    <div id="vp-btns">
+      <div class="vp-btn sm" onclick="vpSkip(-10)" title="−10с">⏪</div>
+      <div class="vp-btn md" onclick="vpPrev()" title="Попереднє">⏮</div>
+      <div class="vp-btn lg" id="vp-play-btn" onclick="vpToggle()">▶</div>
+      <div class="vp-btn md" onclick="vpNext()" title="Наступне">⏭</div>
+      <div class="vp-btn sm" onclick="vpSkip(10)" title="+10с">⏩</div>
+    </div>
+    <div id="vp-secondary">
+      <div id="vp-vol-wrap">
+        <span id="vp-vol-ico">🔊</span>
+        <input type="range" id="vp-vol" min="0" max="100" value="70"
+          oninput="vpVolume(this.value)">
+      </div>
+      <div id="vp-speed" onclick="vpCycleSpeed()">1×</div>
+      <div id="vp-qual" onclick="vpCycleQual()">1080p</div>
+      <div class="vp-btn sm" id="vp-loop-btn" onclick="vpToggleLoop()" title="Повтор">🔁</div>
+      <div class="vp-btn sm" onclick="vpFullscreen()" title="На весь екран">⛶</div>
+    </div>
+    <div id="vp-keys">
+      <span><kbd>Space</kbd> пауза</span>
+      <span><kbd>←</kbd><kbd>→</kbd> перемотка</span>
+      <span><kbd>Esc</kbd> закрити</span>
+      <span><kbd>L</kbd> повтор</span>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
